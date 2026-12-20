@@ -1,0 +1,121 @@
+\begin{thebibliography}{10}
+
+\bibitem{khatouni2019}
+A.~S. Khatouni, F.~Soro, and D.~Giordano, ``A machine learning application for
+  latency prediction in operational 4g networks,'' in {\em IFIP/IEEE Symposium
+  on Integrated Network and Service Management (IM)}, pp.~662--667, 2019.
+
+\bibitem{mohamed2021}
+A.~Mohamed and O.~El-Gayar, ``End-to-end latency prediction of microservices
+  workflow on kubernetes: A comparative evaluation of machine learning models
+  and resource metrics,'' in {\em Proceedings of the 54th Hawaii International
+  Conference on System Sciences (HICSS)}, pp.~1025--1034, 2021.
+
+\bibitem{peng2021}
+X.~Peng, G.~L. Goteng, and H.~Yu, ``Modelling cloud service latency and
+  availability using a deep learning strategy,'' {\em Expert Systems with
+  Applications}, vol.~182, p.~115265, 2021.
+
+\bibitem{liyanage2025}
+M.~Liyanage, E.~Zhantileuov, A.~K. Idrees, and R.~Schuster, ``Lightweight
+  latency prediction scheme for edge applications: A rational modelling
+  approach,'' 2025.
+
+\bibitem{larrenie2023}
+P.~Larrenie, J.-F. Bercher, O.~Venard, and I.~Lahsen-Cherif, ``Low complexity
+  adaptive machine learning approaches for end-to-end latency prediction,''
+  2023.
+
+\bibitem{tripathi2021}
+S.~Tripathi and A.~S. Rajawat, ``Adaptive network latency prediction from noisy
+  measurements,'' {\em IEEE Transactions on Network and Service Management},
+  vol.~18, no.~3, pp.~3421--3433, 2021.
+
+\bibitem{ahamed2023}
+Z.~Ahamed, M.~Khemakhem, F.~Eassa, F.~Alsolami, and A.~S. A.~M. Al-Ghamdi,
+  ``Technical study of deep learning in cloud computing for accurate workload
+  prediction,'' {\em Electronics}, vol.~12, no.~3, p.~650, 2023.
+
+\bibitem{fang2024}
+Z.~Fang, ``A deep learning-based predictive framework for backend latency using
+  ai-augmented structured modeling,'' {\em Journal of Computing Technologies
+  and Systems}, 2024.
+
+\bibitem{morenovozmediano2019}
+R.~Moreno-Vozmediano, R.~S. Montero, E.~Huedo, and I.~M. Llorente, ``Efficient
+  resource provisioning for elastic cloud services based on machine learning
+  techniques,'' {\em Journal of Cloud Computing}, vol.~8, no.~1, p.~5, 2019.
+
+\bibitem{amannejad2019}
+Y.~Amannejad, D.~Krishnamurthy, and B.~Far, ``Prospective: A data-driven
+  technique to predict web service response time percentiles,'' {\em IEEE
+  Access}, vol.~7, pp.~106674--106688, 2019.
+
+\bibitem{mariemagdelaine2020}
+N.~Marie-Magdelaine and T.~Ahmed, ``Proactive autoscaling for cloud-native
+  applications using machine learning,'' in {\em IEEE Global Communications
+  Conference (GLOBECOM)}, pp.~1--6, 2020.
+
+\bibitem{rahimov2026}
+E.~Rahimov and T.~Aghayev, ``Predictive load balancing in distributed systems:
+  A comparative study of round robin, weighted round robin, and a machine
+  learning approach,'' {\em Journal of Manufacturing and Materials Processing},
+  vol.~8, no.~1, p.~26, 2026.
+
+\bibitem{lu2011}
+Y.~Lu, Q.~Xie, G.~Kliot, A.~Geller, J.~R. Larus, and A.~Greenberg,
+  ``Join-idle-queue: A novel load balancing algorithm for dynamically scalable
+  web services,'' {\em Performance Evaluation}, vol.~68, no.~11,
+  pp.~1056--1071, 2011.
+
+\bibitem{chawla2024}
+K.~Chawla, ``Reinforcement learning-based adaptive load balancing for dynamic
+  cloud environments,'' 2024.
+
+\bibitem{zhao2025}
+H.~Zhao and N.~Georgantas, ``Ml inference scheduling with predictable
+  latency,'' 2025.
+
+\bibitem{ghosh2026}
+A.~Ghosh, ``Latency-aware design of real-time artificial intelligence
+  systems,'' {\em International Journal of Scientific Research in Engineering
+  and Development}, vol.~9, no.~1, 2026.
+
+\bibitem{wang2025}
+J.~Wang, ``Optimizing decision latency in big data analytics through
+  intelligent model selection and learning algorithms,'' {\em Procedia Computer
+  Science}, 2025.
+
+\bibitem{crankshaw2020}
+D.~Crankshaw, G.-E. Sela, S.~Mo, C.~Zumar, J.~E. Gonzalez, I.~Stoica, and
+  A.~Tumanov, ``Inferline: Ml prediction pipeline provisioning and management
+  for tight latency objectives,'' in {\em Proceedings of the 11th ACM Symposium
+  on Cloud Computing (SoCC '20)}, pp.~232--246, 2020.
+
+\bibitem{saxena2023}
+D.~Saxena, J.~Kumar, A.~K. Singh, and S.~Schmid, ``Performance analysis of
+  machine learning centered workload prediction models for cloud,'' {\em IEEE
+  Transactions on Cloud Computing}, vol.~11, no.~3, pp.~2801--2814, 2023.
+
+\bibitem{liu2022}
+G.~Liu, F.~Dai, X.~Xu, X.~Fu, W.~Dou, N.~Kumar, and M.~Bilal, ``An adaptive dnn
+  inference acceleration framework with end-edge-cloud collaborative
+  computing,'' {\em Future Generation Computer Systems}, vol.~140,
+  pp.~422--435, 2022.
+
+\bibitem{burchak2025}
+P.~V. Burchak, ``Machine learning software framework for predicting and
+  optimizing web application performance,'' {\em Technologies of the Future},
+  no.~4, 2025.
+
+\bibitem{mourougaradjane2022}
+P.~Mourougaradjane and P.~Dinadayalan, ``Prediction of web service performance
+  and successability using comparative analysis of machine learning and deep
+  learning algorithms,'' {\em International Journal of Intelligent Systems and
+  Applications in Engineering}, vol.~10, no.~4, pp.~217--225, 2022.
+
+\bibitem{wu2020}
+J.~Wu, C.~Sun, and C.~Yang, ``Proactive optimization with machine learning:
+  Femto-caching with future content popularity,'' 2020.
+
+\end{thebibliography}

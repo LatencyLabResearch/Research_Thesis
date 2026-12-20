@@ -1,0 +1,584 @@
+%% chapters/chapter03/chapter03.tex
+%% Revised final-thesis methodology, based on available project artefacts.
+%% AUTHOR CHECK: fill exact host specifications, final run settings and split manifest
+
+%% from actual experiment records before submission. Figures are safe placeholders:
+%% add the specified PNG files to chapters/chapter03/figures/. No images are fabricated.
+\chapterfigpath{chapter03}
+\chapter{Methodology}
+\label{chap:methodology}
+
+This chapter describes the methodology adopted to develop and evaluate a decision-aware machine learning framework for pre-execution latency prediction in web applications. The approach combines controlled web application experiments, request-level telemetry collection, data engineering, exploratory analysis, supervised regression, real-time inference, and comparative system evaluation. The principal distinction is between the accuracy of a prediction and the operational effectiveness of using that prediction to inform decisions. The experimental procedures are structured to investigate both aspects independently and in combination.
+
+% Helper: shows a labelled placeholder until the author adds the matching image.
+\newcommand{\methodfigure}[3]{%
+\begin{figure}[htbp]
+\centering
+\IfFileExists{chapters/chapter03/figures/#1.png}{%
+\includegraphics[width=0.92\textwidth]{chapters/chapter03/figures/#1.png}%
+}{\fbox{\parbox[c][3.0cm][c]{0.86\textwidth}{\centering
+\textbf{Figure to be inserted by the research team}\\[0.4em]
+\texttt{\detokenize{#1.png}}\\[0.4em]#2}}}
+\caption{#2}  
+\label{#3}
+\end{figure}}
+
+\section{Research Design}
+\label{sec:research_design_rationale}
+
+A quantitative experimental research design was adopted.
+ Three web application architectures were constructed using a common application context to compare static, reactive, and machine learning-assisted performance management strategies. System A provides the fixed-capacity static reference, System B provides the dynamic-pool reactive reference, and System C integrates latency prediction with adaptive routing and scaling. The use of two baseline architectures helps distinguish the practical performance of the integrated prediction-assisted system from the performance of conventional alternatives. It does not, by itself, isolate the causal contribution of each individual System C component.
+
+The independent experimental factors are the system architecture and the workload scenario, including traffic intensity, temporal traffic pattern, and endpoint composition. The measured outcomes include client and backend response latency, throughput, request failure rate, backend instance capacity, scaling behaviour, predictive error, prediction availability, and pre-routing decision overhead. The application endpoints, database design and workload scripts provide a common basis for comparison. Resource settings, installation versions, initial application state and workload execution conditions are controlled as far as practicable and should be documented for each retained run.
+
+\subsection{Research Approach}
+\label{subsec:research_approach}
+
+The research was carried out through the following interconnected phases.
+
+\begin{enumerate}
+\item \textbf{Analysis and design:} Identify the research gap, define the response-time prediction target, specify the experimental variables, design the three architectures, and define the endpoint taxonomy and workload protocol.
+\item \textbf{Baseline implementation and data collection:} Implement Systems A and B and execute the baseline workload experiments. Collect per-request telemetry and client-side test summaries.
+\item \textbf{Data engineering and exploratory analysis:} Construct Bronze, Silver and Gold datasets, compare window-level and request-level representations, perform data-quality and feature-association analyses, and establish chronological and experiment-level data splits.
+\item \textbf{Model development and offline selection:} Compare regression algorithms and feature configurations, investigate training sample size and hyperparameters, evaluate generalization, and export research model candidates with a declared runtime feature contract.
+\item \textbf{System C implementation:} Integrate the selected experimental XGBoost artifact with OpenResty, implement pre-routing feature mapping, prediction-assisted policy selection, a separate prediction-informed scaling controller, fallback behaviour and decision logging.
+\item \textbf{Testing and evaluation:} Verify the integration in controlled stages, compare actual and predicted backend response times, and evaluate all three architectures under selected common combined-endpoint workload scenarios.
+\end{enumerate}
+
+% FIGURE: horizontal or vertical flow, six phases above, arrows in sequence.
+% The offline A/B logs feed the ML pipeline; the model artifact feeds C only.
+% The last block splits into prediction validation and A/B/C comparison.
+\methodfigure{research_methodology_workflow}{Overall research methodology and experimental workflow}{fig:methodology_workflow}
+
+\section{Development Environment}
+\label{sec:controlled_environment}
+
+The experimental platform consists of containerized web application services, a relational database, gateway and autoscaling components, a workload generator, and a machine learning environment. Docker Compose is used to define component dependencies, networking, and resource constraints. The baseline systems publish the same host gateway port and are executed sequentially to avoid direct cross-system interference. System C includes an additional inference service and telemetry integration, which are part of the cost of the proposed architecture.
+
+\subsection{Hardware Specifications}
+\label{subsec:hardware}
+
+The host configuration and the container-level resource allocation are distinct. The resource limits in Table~\ref{tab:resource_allocation} are documented platform settings, not the physical specifications of the experimental computer. Exact host details must be obtained from the experiment machine rather than inferred from the container limits.
+
+\begin{table}[htbp]
+\centering
+\caption{Physical host configuration (complete from experiment host records)}
+\label{tab:hardware_specifications}
+\begin{tabular}{@{}p{5.0cm}p{8.0cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Specification} \\
+\midrule
+Processor and core count & [Insert actual CPU model and logical cores] \\
+Installed RAM & [Insert actual installed memory] \\
+Storage & [Insert drive type and capacity] \\
+Operating system and version & [Insert actual host OS / WSL2 distribution] \\
+Docker CPU and memory allocation & [Insert actual allocated resources] \\
+Load generator placement & [Confirm same host or separate machine for each run] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Documented container resource allocation}
+\label{tab:resource_allocation}
+\begin{tabular}{@{}p{4.5cm}p{2cm}p{2cm}p{4.3cm}@{}}
+\toprule
+\textbf{Component} & \textbf{CPU cores} & \textbf{Memory} & \textbf{Applicability} \\
+\midrule
+Backend application & 0.5 & 512 MB & Per backend instance \\
+PostgreSQL & 1.0 & 1024 MB & Shared database per run \\
+Gateway & 0.5 & 256 MB & Nginx or OpenResty \\
+Baseline autoscaler & 0.25 & 128 MB & System B design \\
+Inference service & 0.5 & 512 MB & System C example configuration \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The baseline controlled-environment configuration includes version-tagged images, a common CPU measurement convention, fixed application resource limits, a shared proxy configuration and a common database connection pool. The System C inference settings above are obtained from its archived example configuration; the final active environment file must be checked before these values are described as measured-run settings. Differences in total allocated capacity, gateway implementation and inference overhead are retained as characteristics of the architectures. Where multiple hosts were used, the corresponding host and Docker settings must be recorded separately.
+
+\subsection{Software Tools}
+\label{sec:tools_and_technologies}
+
+\begin{table}[htbp]
+\centering
+\caption{Software tools used in the research}
+\label{tab:software_tools}
+\begin{tabular}{@{}p{4.8cm}p{8.2cm}@{}}
+\toprule
+\textbf{Technology} & \textbf{Purpose} \\
+\midrule
+Node.js and Express.js & Common REST API and backend telemetry middleware \\
+PostgreSQL & Relational data storage and query execution \\
+Nginx & Static gateway and round-robin routing in System A \\
+OpenResty and Lua & Dynamic-pool routing and pre-routing control in Systems B and C \\
+Docker and Docker Compose & Container orchestration, networking and resource allocation \\
+k6 and JavaScript & Controlled workload generation and client-side measurements \\
+Python, PySpark and Apache Parquet & Data processing and partitioned storage \\
+Pandas, NumPy and PyArrow & Tabular analysis, sampled and batched data access \\
+Scikit-learn and XGBoost & Fitted preprocessing pipelines, regression and model comparison \\
+Joblib & Serialization and loading of existing fitted model pipelines \\
+Git and GitHub & Version management and collaborative development \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The archived baseline configuration specifies Node.js 20, PostgreSQL 16 and Nginx 1.27.2. The deployed System C uses a Python inference service and the fitted model's associated dependency set. Exact software versions, model checksum and image tags for the final runs must be taken from the saved environment and artifact metadata, particularly where the System C telemetry image differs from the original baseline image.
+
+\section{System Architecture}
+\label{sec:system_architecture}
+
+All three architectures expose the same six REST API operations to the workload generator. Requests enter a gateway, are assigned to available backend application instances, and execute application and database operations. Client observations are collected by k6, while backend observations are recorded by request telemetry middleware. System C additionally obtains a latency prediction before forwarding the request, records the routing decision, and supplies aggregated predictive information to its scaling controller.
+
+% FIGURE: three parallel panels A/B/C; shared k6 workload at top; A fixed 3,
+% B and C 2 active + 3 standby; one PostgreSQL per panel; each backend writes CSV.
+% A/B CSV crosses to offline training block, artifact arrow enters C inference service.
+% No arrow from final C results into model training.
+\methodfigure{overall_system_architecture}{Comparative architecture of Systems A, B and C and the offline-to-runtime model connection}{fig:overall_architecture}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of experimental architectures}
+\label{tab:architecture_comparison}
+\small
+\begin{tabular}{@{}p{3.0cm}p{3.0cm}p{3.2cm}p{3.7cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{System A} & \textbf{System B} & \textbf{System C} \\
+\midrule
+Gateway & Nginx & OpenResty and Lua & OpenResty and Lua \\
+Routing & Static round-robin & Dynamic-pool round-robin & Prediction-triggered least-inflight or round-robin \\
+Active backend pool & Three fixed instances & Two to five & Two to five \\
+Scaling & None & CPU threshold based & Aggregated prediction based \\
+ML inference & None & None & One pre-routing estimate per eligible request when available \\
+Telemetry & Backend CSV and k6 & Backend CSV, k6 and scaling records & Backend CSV, k6, decision and scaling records \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Common Application and Data Layer}
+\label{sec:endpoint_taxonomy}
+
+The shared Node.js/Express application exposes six endpoints representing light, moderate and heavy computational complexity. PostgreSQL persists user and order records. The application design includes primary-key lookups, transactions involving inserts or status updates, and reporting queries that perform aggregation. Complexity scores are assigned according to the predefined endpoint taxonomy and remain unchanged across systems.
+
+\begin{table}[htbp]
+\centering
+\caption{Application endpoint taxonomy}
+\label{tab:endpoint_taxonomy}
+\small
+\begin{tabular}{@{}p{0.9cm}p{5.2cm}p{1.4cm}p{1.6cm}p{3.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{HTTP operation} & \textbf{Score} & \textbf{Queries} & \textbf{Description} \\
+\midrule
+L1 & GET \texttt{/api/users/:id} & 1 & 1 & User lookup \\
+L2 & GET \texttt{/api/orders/:id} & 1 & 1 & Order lookup \\
+M1 & POST \texttt{/api/orders} & 2 & 2 & Validate and insert order \\
+M2 & PATCH \texttt{/api/orders/:id/status} & 2 & 2 & Check and update status \\
+H1 & GET \texttt{/api/reports/user-orders} & 3 & 1 & Grouped reporting query \\
+H2 & GET \texttt{/api/analytics/order-summary} & 3 & 1 & Multi-CTE analytics query \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The archived initialization implementation seeds 20 users and 10,000 orders using a fixed seed, with the first 200 orders initialized in the processing state. The original data setup documentation contains an inconsistent reference to 200 orders; the initialization code distinguishes the 10,000 seeded orders from the first 200 order IDs used by the workload. A fresh database and deterministic seeding are the intended initial-state controls. Before submission, the team should verify which retained experiment runs actually used a fresh database, because restarting a container without deleting or resetting its database volume does not guarantee equivalent initial state. The application-level query count in Table~\ref{tab:endpoint_taxonomy} excludes transaction-control statements.
+
+\subsection{System A: Static Round-Robin Architecture}
+\label{sec:system_a}
+
+System A uses Nginx to distribute incoming requests cyclically across three fixed application instances. Each backend executes the same application code and communicates with the PostgreSQL service. The backend pool remains at three instances throughout the experiment. The gateway does not perform latency prediction or automatic capacity adjustment, making this architecture the static performance reference.
+
+% FIGURE: k6 -> Nginx static RR -> instance1, instance2, instance3 (all active)
+% -> common PostgreSQL. Separate dashed arrows from each to its CSV; k6 summary.
+\methodfigure{system_a_architecture}{System A: static round-robin routing with three fixed backend instances}{fig:system_a_architecture}
+
+\subsection{System B: Reactive Dynamic-Pool Architecture}
+\label{sec:system_b}
+
+System B uses OpenResty with Lua-based round-robin routing over a dynamic backend pool. Two base instances are initially available, and three additional instances can be activated or removed by a CPU-threshold-based autoscaler. The controller periodically obtains backend resource measurements and updates the gateway's pool membership through its internal control interface. Capacity changes are subject to health checks, minimum-pool protection, cooldown and drain handling. Pool membership is updated without restarting the web gateway.
+
+Table~\ref{tab:autoscaler_config} records the baseline controller settings described by the archived implementation and intermediate methodology. These values should be reconciled with the configuration used for the final diagnostic runs if any settings were changed.
+
+\begin{table}[htbp]
+\centering
+\caption{Documented System B reactive autoscaler parameters}
+\label{tab:autoscaler_config}
+\begin{tabular}{@{}p{6.5cm}p{6.0cm}@{}}
+\toprule
+\textbf{Parameter} & \textbf{Documented value} \\
+\midrule
+Active backend range & 2--5 instances \\
+Polling interval & 5 seconds \\
+Normal scale-up CPU threshold & 70\% \\
+Fast scale-up CPU threshold & 85\% \\
+Normal / fast cooldown & 30 / 10 seconds \\
+Scale-down CPU threshold & 40\% \\
+Scale-down persistence & 30 seconds \\
+Health gate & Up to 45 seconds \\
+Drain window / stop grace & 5 / 10 seconds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The controller reacts to measured backend CPU utilization rather than a predicted response-time value. The dynamic pool accommodates changes in demand but incurs detection and instance startup delays.
+
+% FIGURE: k6 -> OpenResty Lua RR -> active instances 1,2; standby 3--5 shown dashed.
+% Backend /metrics -> CPU autoscaler; controller -> Docker start/stop; controller
+% -> /internal/pool -> OpenResty shared state. Active backends -> PostgreSQL.
+\methodfigure{system_b_architecture}{System B: dynamic round-robin routing and CPU-threshold-based reactive scaling}{fig:system_b_architecture}
+
+\subsection{System C: Decision-Aware Predictive Architecture}
+\label{sec:system_c}
+
+System C extends a dynamic backend pool with a pre-routing inference service and separate scaling controller. When an eligible HTTP request arrives, the gateway extracts its endpoint identity and request characteristics, obtains current pool observations and recent backend telemetry, and invokes the Python inference service through a Unix domain socket. The service validates the observation context, constructs the ordered feature vector, loads the fitted preprocessing and regression pipeline, and returns a predicted latency in milliseconds if inference succeeds.
+
+The selected artifact was trained using telemetry associated with the backend that served each historical request. At runtime, the final serving backend is unknown until the routing decision has been made. The implemented experimental mapping addresses this mismatch by using one configured reference backend (normally \texttt{instance1} in the archived configuration), together with incoming request characteristics and pool size. This produces a single reference-backend-conditional estimate rather than a separate prediction for every available instance. The feature mapper verifies backend membership, health, telemetry freshness, feature validity, and the fitted categorical vocabulary. The model prediction is not interpreted as a guaranteed latency for every candidate backend.
+
+Upon receipt of a valid prediction, the gateway compares the estimate with a routing threshold. Requests with an estimate at or above the configured threshold can be assigned using the least-inflight policy when predictive routing is enabled; other requests use round-robin among eligible backend instances. A missing, invalid, stale or timed-out prediction invokes the fallback policy. If the active pool changes during the inference call, the estimate is not applied to the changed routing state. Least-inflight selects a backend using tracked outstanding requests rather than comparing independently predicted backend latencies.
+
+The scaling controller operates independently of individual request assignment. Valid predictions are accumulated into short time buckets associated with the active pool and prediction source. The controller periodically obtains the recent closed-bucket summaries, monitors prediction coverage and backend health, and evaluates sustained high or low predicted latency. Its output is a capacity decision rather than the selection of a backend for a particular request. New instances are health-gated before joining the pool, and instances are removed from eligible routing before they are drained and stopped.
+
+% FIGURE: k6 -> OpenResty request arrival -> raw context builder -> UDS -> Python
+% inference: feature mapper -> fitted preprocessing -> XGBoost -> one estimate.
+% Return prediction to gateway decision (threshold) -> RR or least-inflight -> active
+% backend pool -> PostgreSQL. Failure/timeout/stale -> fallback RR. Backend /metrics
+% -> telemetry publisher -> shared state; instance1 reference only is highlighted.
+% Prediction -> trend buckets -> independent autoscaler -> Docker lifecycle + pool update.
+% Gateway -> decision JSONL, backend -> actual CSV, k6 -> summary, scaler -> logs.
+\methodfigure{system_c_architecture}{System C: real-time pre-execution inference, adaptive routing and prediction-informed scaling}{fig:system_c_architecture}
+
+\section{Implementation}
+\label{sec:implementation}
+
+Implementation consisted of developing the baseline systems, preparing the data and candidate models, and integrating the existing selected model into System C. The machine learning component is an offline-trained fitted regression pipeline; the live inference service does not retrain the model when processing incoming requests.
+
+\subsection{Data Engineering and Dataset Representation}
+\label{subsec:data_engineering}
+
+Backend telemetry is stored as experiment-specific CSV files and is processed using a layered data engineering approach. The Bronze layer preserves request observations in partitioned Parquet format with source identifiers and ingestion metadata. The Silver layer represents standardized and validated request records, including consistent system and experiment labels, datatypes, timestamp representations and target values. The Gold layer provides analytical and machine learning datasets at the required prediction granularity.
+
+Two data representations were investigated. Window-level analysis aggregates observations into 10-second windows and investigates prediction of a future average latency with a 30-second horizon in the initial window-level formulation. Request-level analysis instead retains individual observations and uses backend \texttt{response\_time\_ms} as the response variable. The request-level representation was selected for the integration because an incoming request requires an estimate before it is routed, rather than a forecast of the average latency of a later aggregate window. No numeric future horizon is assigned to the final request-level model.
+
+% FIGURE: A/B per-instance CSV -> Bronze Parquet -> Silver cleaned request events ->
+% two branches Window-level aggregation (10s, future average target) and Request-level
+% records (arrival features, response_time_ms). Window branch EDA comparison only;
+% request branch -> leakage audit -> splitting -> ML development.
+\methodfigure{data_engineering_pipeline}{Bronze--Silver--Gold data engineering and selection of request-level prediction granularity}{fig:data_engineering}
+
+\subsection{Data Partitioning and Exploratory Analysis}
+\label{subsec:partitioning}
+
+Two complementary validation configurations were used. Within-experiment evaluation partitions records chronologically within each experiment to examine performance on later observations from known workload scenarios. Unseen-experiment evaluation separates entire experiments into train, validation and test groups to investigate generalization to workload scenarios not represented in the corresponding training group. The intended chronological and group boundaries must be verified against the final split manifest; the earlier window-level split counts are not reused as request-level counts.
+
+The two validation methods are applied to System A, System B and a combined A/B dataset, yielding six configurations: AW (A within), AU (A unseen), BW (B within), BU (B unseen), CW (combined within) and CU (combined unseen). CW and CU denote combined baseline data configurations, not experiments collected from System C. Combined data retains the source system and experiment provenance for grouping and subgroup evaluation. The final model-selection archive records the full available training and validation populations shown in Table~\ref{tab:split_counts}; these are different from particular sampled candidate training sizes.
+
+\begin{table}[htbp]
+\centering
+\caption{Recorded request-level dataset partition populations}
+\label{tab:split_counts}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Configuration} & \textbf{Available training rows} & \textbf{Validation rows} & \textbf{Test rows} \\
+\midrule
+AW & 652,252 & 330,399 & 252,565 \\
+AU & 935,688 & 161,744 & 144,505 \\
+BW & 640,396 & 374,876 & 309,337 \\
+BU & 1,001,609 & 183,629 & 145,517 \\
+CW & 1,292,648 & 705,275 & 561,902 \\
+CU & 1,937,297 & 345,373 & 290,022 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Training data was used to examine latency distributions, endpoint and workload relationships, feature dependency, and the association of candidate predictors with the response-time target. The feature-association analysis artifacts report 25,000 sampled training records for each of the four separate-system configurations using random state 42. Numeric relationships were examined using Spearman rank correlation; categorical associations were assessed using Cramer's V; mixed categorical--numeric relationships were investigated using the correlation ratio; and mutual information was used as an additional measure of feature--target dependence. Pearson correlation and sample-to-full correlation checks were also used during exploratory verification. These measures serve to identify potential redundancy and informative relationships rather than establish causality or automatically determine which input must be removed.
+
+Constant and structurally dependent variables require separate treatment. For example, System A's instance count is fixed, while endpoint identity, HTTP method and complexity descriptors can contain overlapping structural information. The usefulness of retaining or eliminating a feature is assessed through the feature-set and ablation comparisons, as dependence alone does not imply that an input will harm predictive performance. Final decisions are also constrained by whether a feature can be observed before routing.
+
+% FIGURE: A and B each split into within chronological and unseen grouped paths;
+% merge equivalent partitions into CW/CU, six end cards AW AU BW BU CW CU.
+% Label train / validation / test, do not put unverified percentages or exact IDs.
+\methodfigure{ml_partitioning_architecture}{Chronological and experiment-level validation across separate and combined datasets}{fig:partition_architecture}
+
+\subsection{Feature Engineering and Model Development}
+\label{sec:feature_engineering}
+
+The prediction target is the backend response duration \texttt{response\_time\_ms}, measured in milliseconds after request execution. The feature design separates prediction-time inputs from outcome variables and traceability identifiers. Actual response time and status code of the arriving request are post-execution information and cannot be used to predict that same request. Historical rolling latency measures may be used when computed from previously observed requests. System and experiment identifiers, request identifiers, and timestamps are retained for grouping and validation rather than treated as direct model inputs.
+
+Candidate predictors were investigated through successive feature configurations, feature association analysis, training-size comparisons, feature ablation and hyperparameter experiments. The earlier experimental comparisons included the feature configurations named F1\_v2 through F4\_v2; candidate combinations differ in their input sets. The final deployed CU candidate uses the F3\_v2 configuration with 15 features. The fitted pipeline includes median imputation of numeric variables and most-frequent imputation followed by one-hot encoding of categorical variables. Preprocessing parameters are learned during fitting and retained in the serialized pipeline. Runtime requests with invalid telemetry or unsupported categorical values are rejected by the mapper rather than silently treated as valid predictions.
+
+The model evaluation process compares regression alternatives, including a simple baseline(Dummy Regr, Linear Regression, Random Forest and XGBoost. Regression models are assessed through validation MAE, RMSE and $R^2$, with error under high-latency conditions and inference efficiency examined during finalization. Progressive training-size experiments investigate whether larger training samples yield sufficient gains to justify additional training costs. The finalization archive contains 42 analyzed training-size candidate records, 12 algorithm winners and 12 verified and benchmarked model artifacts; six research candidates were exported. These are distinct from the larger earlier model-comparison exercise.
+
+The finalization procedure screens combined candidates against separate-system reference candidates, including subgroup performance and high-latency MAE. The selection was frozen before the final archived test evaluation. The delivery metadata explicitly records that the test data was not an independent holdout, because it had been used in earlier analyses. These final archived test results are therefore secondary offline comparisons, not independent confirmatory evidence.
+
+% FIGURE: training records -> audited feature configurations -> same validation
+% groups -> LR / RF / XGB + baseline -> progressive sizes -> ablation/tuning ->
+% per-configuration candidates -> combined-vs-separate screen -> frozen registry ->
+% existing test (secondary) -> experimental CU model export.
+\methodfigure{ml_model_development}{Machine learning model development, validation and artifact selection workflow}{fig:ml_development}
+
+\subsection{Selected Model and Runtime Feature Contract}
+\label{subsec:model_contract}
+
+The model integrated in System C is the previously fitted \texttt{CU\_\_xgboost\_\_T00\_\_100000} pipeline, trained on a 100,000-record sample of the combined baseline unseen-experiment configuration. The model was not selected on the basis of System C's final operational test outcomes. Neither combined candidate passed the archived combined-versus-separate selection screens, and the CU candidate remains classified as \texttt{experimental\_only}. Its integration investigates operational feasibility and trade-offs, rather than representing certified production deployment or proof that a combined model is universally superior.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected XGBoost estimator configuration from the runtime contract}
+\label{tab:xgb_params}
+\begin{tabular}{@{}p{6.4cm}p{6.3cm}@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Objective & \texttt{reg:squarederror} \\
+Number of estimators & 300 \\
+Maximum depth & 5 \\
+Learning rate & 0.05 \\
+Subsample / column subsample & 0.8 / 0.8 \\
+L1 / L2 regularization & 0.1 / 1.0 \\
+Tree method & \texttt{hist} \\
+Random state / parallel jobs & 42 / 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:runtime_features} lists the exact feature order declared by the System C runtime contract. The first two inputs are categorical; the remaining inputs are numeric. Payload size is computed from the available request content length in kilobytes, while pool size is obtained from the active membership. The nine backend-runtime values are obtained from the configured reference backend's recent telemetry. The model feature vector must not be changed without retraining and validating a corresponding fitted pipeline.
+
+\begin{table}[htbp]
+\centering
+\caption{Ordered input features of the deployed CU prediction model}
+\label{tab:runtime_features}
+\small
+\begin{tabular}{@{}r p{5.1cm}p{6.0cm}@{}}
+\toprule
+\textbf{No.} & \textbf{Feature} & \textbf{Source at inference time} \\
+\midrule
+1 & \texttt{endpoint\_id} & Incoming request; normalized endpoint \\
+2 & \texttt{http\_method} & Incoming request \\
+3 & \texttt{complexity\_score} & Endpoint metadata \\
+4 & \texttt{db\_query\_count} & Endpoint metadata \\
+5 & \texttt{payload\_size\_kb} & Incoming request size \\
+6 & \texttt{cpu\_utilization\_pct} & Reference backend \\
+7 & \texttt{memory\_usage\_mb} & Reference backend \\
+8 & \texttt{active\_connections} & Reference backend \\
+9 & \texttt{event\_loop\_lag\_ms} & Reference backend \\
+10 & \texttt{rolling\_avg\_cpu\_5s} & Reference backend history \\
+11 & \texttt{req\_per\_sec} & Reference backend history \\
+12 & \texttt{instance\_count} & Active backend pool \\
+13 & \texttt{rolling\_avg\_latency\_5s} & Reference backend history \\
+14 & \texttt{p95\_latency\_5s} & Reference backend history \\
+15 & \texttt{p99\_latency\_5s} & Reference backend history \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model artifact is loaded together with its contract, preprocessing pipeline and estimator configuration. The archived adapter checks fitted input names and order, expected estimator parameters, and preprocessing structure; the model checksum provides artifact identity. The prediction is clipped to zero if negative and must be finite. These checks prevent a mismatched training artifact or invalid request vector from being used silently.
+
+% FIGURE: Five request inputs + nine reference-backend runtime inputs + one pool
+% input -> exact ordered vector (1--15) -> numeric median / categorical most frequent
+% + one-hot -> XGBoost fitted pipeline -> predicted backend response_time_ms.
+% Show actual target available only AFTER execution as separate evaluation path.
+\methodfigure{runtime_feature_mapping}{Pre-execution feature mapping and fitted latency prediction pipeline}{fig:runtime_features}
+
+\subsection{Routing Decision and Resource Scaling Logic}
+\label{subsec:decision_logic}
+
+Let $\hat{y}_i$ denote the valid latency estimate of request $i$ and $\tau_r$ the configured routing threshold. When prediction-assisted routing is enabled, the routing policy is represented by
+\begin{equation}
+\pi_i =
+\begin{cases}
+\text{least-inflight}, & \text{valid prediction and } \hat{y}_i \geq \tau_r,\\
+\text{round-robin}, & \text{otherwise}.
+\end{cases}
+\end{equation}
+Both policies operate over the currently eligible backend pool. If no healthy destination is available, the request is not assigned to an unhealthy backend solely to preserve the predictive policy.
+
+The scaling controller collects recent valid predictions into closed one-second buckets and computes a mean level and the difference between newer and older bucket means. Scaling up requires sustained high estimates and a non-decreasing trend; scaling down requires sustained low estimates and a non-increasing trend. Prediction coverage, sample count, freshness, backend health, cooldown and capacity bounds are checked before action. If sufficient trustworthy observations are unavailable, the controller holds capacity rather than interpreting an invalid prediction as zero latency.
+
+\begin{table}[htbp]
+\centering
+\caption{System C example policy settings (verify final run configuration)}
+\label{tab:system_c_policy}
+\begin{tabular}{@{}p{6.8cm}p{5.8cm}@{}}
+\toprule
+\textbf{Parameter} & \textbf{Archived example value} \\
+\midrule
+Routing threshold & 300 ms \\
+Scaling upper / lower thresholds & 400 / 150 ms \\
+Prediction observation window & 10 seconds \\
+Minimum prediction samples & 20 \\
+Scale-up / scale-down hold duration & 10 / 30 seconds \\
+Scaling cooldown & 30 seconds \\
+Active instance range & 2--5 \\
+RPC timeout / pending admission cap & 5 ms / 32 requests \\
+Telemetry freshness limit & 5 seconds \\
+Controller monitoring interval & 1 second \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The settings in Table~\ref{tab:system_c_policy} are drawn from the archived example configuration, not asserted to be the final calibrated values. The final comparison should be accompanied by the actual run configuration. The RPC safety timeout is not a demonstrated end-to-end latency guarantee. Decision logging records the source and reason, prediction value and reference backend, selected backend, routing policy, timing measurements and run/experiment identifiers. Scaling logs record controller decisions and actual changes in pool membership.
+
+% FIGURE: two swimlanes. Request lane -> valid prediction? false -> RR; true ->
+% threshold? yes -> least-inflight; no -> RR; reserve healthy backend -> execute.
+% Controller lane: fresh closed prediction buckets -> enough/healthy? no -> hold;
+% high+nondecreasing sustained? -> up if <5; low+nonincreasing sustained? -> down
+% if >2; otherwise hold; cooldown/health/drain guards -> Docker -> pool update.
+\methodfigure{system_c_decision_flow}{Independent request routing and periodic scaling decision processes}{fig:decision_flow}
+
+\section{Data Collection}
+\label{sec:data_collection}
+
+\subsection{Data Sources}
+\label{subsec:data_sources}
+
+The primary data are generated by the experimental web application rather than an externally sourced benchmark dataset. System A and System B provide the request-level measurements used in offline model development. System C provides additional gateway decision logs, inference timing, prediction values, resource scaling events and backend execution records for deployment evaluation. k6 produces client-side test summaries and workload observations for all three systems.
+
+The baseline telemetry schema described in the archived application contains 29 columns, including traceability information, HTTP endpoint and method, complexity and payload characteristics, runtime observations, rolling five-second statistics, and two post-execution fields: response time and status code. Each backend writes to its own request data file, and the experiment identifier enables grouping by system, workload and run. The deployed System C telemetry extension supplies the gateway with recent system information in addition to recording actual backend response time.
+
+% FIGURE optional: actual anonymized/representative CSV excerpt, headers and 3--5 rows.
+% Highlight request_id, endpoint_id, cpu_utilization_pct, instance_count,
+% rolling_avg_latency_5s and response_time_ms; last is target, not model input.
+\methodfigure{request_telemetry_sample}{Representative backend request telemetry and separation of predictors from the post-execution target}{fig:sample_csv1}
+\label{subsec:sample_data}
+
+\subsection{Data Preprocessing}
+\label{subsec:data_preprocessing}
+
+Raw records are ingested with their provenance and processed to create consistent analytical datasets. Preprocessing encompasses schema alignment, datatype conversion, missing or invalid value assessment, verification of timestamps and identifiers, and examination of feature availability. The distinction between missing values and legitimate zero values is maintained. High response times arising under stress workloads should not be removed solely because they are statistical outliers; they may represent the system behaviour under investigation. Exclusions or transformations must be stated with their rationale and applied consistently.
+
+Dataset preparation also includes canonical endpoint representation, consistent system and experiment labels, and examination of the relationship between request metadata and resource observations. The baseline code supplies the \texttt{concurrent\_users} header using k6's virtual-user identifier rather than a validated count of concurrent users. This field should not be interpreted as instantaneous concurrency unless reconstructed and verified. It is not part of the final 15-feature contract. Likewise, identifiers and the actual status of the arriving request must not become prediction-time inputs.
+
+Model preprocessing is fitted using the training partition rather than deriving imputation or encoding parameters from validation or test outcomes. The stored preprocessing pipeline is reused unchanged during inference. Leakage checks focus on pre-execution availability, separation of labels from features, chronological or group partition integrity, and the handling of historical features at split boundaries.
+
+\subsection{Workload Design and Experiment Protocol}
+\label{sec:phase_ab}
+\label{subsec:phase_ab}
+
+The baseline protocol defines 23 workloads using k6. Experiments 01--18 evaluate six individual endpoints across steady, peak and burst patterns; Experiments 19--23 combine all six endpoints under steady, peak, burst, mixed dynamic and mixed stress patterns. The combined scripts select endpoints according to a weighted distribution: 30\% each for L1 and L2, 15\% each for M1 and M2, and 5\% each for H1 and H2. The archived workload scripts use one-second think time and random request selection. Consequently, equivalent workload profiles do not imply identical request sequences or identical achieved request counts.
+
+\begin{table}[htbp]
+\centering
+\caption{Baseline experimental workload matrix}
+\label{tab:experiment_matrix}
+\small
+\begin{tabular}{@{}p{2.3cm}p{2.2cm}p{5.7cm}p{2.7cm}@{}}
+\toprule
+\textbf{Experiments} & \textbf{Traffic} & \textbf{Virtual-user profile} & \textbf{Duration} \\
+\midrule
+01--06 & Steady & 50 constant; endpoint L1--H2 & 10 min \\
+07--12 & Peak & Ramp 50 to 300; endpoint L1--H2 & 10 min \\
+13--18 & Burst & 50 baseline, ramp to 500, hold & 5 min \\
+19 & Steady & 100 constant; all endpoints & 10 min \\
+20 & Peak & Ramp 100 to 500; all endpoints & 10 min \\
+21 & Burst & 100 for 30 s, ramp to 1000 in 30 s, hold 4 min & 5 min \\
+22 & Mixed dynamic & Multiple staged workload changes & 15 min \\
+23 & Mixed stress & Multiple stages up to 1200 VUs & 15 min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final three-system comparison is restricted to Experiments 19, 20 and 21, which expose each architecture to a common mixture of all endpoint complexity levels under three contrasting traffic conditions. This subset provides a controlled operational comparison within the available execution time; it is not a complete evaluation of System C across all 23 baseline scenarios.
+
+% FIGURE: three step/ramp charts with elapsed time on horizontal and VUs vertical:
+% Exp19 100 for 600 s; Exp20 line 100 -> 500 over 600 s; Exp21 100 for 0--30 s,
+% rise to 1000 during 30--60 s, 1000 until 300 s. Use same y-scale (0--1000).
+\methodfigure{selected_workload_profiles}{Virtual-user schedules of the selected steady, peak and burst experiments}{fig:workload_profiles}
+
+\subsection{Execution and Collection Procedure}
+\label{subsec:procedure}
+
+The intended repeatable execution protocol consists of stopping the previous architecture; establishing the required database and backend initial state; launching one system; checking health, configuration and available capacity; running a selected k6 script; and retaining the summaries, backend CSV records and relevant gateway or autoscaler logs before the next experiment. The system name, experiment ID and run ID are recorded to prevent the mixing of records from distinct tests. The initial database state, warm-up procedure, cooldown and resource assignments should be verified from the run records for the final comparison rather than assumed.
+
+The final comparison archive records a selected run for each of the three systems in each of Experiments 19--21, yielding nine system--experiment observations. Earlier System C smoke and shadow observations support integration verification and are not pooled with the active-policy comparison. Where a diagnostic run was repeated, the retained run should be identified transparently by its manifest rather than selected solely because it produced a favourable metric.
+
+\section{Testing and Evaluation Strategy}
+\label{sec:validation_metrics}
+
+\subsection{Evaluation Metrics}
+\label{subsec:evaluation_metrics}
+
+The evaluation is divided into offline regression performance, online prediction performance, operational latency and reliability, decision overhead, and resource capacity. MAE, RMSE and $R^2$ are defined in Chapter 2 and used for both offline and matched runtime prediction evaluation. Underprediction and overprediction proportions provide complementary information about the direction of errors.
+
+For runtime analysis, let $N_d$ denote the number of gateway decision records for the run, $N_p$ the number with a valid real model prediction, and $N_m$ the number of such predictions matched uniquely to actual backend records. The following separate ratios are used:
+\begin{align}
+\mathrm{Prediction\ availability} &= 100\frac{N_p}{N_d}, \\
+\mathrm{Valid\ prediction\ match\ rate} &= 100\frac{N_m}{N_p}, \\
+\mathrm{Overall\ matched\ prediction\ rate} &= 100\frac{N_m}{N_d}.
+\end{align}
+Ratios are undefined where their denominator is zero. A high match rate among valid predictions does not establish that predictions were available for all incoming requests.
+
+\begin{table}[htbp]
+\centering
+\caption{Evaluation metrics and interpretation}
+\label{tab:metrics_plan}
+\small
+\begin{tabular}{@{}p{3.3cm}p{4.6cm}p{4.8cm}@{}}
+\toprule
+\textbf{Evaluation aspect} & \textbf{Metrics} & \textbf{Measurement source} \\
+\midrule
+Predictive accuracy & MAE, RMSE, $R^2$, signed error proportions & Matched actual/predicted backend latency \\
+Prediction reliability & Valid availability, matching, failure reasons & Gateway decision JSONL and backend CSV \\
+Client performance & Mean, median, p95 latency, throughput and HTTP failure rate & k6 summary \\
+Backend performance & Mean, median, p95, p99 latency and failure rate & Backend CSV \\
+Decision overhead & Mapping, inference, RPC, queueing and pre-routing time & System C instrumentation \\
+Routing behaviour & Round-robin and least-inflight distribution & Gateway decision records \\
+Scaling and capacity & Active-pool timeline, first scale-up, event counts, peak and average pool size & Autoscaler records and pool observations \\
+Capacity efficiency & Successful requests per instance-second & Successful requests and integrated pool capacity \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Resource capacity over a run is represented by pool instance-seconds, calculated as the time integral of the active instance count:
+\begin{equation}
+C=\int_{0}^{T} n(t)\,dt,
+\qquad
+E=\frac{N_{\mathrm{success}}}{C}.
+\end{equation}
+For a piecewise constant pool, $C$ is obtained by summing instance count multiplied by the duration of each interval. $E$ is successful requests per backend instance-second, a capacity-efficiency proxy rather than a measure of monetary cost, physical energy use or all service resource consumption. The capacity metric does not include additional gateway or inference resource usage.
+
+\subsection{Testing Approach}
+\label{subsec:testing_approach}
+
+\textbf{Offline evaluation.}
+Candidate models are compared using the relevant training and validation configurations rather than treating rows from separate time or workload partitions as interchangeable. The finalization process checks model artifacts, declared feature order, fitted estimator configuration and benchmarked predictions. Test evaluation after frozen candidate selection is treated as secondary because the saved delivery metadata explicitly identifies the test set as previously used. Fresh operational runs provide a distinct assessment of the deployed framework, though the selected traffic profiles themselves are known.
+
+\textbf{Integration and shadow evaluation.}
+The archived System C project includes tests for feature mapping, inference, reference-model agreement, routing and scaling policy logic. These tests define checks for contract validity, input consistency and decision behaviour; they are not evidence that every test passed in every revision. Initial smoke and shadow runs verify that a request can receive an estimate without allowing that estimate to change the ordinary round-robin routing or scaling policy. The Exp-01 shadow experiment provides request-level integration evidence distinct from the final active comparison. Synthetic predictions, used for plumbing tests where applicable, are excluded from real-model accuracy calculations.
+
+\textbf{Online request-level validation.}
+For each evaluated System C run, gateway prediction records and backend response-time rows are matched using unique request identifiers within the same run. Only finite real-model predictions with a unique actual backend record contribute to MAE, RMSE and $R^2$. Duplicate, unmatched and unavailable records are counted separately. The actual response time is the backend measurement, not the k6 client response duration. The evaluation also groups matches according to whether the actual selected backend equals the reference backend used by the model; this is necessary because the runtime estimate is reference-conditional.
+
+% FIGURE: left Gateway decisions JSONL (request_id, real prediction, reference,
+% selected backend, reason, timing) and right backend CSV (request_id, actual ms,
+% instance_id, endpoint); join by run + unique request_id -> matched -> MAE/RMSE/R2,
+% under/over; unmatched/duplicate/no-model -> separate availability accounting.
+% k6 summary not connected as prediction ground truth.
+\methodfigure{prediction_evaluation_join}{Request-level matching of pre-routing predictions and actual backend response times}{fig:prediction_join}
+
+\textbf{Comparative system validation.}
+Systems A, B and C are evaluated sequentially using the selected common combined-endpoint workload profiles. Client metrics are computed from k6 summaries, backend metrics from request telemetry, and scaling timelines from relevant controller logs. Endpoint-level and complexity-group comparisons, prediction availability, routing-policy distributions and time-binned performance are examined to identify where architectural behaviour differs. These are aggregate comparisons because randomized request mixes and achieved throughput vary by system. Client and backend measurements are analyzed separately rather than combined into a single latency series.
+
+% FIGURE: 3x3 experiment matrix: A/B/C rows, Exp19/20/21 columns; each cell one
+% retained run. Arrows -> k6 summary, per-backend CSV, C decision and B/C scale logs
+% -> common comparison table; separate branch C prediction evaluation.
+\methodfigure{comparative_evaluation_workflow}{Three-system evaluation under matched steady, peak and burst workload profiles}{fig:comparative_evaluation}
+
+\subsection{Experimental Validity and Challenges}
+\label{subsec:challenges}
+
+The shared application design, endpoint taxonomy and workload profiles provide controls for the comparative study. However, several validity considerations remain. The workload scripts are randomized and closed-loop, meaning that higher response time can itself reduce the achieved request rate. The experiments are therefore profile-matched rather than request-matched. Moreover, the archived comparison manifest contains one retained observation per system--scenario combination and does not establish repeated-trial confidence intervals. Observed differences are descriptive for the evaluated runs rather than estimates of statistical significance.
+
+System C introduces an inference service, a telemetry-specific application image and distinct decision logic. Accordingly, the comparison evaluates the whole integrated architecture; without component-level ablation runs, the isolated causal effect of routing, scaling or inference cannot be established. Differences in active backend counts, reference feature mapping, database state, host contention, timestamp alignment and missing backend records can also influence results and must be reported.
+
+The deployment model remains experimental, and real-time predictions may be unavailable or inaccurate under different traffic conditions. Model-side computation timing is not equivalent to total decision latency. The reference-backend mismatch introduces a further constraint on interpreting online accuracy when the actual execution backend differs from the reference. These considerations motivate reporting prediction error, coverage, and actual operational performance together rather than relying on a single favorable metric.
+
+\section{Chapter Summary}
+\label{sec:methodology_summary}
+
+This chapter described the experimental design, development environment, static and reactive baseline architectures, prediction-assisted System C architecture, data engineering, model development, and runtime integration. It specified the endpoint and workload taxonomy, six offline validation configurations, and the deployed model's ordered feature contract. The evaluation approach distinguishes offline regression performance, matched online prediction accuracy, prediction availability, inference overhead and comparative web application behaviour. The following chapter presents and interprets the results obtained using these procedures.
+
+%% AUTHOR CHECK BEFORE SUBMISSION:
+%% 1. Complete physical host table and verify actual final run .env, image tags and thresholds.
+%% 2. Verify actual split manifest and exact date/host/seed state of every retained experiment;
+%%    counts are from final_selection/secondary test output, not window-level records.
+%% 3. Add images from the figure plan; remove placeholder boxes only after figures are added.
+%% 4. Confirm any obsolete intermediate appendices still describing planned System C are updated.
+%% 5. Do not relabel non-independent offline test data as independent holdout.

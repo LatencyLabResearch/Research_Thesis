@@ -1,0 +1,116 @@
+%% chapters/chapter01/chapter01.tex
+%% CHAPTER 1: INTRODUCTION
+
+\chapterfigpath{chapter01}
+
+\chapter{Introduction}
+\label{chap:introduction}
+
+
+\section{Background and Motivation}
+\label{sec:background}
+
+Modern web applications operate in highly dynamic environments where workload patterns are unpredictable and user demand fluctuates rapidly. Maintaining low response time and consistent performance is critical for user satisfaction and for meeting service-level objectives (SLOs). Traditional Web Application Performance Management (WAPM), however, still relies primarily on static heuristic rules and reactive scaling mechanisms that respond to performance degradation only after it has already occurred. These conventional methods struggle with the stochastic and burst nature of real-world traffic and largely ignore contextual information that is available at the moment a request arrives, such as system resource usage and request characteristics, resulting in inefficient decision-making and delayed responses to performance issues.
+
+Recent advances in machine learning have produced models capable of predicting system behaviour, particularly request latency, with strong accuracy. However, most existing research treats prediction as an offline analysis task and does not integrate predictions into real-time operational decisions. This project addresses that gap by proposing a proactive performance-management framework that incorporates real-time machine learning inference directly into the request-handling path, enabling immediate, informed decisions such as intelligent request routing and proactive resource scaling.
+
+
+\section{Problem Statement}
+\label{sec:problem_statement}
+
+Current approaches to WAPM face three persistent limitations that motivate this research.
+
+\begin{enumerate}
+    \item \textbf{Static, rule-based decision logic.} ``If-then'' rules cannot manage the unpredictable and dynamic nature of modern cloud environments, and fail to adapt as interference effects and workload patterns change in multi-instance systems.
+
+    \item \textbf{Reactive rather than proactive control.} Performance issues are addressed only after they occur, producing a systematic ``performance lag'' in which the system is always reacting after user-facing latency has already increased.
+
+    \item \textbf{Underuse of pre-execution data.} Information available at the moment a request arrives -- such as system load, active connections, and resource utilisation -- is often ignored during routing and scaling decisions, leading to inefficient resource allocation.
+\end{enumerate}
+
+Although machine learning offers a promising route to address these limitations, most prior work focuses on offline latency prediction rather than integrating predictions into live system operations, and the time required to generate a prediction (decision latency) can itself erode the value of an otherwise accurate model in a real-time setting. This research addresses that gap by designing, implementing, and evaluating a framework that integrates latency prediction directly into system operations to enable proactive performance optimisation.
+
+
+\section{Research Objectives}
+\label{sec:objectives}
+
+The primary objective of this research is to design, implement, and evaluate a proactive performance-management framework that leverages real-time machine learning predictions at the point of request arrival to improve web application responsiveness and system efficiency. This is pursued through five specific objectives:
+
+\begin{enumerate}
+    \item To analyse the impact of dynamic and non-stationary workloads on web application latency under varying traffic conditions.
+
+    \item To evaluate the effectiveness of real-time request-level and system-level features for latency prediction.
+
+    \item To develop and compare machine learning models on the basis of both predictive accuracy and inference efficiency.
+
+    \item To investigate the impact of prediction-driven decision-making on request routing and resource allocation.
+
+    \item To evaluate the proposed proactive framework against traditional reactive approaches using response time, stability, and tail-latency metrics.
+\end{enumerate}
+
+
+\section{Research Questions}
+\label{sec:research_questions}
+
+This research addresses the following questions:
+
+\begin{enumerate}
+    \item \textbf{RQ1:} How accurately can per-request response latency be predicted from features available at the moment of request arrival?
+
+    \item \textbf{RQ2:} Does routing and scaling driven by real-time latency prediction improve response-time and stability metrics (median, p95, p99 latency, throughput, and error rate) relative to a static baseline and a reactive CPU-threshold baseline?
+
+    \item \textbf{RQ3:} What is the inference-time overhead of the prediction step, and does the net latency benefit of prediction-driven decisions outweigh that overhead?
+\end{enumerate}
+
+
+\section{Scope and Limitations}
+\label{sec:scope}
+
+\subsection{Scope}
+\label{subsec:scope}
+
+This research focuses on:
+\begin{itemize}
+    \item A controlled, containerized experimental platform (Docker Compose, Node.js/Express, PostgreSQL, Nginx/OpenResty) rather than a public production system.
+    \item Six REST API endpoints spanning a light/moderate/heavy complexity taxonomy, chosen to be representative of common web-application operations (single-row reads, writes with validation, and aggregation-heavy reporting queries).
+    \item Pre-execution request- and system-level telemetry as the exclusive feature source for latency prediction, deliberately excluding intrusive active probing.
+    \item Three directly comparable systems -- a static Round-Robin baseline, a reactive CPU-threshold autoscaling baseline, and a proactive ML-driven routing/scaling system -- evaluated under identical, reproducible, deterministic k6 traffic patterns (Steady, Peak, and Burst).
+\end{itemize}
+
+\subsection{Limitations}
+\label{subsec:limitations}
+
+At the time of this interim report, the following limitations apply:
+\begin{itemize}
+    \item System C (the proactive ML-driven system) is architecturally specified but not yet implemented; empirical comparison across all three systems will only be possible in Semester 2.
+    \item The System B (reactive autoscaling) data-collection cycle had not yet been executed at the time of writing, so cross-system comparisons in this report are necessarily limited to System A.
+    \item All experiments are conducted on a single-host containerized platform rather than a distributed, multi-node production deployment, which may affect the generalisability of absolute latency figures (though not the relative comparison between systems).
+    \item The endpoint taxonomy, while designed to span light, moderate, and heavy complexity tiers, covers six endpoints against a single relational schema and may not capture all real-world API design patterns.
+\end{itemize}
+
+
+\section{Significance of the Study}
+\label{sec:significance}
+
+This research contributes to the field by:
+
+\begin{itemize}
+    \item Providing an integrated framework that couples real-time latency prediction directly to routing and scaling decisions, addressing a gap identified across the reviewed literature between offline prediction research and operational decision-making.
+    \item Offering a controlled, three-system experimental design (static, reactive, and proactive) that isolates the specific contribution of predictive decision-making from confounds such as load-balancer infrastructure capability.
+    \item Producing a large, structurally consistent, leakage-free telemetry dataset (an estimated 245,000--335,000 labelled samples per system) suitable for training and benchmarking latency-prediction models.
+    \item Documenting practical engineering lessons -- including the risk that naively applied ML-based routing can underperform simple heuristics -- that are directly relevant to practitioners considering predictive WAPM adoption.
+\end{itemize}
+
+
+\section{Thesis Organization}
+\label{sec:organization}
+
+This thesis is organized as follows:
+
+\textbf{Chapter 2: Literature Review} presents a systematic review of more than twenty peer-reviewed and preprint sources spanning latency prediction, predictive resource management, real-time ML inference, and web-performance frameworks, positioning the current study within that literature.
+
+\textbf{Chapter 3: Methodology} describes the three-system experimental architecture, the tools and technologies selected, the endpoint complexity taxonomy, the telemetry and feature-engineering pipeline, the validation controls, and the data-collection protocol and progress to date.
+
+\textbf{Chapter 4: Results and Analysis} presents the current implementation and data-collection status, preliminary analysis of the completed System A telemetry, and a discussion of the early insights these results provide.
+
+\textbf{Chapter 5: Conclusion} summarises the progress made to date, the limitations of the interim findings, and the plan for completing System B data collection and implementing System C in Semester 2.

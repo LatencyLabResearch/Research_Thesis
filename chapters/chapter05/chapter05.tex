@@ -1,0 +1,71 @@
+%% chapters/chapter05/chapter05.tex
+%% CHAPTER 5: CONCLUSION
+
+\chapterfigpath{chapter05}
+
+\chapter{Conclusion}
+\label{chap:conclusion}
+
+
+\section{Summary of Research}
+\label{sec:summary}
+
+This interim report has presented the literature review, experimental design, system architecture, and current data-collection progress for a proactive machine-learning framework for real-time web-application performance optimisation. A systematic review of twenty-four sources established that latency prediction is feasible from pre-execution features and that prediction is most valuable when integrated with routing and scaling decisions, while also identifying a specific gap -- the scarcity of integrated, dual-baseline-evaluated prediction-to-decision systems for web applications -- that this project is designed to close.
+
+In response to that gap, the team has designed and implemented a controlled three-system architecture. System A (static baseline) and System B (reactive autoscaling baseline) are both fully implemented as containerized Node.js/Express applications sharing an identical 28-column telemetry schema and endpoint-complexity taxonomy. A 23-experiment protocol spanning Steady, Peak, and Burst traffic across isolated and combined endpoint workloads has been designed and, for System A, fully executed, yielding a validated dataset with confirmed tier-based throughput separation and zero label leakage. System B is developed and deployed but awaits its own data-collection cycle, and System C remains at the specification stage pending Semester 2 model development.
+
+
+\section{Key Findings to Date}
+\label{sec:contributions}
+
+At this stage of the research, the following findings and contributions have been established:
+
+\begin{enumerate}
+    \item \textbf{A validated three-system experimental architecture} that isolates the contribution of predictive decision-making from confounds such as load-balancer infrastructure capability, addressing a specific gap identified in the literature review.
+
+    \item \textbf{A complete, leakage-free System A dataset} spanning 18 of 23 designed experiments, confirming that pre-execution telemetry is sufficient for latency-prediction feature engineering and that the endpoint-complexity taxonomy produces the expected tier-based throughput separation.
+
+    \item \textbf{A fully developed System B reactive baseline}, including an OpenResty/Lua load balancer and a CPU-threshold autoscaler daemon with documented, research-relevant configuration parameters (Table~\ref{tab:autoscaler_config}), ready for its data-collection cycle.
+
+    \item \textbf{An architecturally specified System C}, reusing System B's load-balancing and pool-update infrastructure, positioned for direct implementation once model-training results from the combined System A/B dataset are available.
+\end{enumerate}
+
+
+\section{Limitations of the Interim Findings}
+\label{sec:limitations}
+
+The findings presented in this report should be interpreted in light of the following limitations, which are specific to this stage of the research:
+
+\begin{itemize}
+    \item \textbf{Single-system analysis:} preliminary analysis (Chapter~\ref{chap:results}) is scoped entirely to System A, since System B's experiment matrix had not yet been executed at the time of writing; no cross-system latency comparison is yet possible.
+
+    \item \textbf{System C is unimplemented:} all claims about System C's expected performance are derived from the literature review and architectural specification rather than from empirical measurement, and remain to be tested in Semester 2.
+
+    \item \textbf{Single-host containerized deployment:} all experiments to date have been conducted on a single-host Docker Compose platform rather than a distributed, multi-node production environment.
+
+    \item \textbf{Incomplete Phase A/B coverage:} 5 of the 23 designed System A experiments remain to be executed, and the full System B matrix has not yet started.
+\end{itemize}
+
+
+\section{Immediate Next Steps}
+\label{sec:future_work}
+
+The following steps follow directly from the 25-week project schedule established at the proposal stage and keep the team on track to deliver a fully evaluated three-system comparison by the end of Semester 2:
+
+\begin{enumerate}
+    \item Execute the full 23-experiment protocol against System B to complete the reactive-baseline dataset, and complete the last 5 experiments of the System A matrix.
+
+    \item Merge and preprocess the System A and System B datasets, applying the CPU-scaling normalisation documented in Section~\ref{sec:system_b} and the data-quality controls documented in Section~\ref{subsec:challenges}.
+
+    \item Train and compare candidate latency-prediction models (Linear Regression, Random Forest, Gradient Boosting) on the merged dataset, evaluated on MAE, RMSE, R\textsuperscript{2}, and per-tier accuracy (RQ1).
+
+    \item Implement the System C ML inference sidecar and Lua routing/scaling integration described in Section~\ref{sec:system_c}.
+
+    \item Execute the matched-replay evaluation of System C against both System A and System B (RQ2, RQ3), as specified in the evaluation-metrics plan (Table~\ref{tab:metrics_plan}).
+\end{enumerate}
+
+
+\section{Concluding Remarks}
+\label{sec:concluding_remarks}
+
+At the mid-point of this study, the team has established a literature-grounded rationale for proactive, prediction-driven web application performance management, and has translated that rationale into a controlled, reproducible three-system experimental platform. The completed System A dataset already provides encouraging structural validation -- confirming tier-based throughput separation and a leakage-free feature-capture pipeline -- ahead of the model-training and System C implementation work planned for Semester 2. The remaining work is well-scoped and directly actionable: complete the System B data-collection cycle, train and select a latency-prediction model, implement System C, and conduct the matched-replay evaluation that will determine whether prediction-driven routing and scaling can measurably outperform both the static and reactive baselines established in this report.

@@ -1,0 +1,47 @@
+%% appendices/appendixA.tex
+%% APPENDIX A: SOURCE CODE
+
+\chapter{Source Code}
+\label{app:code}
+
+This appendix presents the key source-code components referenced in Chapter~\ref{chap:methodology} and Chapter~\ref{chap:results}. Each listing shows the complete file as implemented in the project repository, with line numbers added for reference. Only the middleware, routing, autoscaling, and schema-definition files central to the experimental design are reproduced here; supporting boilerplate (package configuration, Express route handlers for individual endpoints, and Docker image build files) is omitted for brevity but is available in the project repository.
+
+
+% \section{Telemetry Middleware}
+% \label{sec:app_middleware}
+
+% Listing~\ref{lst:app_middleware_collector} shows \texttt{metricsCollector.js}, the middleware responsible for pre-execution feature capture described in Section~\ref{sec:feature_engineering}. It computes the rolling-window statistics (Section~\ref{sec:feature_engineering}) from an in-memory circular buffer at request-arrival time, classifies the endpoint against the fixed taxonomy in Table~\ref{tab:endpoint_taxonomy}, and records \texttt{response\_time\_ms} only in the response \texttt{'finish'} handler -- which is the specific code path that enforces the pre-execution/post-execution separation and the zero-label-leakage guarantee discussed in Section~\ref{sec:preliminary_analysis}.
+
+% \lstinputlisting[language=JavaScript, caption={metricsCollector.js -- pre-execution feature capture and rolling-window telemetry}, label={lst:app_middleware_collector}]{appendices/code/metricsCollector.js}
+
+% Listing~\ref{lst:app_middleware_logger} shows \texttt{requestLogger.js}, which serialises the captured feature-and-label record to the 28-column CSV schema on every request completion.
+
+% \lstinputlisting[language=JavaScript, caption={requestLogger.js -- CSV serialisation of the feature-and-label record}, label={lst:app_middleware_logger}]{appendices/code/requestLogger.js}
+
+
+% \section{OpenResty Balancer Script}
+% \label{sec:app_balancer}
+
+% Listing~\ref{lst:app_balancer} shows \texttt{balancer.lua}, the Round Robin routing script used by System~B (Section~\ref{sec:system_b}) and reused unmodified by System~C's infrastructure (Section~\ref{sec:system_c}). The active pool is read from the \texttt{ngx.shared.autoscaler} shared-memory dictionary rather than passed over the network, which is the specific mechanism that gives System~B's pool updates zero-downtime, inter-process-communication-free propagation as described in Section~\ref{sec:system_b}.
+
+% \lstinputlisting[language={[5.1]Lua}, caption={balancer.lua -- Round Robin routing via shared-memory pool}, label={lst:app_balancer}]{appendices/code/balancer.lua}
+
+
+% \section{Autoscaler Daemon}
+% \label{sec:app_autoscaler}
+
+% Listing~\ref{lst:app_autoscaler} shows \texttt{autoscaler/index.js}, the CPU-threshold scaling daemon whose configuration parameters are documented in Table~\ref{tab:autoscaler_config}. The listing shows the three engineering controls discussed in Section~\ref{sec:system_b} directly in code: the \texttt{inCycle} guard against overlapping polling cycles (lines~141--143), the \texttt{BASE\_IDS} check that protects the two base instances from being scaled down (line~212), and the 5-second drain sleep before a container is stopped (line~217).
+
+% \lstinputlisting[language=JavaScript, caption={autoscaler/index.js -- CPU-threshold scaling logic}, label={lst:app_autoscaler}]{appendices/code/autoscaler_index.js}
+
+
+% \section{Database Layer}
+% \label{sec:app_schema}
+
+% Listing~\ref{lst:app_db} shows \texttt{db.js}, the shared PostgreSQL connection-pool configuration used identically by System~A and System~B (Section~\ref{sec:tools_and_technologies}).
+
+% \lstinputlisting[language=JavaScript, caption={db.js -- PostgreSQL connection pool configuration}, label={lst:app_db}]{appendices/code/db.js}
+
+% Listing~\ref{lst:app_init} shows \texttt{init.js}, the idempotent schema-initialisation script that creates the \texttt{users} and \texttt{orders} tables referenced by the endpoint complexity taxonomy (Table~\ref{tab:endpoint_taxonomy}), together with their indexes, the \texttt{updated\_at} trigger, and the deterministic seed data (20 users, 200 orders) used as the starting state for every experiment run.
+
+% \lstinputlisting[language=JavaScript, caption={init.js -- Idempotent database schema initialisation and seed data}, label={lst:app_init}]{appendices/code/init.js}
