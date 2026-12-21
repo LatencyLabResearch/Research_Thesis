@@ -455,6 +455,16 @@
 }
 
 \lstset{style=codestyle}
+% UTF-8 support for common characters in source-code listings
+\lstset{
+    inputencoding=utf8,
+    extendedchars=true,
+    literate=
+        {—}{{-}}1
+        {–}{{-}}1
+        {─}{{-}}1
+        { }{{ }}1
+}
 
 % Define C# language for listings
 \lstdefinelanguage{CSharp}{
@@ -464,6 +474,135 @@
     morecomment=[s]{/*}{*/},
     morestring=[b]",
     morestring=[b]',
+}
+
+
+% Define JavaScript language for listings
+\lstdefinelanguage{JavaScript}{
+    keywords={
+        break, case, catch, continue, debugger, default, delete, do,
+        else, finally, for, function, if, in, instanceof, new, return,
+        switch, this, throw, try, typeof, var, void, while, with,
+        let, const, class, export, import, from, as, async, await, of
+    },
+    sensitive=true,
+    morecomment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]',
+    morestring=[b]"
+}
+
+% Define Python language for listings
+\lstdefinelanguage{Python}{
+    keywords={
+        False, None, True, and, as, assert, async, await,
+        break, class, continue, def, del, elif, else, except,
+        finally, for, from, global, if, import, in, is,
+        lambda, nonlocal, not, or, pass, raise, return,
+        try, while, with, yield
+    },
+    sensitive=true,
+    morecomment=[l]{\#},
+    morestring=[b]',
+    morestring=[b]",
+    morestring=[s]{"""}{"""},
+    morestring=[s]{'''}{'''}
+}
+
+% Define Lua language for listings
+\lstdefinelanguage{Lua}{
+    keywords={
+        and, break, do, else, elseif, end, false, for,
+        function, if, in, local, nil, not, or, repeat,
+        return, then, true, until, while
+    },
+    sensitive=true,
+    morecomment=[l]{--},
+    morecomment=[s]{--[[}{]]},
+    morestring=[b]',
+    morestring=[b]"
+}
+
+% Define JSON language for listings
+\lstdefinelanguage{JSON}{
+    basicstyle=\ttfamily\footnotesize,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    morestring=[b]",
+    stringstyle=\color{codepurple},
+    literate=
+        *{0}{{{\color{codeblue}0}}}{1}
+         {1}{{{\color{codeblue}1}}}{1}
+         {2}{{{\color{codeblue}2}}}{1}
+         {3}{{{\color{codeblue}3}}}{1}
+         {4}{{{\color{codeblue}4}}}{1}
+         {5}{{{\color{codeblue}5}}}{1}
+         {6}{{{\color{codeblue}6}}}{1}
+         {7}{{{\color{codeblue}7}}}{1}
+         {8}{{{\color{codeblue}8}}}{1}
+         {9}{{{\color{codeblue}9}}}{1}
+         {:}{{{\color{black}:}}}{1}
+         {,}{{{\color{black},}}}{1}
+         {\{}{{{\color{black}\{}}}{1}
+         {\}}{{{\color{black}\}}}}{1}
+         {[}{{{\color{black}[}}}{1}
+         {]}{{{\color{black}]}}}{1}
+}
+
+% YAML language
+\lstdefinelanguage{YAML}{
+    keywords={true,false,null,yes,no,on,off},
+    sensitive=false,
+    morecomment=[l]{\#},
+    morestring=[b]',
+    morestring=[b]",
+    alsoletter={-},
+}
+
+% Nginx configuration language
+\lstdefinelanguage{Nginx}{
+    keywords={
+        events,http,server,location,upstream,
+        include,worker_processes,worker_connections,
+        listen,server_name,proxy_pass,
+        proxy_set_header,proxy_connect_timeout,
+        proxy_read_timeout,proxy_send_timeout,
+        keepalive_timeout,access_log,error_log,
+        load_module, map, resolver
+    },
+    sensitive=true,
+    morecomment=[l]{\#},
+    morestring=[b]',
+    morestring=[b]"
+}
+
+% SQL language
+\lstdefinelanguage{SQL}{
+    keywords={
+        SELECT,FROM,WHERE,INSERT,INTO,VALUES,UPDATE,
+        SET,DELETE,CREATE,TABLE,DATABASE,INDEX,
+        PRIMARY,KEY,FOREIGN,REFERENCES,NOT,NULL,
+        UNIQUE,CHECK,DEFAULT,ALTER,DROP,JOIN,
+        INNER,LEFT,RIGHT,ON,AND,OR,ORDER,BY,
+        GROUP,HAVING,COUNT,SUM,AVG,AS,ASC,DESC,
+        SERIAL,INTEGER,VARCHAR,TEXT,BOOLEAN,
+        TIMESTAMP,RETURNING
+    },
+    sensitive=false,
+    morecomment=[l]{--},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]',
+    morestring=[b]"
+}
+
+% Environment configuration files
+\lstdefinelanguage{Env}{
+    morecomment=[l]{\#},
+    morestring=[b]',
+    morestring=[b]",
+    basicstyle=\ttfamily\footnotesize,
+    keepspaces=true
 }
 
 %% ============================================================================
