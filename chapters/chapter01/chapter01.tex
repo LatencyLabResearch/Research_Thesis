@@ -6,60 +6,109 @@
 \chapter{Introduction}
 \label{chap:introduction}
 
-
-\section{Background and Motivation}
+\section{Background}
 \label{sec:background}
 
-Modern web applications operate in highly dynamic environments where workload patterns are unpredictable and user demand fluctuates rapidly. Maintaining low response time and consistent performance is critical for user satisfaction and for meeting service-level objectives (SLOs). Traditional Web Application Performance Management (WAPM), however, still relies primarily on static heuristic rules and reactive scaling mechanisms that respond to performance degradation only after it has already occurred. These conventional methods struggle with the stochastic and burst nature of real-world traffic and largely ignore contextual information that is available at the moment a request arrives, such as system resource usage and request characteristics, resulting in inefficient decision-making and delayed responses to performance issues.
+The increasing reliance on web applications across domains such as electronic commerce, financial services, healthcare, education, and enterprise information systems has made application performance an essential aspect of modern software engineering. Users expect web applications to provide fast, reliable, and uninterrupted services regardless of fluctuations in workload intensity or resource demand. Consequently, maintaining low response latency, high availability, and efficient resource utilization has become an important requirement in the design and operation of web-based systems.
 
-Recent advances in machine learning have produced models capable of predicting system behaviour, particularly request latency, with strong accuracy. However, most existing research treats prediction as an offline analysis task and does not integrate predictions into real-time operational decisions. This project addresses that gap by proposing a proactive performance-management framework that incorporates real-time machine learning inference directly into the request-handling path, enabling immediate, informed decisions such as intelligent request routing and proactive resource scaling.
+Modern web applications frequently operate in dynamic environments characterized by varying request arrival rates, concurrent users, heterogeneous endpoint complexities, and fluctuating resource utilization. These conditions can result in unpredictable performance behaviour, particularly during sudden traffic peaks and burst workloads. An increase in incoming requests may lead to resource contention, request queueing, database bottlenecks, and increased response latency. Such performance degradation can negatively affect user experience, service reliability, and compliance with service-level objectives (SLOs).
+
+Web Application Performance Management (WAPM) encompasses techniques and mechanisms used to monitor, evaluate, and optimize the operational performance of web applications. Conventional performance management approaches commonly employ load balancing and resource scaling mechanisms to distribute incoming workloads and maintain service availability. Static load balancing algorithms, such as round-robin, distribute requests among available backend instances according to predefined rules. Although these approaches are relatively simple and computationally efficient, they do not explicitly consider the anticipated execution latency of individual requests or variations in the computational requirements of different application endpoints.
+
+Reactive autoscaling mechanisms provide greater adaptability by adjusting the number of active backend instances in response to observed system conditions, such as central processing unit (CPU) utilization. However, these mechanisms generally initiate scaling decisions after a predefined threshold has been reached. The time required to detect increasing resource demand, initiate scaling, and make additional instances available may allow performance degradation to occur before corrective action becomes effective.
+
+The development of machine learning (ML) techniques has introduced new opportunities for addressing these limitations through predictive performance management. Existing studies have investigated the use of machine learning for response-time prediction, workload forecasting, and resource provisioning in web and cloud environments. Research by Amannejad et al. (2019), Mohamed and El-Gayar (2021), and Moreno-Vozmediano et al. (2019), as discussed in the literature review, provides a foundation for investigating the relationship between performance prediction and resource management.
+
+In the context of web applications, request characteristics and system-level telemetry available at the point of request arrival can provide information about the conditions under which an incoming request is expected to execute. Such information may include endpoint complexity, request type, resource utilization, active connections, request arrival rates, and historical latency measurements. By learning relationships between these characteristics and observed response times, machine learning models can estimate the expected execution latency of an incoming request before its actual processing begins.
+
+Nevertheless, obtaining an accurate latency prediction does not necessarily guarantee improved application performance. The practical effectiveness of a predictive model depends on its ability to generate timely predictions and the manner in which those predictions are incorporated into operational decisions. Inference overhead, prediction errors, telemetry freshness, and the availability of predictions under intensive workloads may influence the overall effectiveness of a prediction-driven system.
+
+This research introduces a decision-aware machine learning framework for pre-execution latency prediction in web applications. Unlike approaches that treat latency prediction solely as an offline analytical task, the proposed framework integrates real-time latency estimation into the request-handling process to support adaptive routing and resource scaling decisions.
+
+To investigate the effectiveness of this approach, three experimental web application architectures are developed and evaluated: a static round-robin baseline, a reactive autoscaling baseline, and a machine learning-assisted predictive system. Through controlled workload experiments, the study investigates both the predictive capability of machine learning models and the operational implications of incorporating latency predictions into web application performance management.
 
 
 \section{Problem Statement}
 \label{sec:problem_statement}
 
-Current approaches to WAPM face three persistent limitations that motivate this research.
+Maintaining consistent web application performance under dynamic and unpredictable workloads remains a significant challenge in modern software engineering. Although conventional load balancing and autoscaling techniques provide mechanisms for distributing workloads and managing computational resources, their effectiveness may be limited when application demands change rapidly or when incoming requests have substantially different processing requirements.
+
+Static load balancing approaches generally distribute incoming requests according to predefined scheduling policies without explicitly estimating the response latency associated with individual requests. Consequently, requests with different computational requirements may be distributed without sufficient consideration of backend workload conditions or anticipated execution costs.
+
+Reactive autoscaling approaches address resource demand by monitoring system utilization and adjusting the available computing capacity when predefined thresholds are reached. However, because these decisions depend on observed system conditions, there may be a delay between the emergence of increased demand and the availability of additional resources.
+
+The literature reviewed in this study indicates that machine learning can be applied to latency prediction and predictive resource management. However, the integration of request-level latency predictions into combined, real-time routing and scaling decisions requires further investigation, particularly with respect to the relationship between predictive accuracy and actual system performance.
+
+Accordingly, this research identifies four principal problems.
 
 \begin{enumerate}
-    \item \textbf{Static, rule-based decision logic.} ``If-then'' rules cannot manage the unpredictable and dynamic nature of modern cloud environments, and fail to adapt as interference effects and workload patterns change in multi-instance systems.
 
-    \item \textbf{Reactive rather than proactive control.} Performance issues are addressed only after they occur, producing a systematic ``performance lag'' in which the system is always reacting after user-facing latency has already increased.
+    \item \textbf{Limited adaptability of static routing mechanisms}
 
-    \item \textbf{Underuse of pre-execution data.} Information available at the moment a request arrives -- such as system load, active connections, and resource utilisation -- is often ignored during routing and scaling decisions, leading to inefficient resource allocation.
+    Conventional static routing mechanisms do not explicitly account for anticipated request execution latency, differences in endpoint complexity, or changing backend workload conditions when distributing incoming requests.
+
+    \item \textbf{Delayed response of reactive resource management}
+
+    Threshold-based autoscaling mechanisms respond to observed resource demand rather than directly considering the anticipated execution requirements of incoming requests. This may delay resource allocation during rapidly changing workload conditions.
+
+    \item \textbf{Limited integration of pre-execution latency prediction into operational decisions}
+
+    Although request-level and system-level telemetry may contain valuable predictive information, generating latency estimates alone does not establish whether those estimates can improve real-time routing and scaling decisions.
+
+    \item \textbf{Trade-off between predictive accuracy and operational performance}
+
+    Incorporating machine learning inference into the request-handling path introduces additional computational and communication overhead. Prediction errors and unavailable predictions may also affect decision quality. Therefore, a highly accurate model evaluated offline may not necessarily deliver improved performance when deployed within a live web application.
+
 \end{enumerate}
 
-Although machine learning offers a promising route to address these limitations, most prior work focuses on offline latency prediction rather than integrating predictions into live system operations, and the time required to generate a prediction (decision latency) can itself erode the value of an otherwise accurate model in a real-time setting. This research addresses that gap by designing, implementing, and evaluating a framework that integrates latency prediction directly into system operations to enable proactive performance optimisation.
+The central research problem addressed in this study is the need to investigate whether latency predictions generated before request execution can be effectively integrated into real-time routing and resource scaling decisions while maintaining acceptable prediction accuracy, decision overhead, and overall application performance.
+
+To address this problem, the research develops and evaluates a decision-aware machine learning framework that combines pre-execution feature extraction, request-level latency prediction, adaptive routing, and resource scaling within a controlled web application environment.
+
+The proposed framework is evaluated against both static and reactive performance management approaches to determine the conditions under which prediction-assisted decision-making provides measurable operational benefits, as well as the conditions under which its effectiveness is limited.
 
 
 \section{Research Objectives}
 \label{sec:objectives}
 
-The primary objective of this research is to design, implement, and evaluate a proactive performance-management framework that leverages real-time machine learning predictions at the point of request arrival to improve web application responsiveness and system efficiency. This is pursued through five specific objectives:
+\subsection{Primary Objective}
+\label{subsec:primary_objective}
+
+The primary objective of this research is to design, implement, and evaluate a decision-aware machine learning framework that predicts individual web application request latency before execution and utilizes these predictions to support adaptive request routing and proactive resource scaling under dynamic workload conditions.
+
+\subsection{Specific Objectives}
+\label{subsec:specific_objectives}
+
+To achieve the primary objective, the following specific research objectives are identified:
 
 \begin{enumerate}
-    \item To analyse the impact of dynamic and non-stationary workloads on web application latency under varying traffic conditions.
 
-    \item To evaluate the effectiveness of real-time request-level and system-level features for latency prediction.
+    \item To investigate the impact of dynamic workload patterns, endpoint complexities, and system resource conditions on web application response latency.
 
-    \item To develop and compare machine learning models on the basis of both predictive accuracy and inference efficiency.
+    \item To identify and evaluate the effectiveness of request-level and system-level features available before request execution for machine learning-based latency prediction.
 
-    \item To investigate the impact of prediction-driven decision-making on request routing and resource allocation.
+    \item To develop, compare, and evaluate machine learning models for request-level latency prediction in terms of predictive accuracy, generalization capability, and inference efficiency.
 
-    \item To evaluate the proposed proactive framework against traditional reactive approaches using response time, stability, and tail-latency metrics.
+    \item To design and implement a decision-aware performance management framework that integrates pre-execution latency predictions into adaptive request routing and resource scaling mechanisms.
+
+    \item To evaluate the proposed framework against static load balancing and reactive autoscaling approaches in terms of response latency, tail latency, throughput, request failure rate, resource utilization, and decision-making overhead.
+
 \end{enumerate}
 
 
 \section{Research Questions}
 \label{sec:research_questions}
 
-This research addresses the following questions:
+Based on the identified research problem and research objectives, this study seeks to answer the following research questions.
 
 \begin{enumerate}
-    \item \textbf{RQ1:} How accurately can per-request response latency be predicted from features available at the moment of request arrival?
 
-    \item \textbf{RQ2:} Does routing and scaling driven by real-time latency prediction improve response-time and stability metrics (median, p95, p99 latency, throughput, and error rate) relative to a static baseline and a reactive CPU-threshold baseline?
+    \item \textbf{RQ1:} To what extent can individual web application request latency be accurately predicted using request-level and system-level features available before request execution under varying workload conditions?
 
-    \item \textbf{RQ3:} What is the inference-time overhead of the prediction step, and does the net latency benefit of prediction-driven decisions outweigh that overhead?
+    \item \textbf{RQ2:} How does the integration of machine learning-based pre-execution latency prediction into adaptive routing and resource scaling decisions affect web application performance compared with static load balancing and reactive autoscaling approaches?
+
+    \item \textbf{RQ3:} What is the impact of machine learning inference overhead, prediction availability, and prediction accuracy on the overall effectiveness of real-time prediction-assisted performance management in web applications?
+
 \end{enumerate}
 
 
@@ -69,48 +118,191 @@ This research addresses the following questions:
 \subsection{Scope}
 \label{subsec:scope}
 
-This research focuses on:
-\begin{itemize}
-    \item A controlled, containerized experimental platform (Docker Compose, Node.js/Express, PostgreSQL, Nginx/OpenResty) rather than a public production system.
-    \item Six REST API endpoints spanning a light/moderate/heavy complexity taxonomy, chosen to be representative of common web-application operations (single-row reads, writes with validation, and aggregation-heavy reporting queries).
-    \item Pre-execution request- and system-level telemetry as the exclusive feature source for latency prediction, deliberately excluding intrusive active probing.
-    \item Three directly comparable systems -- a static Round-Robin baseline, a reactive CPU-threshold autoscaling baseline, and a proactive ML-driven routing/scaling system -- evaluated under identical, reproducible, deterministic k6 traffic patterns (Steady, Peak, and Burst).
-\end{itemize}
+This research focuses on the development and experimental evaluation of a decision-aware machine learning framework for predicting individual web application request latency before execution. The scope of the study encompasses web application architecture development, performance telemetry collection, data engineering, exploratory data analysis, machine learning model development, real-time model integration, and comparative system performance evaluation.
+
+The scope of the research is defined by the following aspects.
+
+\begin{enumerate}
+
+    \item \textbf{Experimental web application environment}
+
+    The research is conducted within a controlled containerized environment using Docker, Node.js, Express.js, PostgreSQL, Nginx, and OpenResty. This environment provides a common experimental foundation for developing and comparing different web application performance management architectures.
+
+    \item \textbf{Comparative system architectures}
+
+    The study focuses on three experimental system architectures:
+
+    \begin{itemize}
+        \item \textbf{System A:} A static round-robin load balancing architecture consisting of three fixed backend application instances.
+        \item \textbf{System B:} A dynamic round-robin load balancing architecture incorporating reactive CPU threshold-based autoscaling, with a backend instance pool ranging from two to five instances.
+        \item \textbf{System C:} A decision-aware machine learning-assisted architecture incorporating pre-execution latency prediction, adaptive request routing, and prediction-informed resource scaling.
+    \end{itemize}
+
+    \item \textbf{Application endpoint complexity}
+
+    The experimental web application consists of six REST API endpoints categorized into light, moderate, and heavy computational complexity levels. These endpoints represent different application operations, including database retrieval, data insertion, data modification, reporting, and analytical queries.
+
+    The endpoint complexity classification enables the investigation of how heterogeneous request characteristics influence application latency and predictive performance.
+
+    \item \textbf{Workload generation and data collection}
+
+    Controlled workload experiments are conducted using the k6 performance testing tool. A total of 23 experimental scenarios are defined for the baseline systems, incorporating individual and combined endpoint workloads under different traffic conditions, including steady, peak, burst, mixed dynamic, and mixed stress patterns.
+
+    The comparative evaluation of all three systems focuses on selected combined-endpoint scenarios representing steady, peak, and burst traffic conditions.
+
+    \item \textbf{Data engineering and feature analysis}
+
+    The study encompasses the extraction, cleaning, transformation, and analysis of performance telemetry collected from Systems A and B.
+
+    Both window-level and request-level data representations are investigated during exploratory data analysis. Request-level data is subsequently adopted for the final machine learning development process to align the prediction granularity with the proposed real-time request-handling mechanism.
+
+    \item \textbf{Machine learning model development}
+
+    The research focuses on supervised machine learning regression techniques for predicting the backend response time of incoming requests.
+
+    Candidate machine learning models are evaluated using chronological within-experiment and unseen-experiment validation strategies to investigate predictive performance and generalization capability under different workload conditions.
+
+    The selected XGBoost regression model is integrated into System C for experimental evaluation within the real-time request-handling process.
+
+    \item \textbf{Pre-execution latency prediction}
+
+    The predictive framework estimates the backend response latency of an incoming request at the point of request arrival, before the request is routed for execution.
+
+    The scope of prediction is restricted to information available at prediction time, including incoming request characteristics and previously observed system-level telemetry. The actual response time of the incoming request is subsequently collected for prediction evaluation and is not used as an input to its own prediction.
+
+    \item \textbf{Performance evaluation}
+
+    The proposed framework is evaluated from two complementary perspectives:
+
+    \begin{itemize}
+        \item Machine learning prediction performance, including mean absolute error (MAE), root mean squared error (RMSE), coefficient of determination (R\textsuperscript{2}), and prediction availability.
+        \item Operational system performance, including client response latency, backend response latency, tail latency, throughput, request failure rate, backend capacity utilization, scaling behaviour, and decision-making overhead.
+    \end{itemize}
+
+\end{enumerate}
+
 
 \subsection{Limitations}
 \label{subsec:limitations}
 
-At the time of this interim report, the following limitations apply:
-\begin{itemize}
-    \item System C (the proactive ML-driven system) is architecturally specified but not yet implemented; empirical comparison across all three systems will only be possible in Semester 2.
-    \item The System B (reactive autoscaling) data-collection cycle had not yet been executed at the time of writing, so cross-system comparisons in this report are necessarily limited to System A.
-    \item All experiments are conducted on a single-host containerized platform rather than a distributed, multi-node production deployment, which may affect the generalisability of absolute latency figures (though not the relative comparison between systems).
-    \item The endpoint taxonomy, while designed to span light, moderate, and heavy complexity tiers, covers six endpoints against a single relational schema and may not capture all real-world API design patterns.
-\end{itemize}
+Despite the controlled experimental methodology adopted in this research, several limitations must be acknowledged when interpreting the findings.
+
+\begin{enumerate}
+
+    \item \textbf{Single-host experimental environment}
+
+    The proposed framework is developed and evaluated within a single-host containerized environment rather than a geographically distributed production environment. Consequently, the observed performance may be influenced by the available hardware resources and resource contention among containers. The experimental findings may not directly generalize to large-scale distributed cloud deployments.
+
+    \item \textbf{Limited application and endpoint diversity}
+
+    The experiments are conducted using a specific web application consisting of six REST API endpoints and a common relational database architecture. Although these endpoints represent different computational complexity levels, they may not capture the full diversity of application architectures, database access patterns, and processing requirements encountered in production environments.
+
+    \item \textbf{Restricted comparative workload coverage}
+
+    Although 23 experimental scenarios are defined for baseline data collection, the comparative evaluation involving Systems A, B, and C focuses on a selected subset of combined-endpoint workloads due to computational resource and time constraints. Therefore, the observed comparative performance cannot be assumed to apply to every experimental scenario.
+
+    \item \textbf{Dependence on training data and feature availability}
+
+    The performance of the machine learning model depends on the quality, representativeness, and availability of the telemetry collected from Systems A and B. Changes in workload characteristics, resource conditions, or system architecture may introduce differences between the training environment and the operational environment of System C.
+
+    Furthermore, the runtime feature mapping relies on available backend telemetry, which may not perfectly represent the conditions of the backend instance ultimately selected for request execution. This may introduce additional prediction error.
+
+    \item \textbf{Machine learning inference overhead}
+
+    Integrating machine learning inference into the request-handling path introduces additional computational and communication requirements, including feature preparation, inference service communication, queueing, and prediction generation.
+
+    Under intensive workload conditions, these requirements may increase decision-making latency and reduce the availability of valid predictions, potentially affecting the net performance benefits of the proposed framework.
+
+    \item \textbf{Variability in prediction accuracy}
+
+    The accuracy of the deployed prediction model may vary across different traffic conditions and endpoint complexities. In particular, workload scenarios with relatively low response-time variability may produce poor R\textsuperscript{2} values despite comparatively small absolute prediction errors.
+
+    Consequently, predictive effectiveness must be assessed using multiple evaluation metrics rather than relying exclusively on a single measure of accuracy.
+
+    \item \textbf{Experimental model and architectural independence}
+
+    The deployed machine learning model is obtained from telemetry collected under the baseline system architectures. Although System C shares the underlying application architecture, its routing and scaling behaviour differs from that of Systems A and B.
+
+    These operational differences may influence the relationship between input features and observed latency. Moreover, the comparison evaluates the integrated System C architecture rather than independently isolating the contribution of every routing, scaling, and inference component.
+
+    \item \textbf{Limited generalizability to production environments}
+
+    The proposed framework is evaluated using controlled synthetic workloads rather than naturally occurring production traffic. Factors such as distributed network latency, geographic user distribution, infrastructure failures, long-term workload drift, and multi-tenant resource contention are not comprehensively evaluated.
+
+    Accordingly, the findings should be interpreted within the defined experimental scope, and further validation is required before establishing the suitability of the framework for production-scale deployment.
+
+\end{enumerate}
 
 
 \section{Significance of the Study}
 \label{sec:significance}
 
-This research contributes to the field by:
+This research contributes to the fields of software engineering, machine learning, and web application performance management by investigating the integration of pre-execution latency prediction into real-time operational decision-making.
 
-\begin{itemize}
-    \item Providing an integrated framework that couples real-time latency prediction directly to routing and scaling decisions, addressing a gap identified across the reviewed literature between offline prediction research and operational decision-making.
-    \item Offering a controlled, three-system experimental design (static, reactive, and proactive) that isolates the specific contribution of predictive decision-making from confounds such as load-balancer infrastructure capability.
-    \item Producing a large, structurally consistent, leakage-free telemetry dataset (an estimated 245,000--335,000 labelled samples per system) suitable for training and benchmarking latency-prediction models.
-    \item Documenting practical engineering lessons -- including the risk that naively applied ML-based routing can underperform simple heuristics -- that are directly relevant to practitioners considering predictive WAPM adoption.
-\end{itemize}
+The significance of the study extends beyond the development of an accurate latency prediction model by examining whether predictive information can be translated into practical performance management decisions within a functioning web application environment.
+
+\subsection{Theoretical Significance}
+\label{subsec:theoretical_significance}
+
+The research contributes to understanding the relationship between request characteristics, system resource conditions, workload patterns, and application response latency.
+
+By investigating window-level and request-level data representations, feature associations, and multiple machine learning models, the study provides insights into the suitability of different data granularities and predictive techniques for latency-sensitive decision-making.
+
+Furthermore, the use of within-experiment and unseen-experiment evaluation strategies supports the investigation of model performance under both previously observed and unfamiliar experimental conditions.
+
+\subsection{Methodological Significance}
+\label{subsec:methodological_significance}
+
+The research establishes a comparative experimental methodology incorporating three web application architectures representing static, reactive, and prediction-assisted performance management approaches.
+
+The use of a common application environment, consistent endpoint definitions, structured telemetry collection, and controlled workload scenarios provides a foundation for evaluating the operational implications of different performance management strategies.
+
+Additionally, the study evaluates machine learning predictions against actual request execution measurements while separately investigating system-level performance. This distinction enables predictive capability and operational effectiveness to be examined as related but separate aspects of the proposed framework.
+
+\subsection{Technical Significance}
+\label{subsec:technical_significance}
+
+The proposed framework demonstrates the technical integration of machine learning inference into the web application request-handling process.
+
+The framework connects pre-execution telemetry collection, feature mapping, latency prediction, adaptive routing, resource scaling, and performance monitoring within a unified experimental architecture.
+
+This integration provides a practical foundation for investigating how predictive models can support performance management decisions while accounting for real-time implementation constraints, including inference overhead, prediction availability, and fallback behaviour.
+
+\subsection{Practical Significance}
+\label{subsec:practical_significance}
+
+From a practical software engineering perspective, the study provides insights into the potential benefits and challenges of incorporating predictive intelligence into conventional web application infrastructure.
+
+The comparative evaluation enables the identification of workload conditions under which prediction-assisted performance management may improve response latency, resource utilization, or throughput, while also revealing conditions under which conventional approaches remain more effective.
+
+These findings may assist software engineers, system architects, and performance engineers in assessing the suitability of machine learning-based performance management techniques for latency-sensitive applications.
+
+Ultimately, the research contributes towards a more comprehensive understanding of decision-aware performance management, in which the value of machine learning is assessed not only through prediction accuracy but also through its measurable impact on operational system performance.
 
 
 \section{Thesis Organization}
 \label{sec:organization}
 
-This thesis is organized as follows:
+This thesis is organized into five chapters, each addressing a specific aspect of the research process.
 
-\textbf{Chapter 2: Literature Review} presents a systematic review of more than twenty peer-reviewed and preprint sources spanning latency prediction, predictive resource management, real-time ML inference, and web-performance frameworks, positioning the current study within that literature.
+\textbf{Chapter 1: Introduction}
 
-\textbf{Chapter 3: Methodology} describes the three-system experimental architecture, the tools and technologies selected, the endpoint complexity taxonomy, the telemetry and feature-engineering pipeline, the validation controls, and the data-collection protocol and progress to date.
+This chapter introduces the research background, problem statement, research objectives, research questions, scope, limitations, and significance of the study. It establishes the motivation for investigating pre-execution latency prediction and its integration into web application performance management.
 
-\textbf{Chapter 4: Results and Analysis} presents the current implementation and data-collection status, preliminary analysis of the completed System A telemetry, and a discussion of the early insights these results provide.
+\textbf{Chapter 2: Literature Review}
 
-\textbf{Chapter 5: Conclusion} summarises the progress made to date, the limitations of the interim findings, and the plan for completing System B data collection and implementing System C in Semester 2.
+This chapter presents a review of existing literature related to web application performance management, load balancing, resource scaling, latency prediction, machine learning techniques, and real-time inference. It critically examines existing approaches, identifies their strengths and limitations, and establishes the research gap addressed by the proposed framework.
+
+\textbf{Chapter 3: Methodology}
+
+This chapter describes the experimental research design, development environment, system architectures, workload generation strategy, telemetry collection, and data engineering processes. It also presents the exploratory data analysis, feature selection, machine learning model development, evaluation strategies, model selection, and implementation of the decision-aware framework within System C.
+
+\textbf{Chapter 4: Results and Analysis}
+
+This chapter presents and analyses the experimental findings obtained throughout the research. It includes the results of exploratory data analysis, feature association analysis, machine learning model evaluation, real-time prediction validation, inference overhead measurement, and comparative performance evaluation of Systems A, B, and C.
+
+The chapter further discusses the performance of the proposed framework under different workload conditions and addresses the identified research questions through the interpretation of experimental findings.
+
+\textbf{Chapter 5: Conclusion}
+
+This chapter summarizes the research findings, evaluates the achievement of the research objectives, and presents the principal contributions of the study. It discusses the limitations of the proposed framework and identifies opportunities for future research and improvements in machine learning-assisted web application performance management.
