@@ -1,89 +1,196 @@
 %% appendices/appendixB.tex
-%% APPENDIX B: SUPPLEMENTARY MATERIALS
-
 \chapter{Supplementary Materials}
 \label{app:supplementary}
 
-This appendix presents supplementary configuration files that support the system architecture described in Chapter~\ref{chap:methodology} but were too detailed to include in the main text.
+This appendix provides supplementary evidence supporting the methodology, experimental results and reproducibility of the research. It includes the workload parameterization, retained experiment manifest, temporal-data validation, archive inventory and operational instructions. Detailed numerical outputs and source records are retained electronically to avoid reproducing hundreds of thousands of individual request observations in the thesis.
 
+\section{Survey Questionnaire}
+\label{sec:app_survey}
 
-% \section{Docker Compose Configuration}
-% \label{sec:app_configs}
+Not applicable. This research is a controlled experimental investigation of web application performance and does not involve a human-participant questionnaire or a usability survey. The comparative evaluation is based on synthetic k6 workloads and recorded system telemetry. No survey responses or participant satisfaction measurements are reported.
 
-% Listing~\ref{lst:app_compose_a} shows the Docker Compose configuration for System~A (Section~\ref{sec:system_a}): three permanently running application instances behind a static Nginx load balancer, with no standby instances and no runtime pool-modification mechanism, consistent with System~A's static, no-adaptation design.
+\section{Raw Test Data}
+\label{sec:app_raw_data}
 
-% \lstinputlisting[language=bash, basicstyle=\ttfamily\scriptsize, caption={docker-compose.yml -- System A (static baseline)}, label={lst:app_compose_a}]{appendices/code/docker-compose-system-a.yml}
+\subsection{Full 23-Experiment Protocol}
+\label{sec:app_full_protocol}
 
-% Listing~\ref{lst:app_compose_b} shows the corresponding configuration for System~B (Section~\ref{sec:system_b}). Two structural differences from System~A are visible directly in the file: the \texttt{autoscaler} service, which mounts the Docker socket to control container lifecycle, and the three standby instances (\texttt{instance3}--\texttt{instance5}) defined under the \texttt{profiles: ["standby"]} directive, which is the mechanism that keeps them stopped at startup until the autoscaler explicitly starts them.
+Table~\ref{tab:app_full_protocol} documents the planned workload parameterization implemented in the baseline k6 scripts. Experiments 01--18 target individual endpoints, while Experiments 19--23 exercise the combined endpoint set. Virtual-user (VU) stages indicate the configured target at the end of the stated interval. The configured latency and error-rate thresholds are workload-specific evaluation criteria, not evidence that the thresholds were satisfied. The final three-system operational evaluation reported in Chapter~\ref{chap:results} includes only Experiments 19--21.
 
-% \lstinputlisting[language=bash, basicstyle=\ttfamily\scriptsize, caption={docker-compose.yml -- System B (reactive autoscaling baseline)}, label={lst:app_compose_b}]{appendices/code/docker-compose-system-b.yml}
+\begingroup
+\small
+\begin{longtable}{@{}p{1.6cm}p{1.7cm}p{5.5cm}p{1.1cm}p{1.4cm}p{1.2cm}@{}}
+\caption{Full k6 workload protocol recovered from the baseline experiment scripts}\label{tab:app_full_protocol}\\
+\toprule
+Exp. & Pattern & VU profile / stage targets & Dur. & p95 limit (ms) & Fail limit \\
+\midrule
+\endfirsthead
+\multicolumn{6}{c}{\tablename\ \thetable{} -- continued}\\
+\toprule
+Exp. & Pattern & VU profile / stage targets & Dur. & p95 limit (ms) & Fail limit \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+01 (L1) & Steady & 50 constant & 10m & $<500$ & $<1\%$ \\
+02 (L2) & Steady & 50 constant & 10m & $<500$ & $<1\%$ \\
+03 (M1) & Steady & 50 constant & 10m & $<800$ & $<1\%$ \\
+04 (M2) & Steady & 50 constant & 10m & $<800$ & $<1\%$ \\
+05 (H1) & Steady & 50 constant & 10m & $<2000$ & $<1\%$ \\
+06 (H2) & Steady & 50 constant & 10m & $<2000$ & $<1\%$ \\
+07 (L1) & Peak & 50 $\to$ 300 (10m) & 10m & $<1000$ & $<5\%$ \\
+08 (L2) & Peak & 50 $\to$ 300 (10m) & 10m & $<1000$ & $<5\%$ \\
+09 (M1) & Peak & 50 $\to$ 300 (10m) & 10m & $<1500$ & $<5\%$ \\
+10 (M2) & Peak & 50 $\to$ 300 (10m) & 10m & $<1500$ & $<5\%$ \\
+11 (H1) & Peak & 50 $\to$ 300 (10m) & 10m & $<3000$ & $<5\%$ \\
+12 (H2) & Peak & 50 $\to$ 300 (10m) & 10m & $<3000$ & $<5\%$ \\
+13 (L1) & Burst & 50 (30s), 500 (30s), 500 (4m) & 5m & $<2000$ & $<10\%$ \\
+14 (L2) & Burst & 50 (30s), 500 (30s), 500 (4m) & 5m & $<2000$ & $<10\%$ \\
+15 (M1) & Burst & 50 (30s), 500 (30s), 500 (4m) & 5m & $<3000$ & $<10\%$ \\
+16 (M2) & Burst & 50 (30s), 500 (30s), 500 (4m) & 5m & $<3000$ & $<10\%$ \\
+17 (H1) & Burst & 50 (30s), 500 (30s), 500 (4m) & 5m & $<5000$ & $<10\%$ \\
+18 (H2) & Burst & 50 (30s), 500 (30s), 500 (4m) & 5m & $<5000$ & $<10\%$ \\
+19 (All) & Steady & 100 constant & 10m & $<3000$ & $<1\%$ \\
+20 (All) & Peak & 100 $\to$ 500 (10m) & 10m & $<4000$ & $<5\%$ \\
+21 (All) & Burst & 100 (30s), 1000 (30s), 1000 (4m) & 5m & $<6000$ & $<20\%$ \\
+22 (All) & Mixed Dynamic & Start 50; 200 (2m), 200 (3m), 700 (2m), 700 (2m), 150 (2m), 150 (2m), 400 (2m) & 15m & $<4000$ & $<5\%$ \\
+23 (All) & Mixed Stress & Start 100; 300 (1m), 300 (2m), 800 (2m), 800 (2m), 1200 (2m), 1200 (3m), 100 (3m) & 15m & $<8000$ & $<30\%$ \\
+\end{longtable}
+\endgroup
 
+For the combined workloads, the selected endpoint distribution is 30\% each for L1 and L2, 15\% each for M1 and M2, and 5\% each for H1 and H2. The shared k6 configuration attaches experiment identifiers, endpoint group, system type, traffic pattern, workload type, test tool and a virtual-user identifier through request headers. The header named \texttt{x-concurrent-users} is populated using \texttt{\_\_VU} in the archived configuration; it should therefore not be interpreted as a direct measurement of instantaneous aggregate concurrency.
 
-% \section{Full 23-Experiment Protocol}
-% \label{sec:app_full_protocol}
+\subsection{Retained Final Comparison Runs}
 
-% \begin{sloppypar}
-% Table~\ref{tab:experiment_matrix} (Section~\ref{sec:phase_ab}) presents the condensed experiment matrix. Table~\ref{tab:app_full_protocol} below expands that summary into the full per-experiment k6 parameterisation for all 23 runs (EXP\_01--EXP\_23) executed against System~A: the exact virtual-user (VU) profile or ramp \texttt{stages}, run duration, and the two k6 thresholds (\texttt{http\_req\_duration} p95 latency gate and \texttt{http\_req\_failed} error-rate gate) configured for each script. Every script shares the same set of six request-header fields ({\small\texttt{x-system-type}, \texttt{x-traffic-pattern}, \texttt{x-workload-type}, \texttt{x-endpoint-group}, \texttt{x-experiment-id}, \texttt{x-concurrent-users}}), so requests can be attributed to their originating experiment in the collected telemetry (Section~\ref{sec:feature_engineering}). Thresholds are progressively relaxed for heavier endpoints and more aggressive traffic patterns (e.g.\ EXP\_23's loose 8\,s/30\% gates), consistent with their role as non-blocking observation thresholds rather than pass/fail gates on the more extreme runs.
-% \end{sloppypar}
+The retained run identifiers in Table~\ref{tab:app_run_manifest} are derived from the archived experiment manifest dated 19 December 2026. Each row identifies the report-directory basename under the corresponding system's \texttt{reports} directory. The nine observations provide the traceability basis for the descriptive comparison; they are not replicated trials.
 
-% \small
-% \begin{longtable}{@{}p{1.3cm}p{1.4cm}p{4.7cm}p{1.2cm}p{1.5cm}p{1.5cm}@{}}
-%     \caption{Full per-experiment k6 parameterisation for EXP\_01--EXP\_23 (System~A).}
-%     \label{tab:app_full_protocol} \\
-%     \toprule
-%     \textbf{Exp.} & \textbf{Pattern} & \textbf{VU profile / stages} & \textbf{Dur.} & \textbf{p95 latency} & \textbf{Error rate} \\
-%     \midrule
-%     \endfirsthead
-%     \multicolumn{6}{c}{\tablename\ \thetable{} -- continued from previous page} \\
-%     \toprule
-%     \textbf{Exp.} & \textbf{Pattern} & \textbf{VU profile / stages} & \textbf{Dur.} & \textbf{p95 latency} & \textbf{Error rate} \\
-%     \midrule
-%     \endhead
-%     \midrule
-%     \multicolumn{6}{r}{{Continued on next page}} \\
-%     \endfoot
-%     \bottomrule
-%     \endlastfoot
-%     EXP\_01 (L1) & Steady & 50 constant & 10 min & $<$500 ms & $<$1\% \\
-%     EXP\_02 (L2) & Steady & 50 constant & 10 min & $<$500 ms & $<$1\% \\
-%     EXP\_03 (M1) & Steady & 50 constant & 10 min & $<$800 ms & $<$1\% \\
-%     EXP\_04 (M2) & Steady & 50 constant & 10 min & $<$800 ms & $<$1\% \\
-%     EXP\_05 (H1) & Steady & 50 constant & 10 min & $<$2000 ms & $<$1\% \\
-%     EXP\_06 (H2) & Steady & 50 constant & 10 min & $<$2000 ms & $<$1\% \\
-%     EXP\_07 (L1) & Peak & ramp 50$\to$300 & 10 min & $<$1000 ms & $<$5\% \\
-%     EXP\_08 (L2) & Peak & ramp 50$\to$300 & 10 min & $<$1000 ms & $<$5\% \\
-%     EXP\_09 (M1) & Peak & ramp 50$\to$300 & 10 min & $<$1500 ms & $<$5\% \\
-%     EXP\_10 (M2) & Peak & ramp 50$\to$300 & 10 min & $<$1500 ms & $<$5\% \\
-%     EXP\_11 (H1) & Peak & ramp 50$\to$300 & 10 min & $<$3000 ms & $<$5\% \\
-%     EXP\_12 (H2) & Peak & ramp 50$\to$300 & 10 min & $<$3000 ms & $<$5\% \\
-%     EXP\_13 (L1) & Burst & 50 (30s) $\to$ 500 spike (30s) $\to$ hold 500 (4 min) & 5 min & $<$2000 ms & $<$10\% \\
-%     EXP\_14 (L2) & Burst & 50 (30s) $\to$ 500 spike (30s) $\to$ hold 500 (4 min) & 5 min & $<$2000 ms & $<$10\% \\
-%     EXP\_15 (M1) & Burst & 50 (30s) $\to$ 500 spike (30s) $\to$ hold 500 (4 min) & 5 min & $<$3000 ms & $<$10\% \\
-%     EXP\_16 (M2) & Burst & 50 (30s) $\to$ 500 spike (30s) $\to$ hold 500 (4 min) & 5 min & $<$3000 ms & $<$10\% \\
-%     EXP\_17 (H1) & Burst & 50 (30s) $\to$ 500 spike (30s) $\to$ hold 500 (4 min) & 5 min & $<$5000 ms & $<$10\% \\
-%     EXP\_18 (H2) & Burst & 50 (30s) $\to$ 500 spike (30s) $\to$ hold 500 (4 min) & 5 min & $<$5000 ms & $<$10\% \\
-%     EXP\_19 (All) & Steady & 100 constant & 10 min & $<$3000 ms & $<$1\% \\
-%     EXP\_20 (All) & Peak & ramp 100$\to$500 & 10 min & $<$4000 ms & $<$5\% \\
-%     EXP\_21 (All) & Burst & 100 (30s) $\to$ 1000 spike (30s) $\to$ hold 1000 (4 min) & 5 min & $<$6000 ms & $<$20\% \\
-%     EXP\_22 (All) & Mixed Dynamic & 7 stages: 50$\to$200 (2m) $\to$ hold 200 (3m) $\to$ 200$\to$700 (2m) $\to$ hold 700 (2m) $\to$ 700$\to$150 (2m) $\to$ hold 150 (2m) $\to$ 150$\to$400 (2m) & 15 min & $<$4000 ms & $<$5\% \\
-%     EXP\_23 (All) & Mixed Stress & 7 stages: ramp$\to$300 (1m) $\to$ hold 300 (2m) $\to$ 300$\to$800 (2m) $\to$ hold 800 (2m) $\to$ 800$\to$1200 (2m) $\to$ hold 1200 (3m) $\to$ 1200$\to$100 (3m) & 15 min & $<$8000 ms & $<$30\% \\
-% \end{longtable}
-% \normalsize
+\begin{table}[htbp]
+\centering
+\caption{Retained experimental report directories}
+\label{tab:app_run_manifest}
+\small
+\begin{tabular}{@{}llp{9.7cm}@{}}
+\toprule
+Experiment & System & Report-directory basename \\
+\midrule
+Exp-19 & A & \texttt{diagnostic\_exp19\_20261219-103736} \\
+Exp-19 & B & \texttt{diagnostic\_exp19\_20261219-110420} \\
+Exp-19 & C & \texttt{diagnostic\_exp19\_fresh\_20261219-112752} \\
+Exp-20 & A & \texttt{diagnostic\_exp20\_20261219-141254} \\
+Exp-20 & B & \texttt{diagnostic\_exp20\_20261219-144227} \\
+Exp-20 & C & \texttt{diagnostic\_exp20\_fresh\_20261219-151319} \\
+Exp-21 & A & \texttt{diagnostic\_exp21\_20261219-100535} \\
+Exp-21 & B & \texttt{diagnostic\_exp21\_20261219-085352} \\
+Exp-21 & C & \texttt{diagnostic\_exp21\_fresh\_20261219-092323} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-% \begin{sloppypar}
-% Full source for each script (endpoint routing, payload generation, and header instrumentation) is maintained in the project repository under \texttt{k6-tests-new/} as \texttt{Exp\_A\_01.js}--\texttt{Exp\_A\_23.js}, and is available on request for examination purposes.
-% \end{sloppypar}
+\subsection{Temporal Alignment and Data Completeness}
 
-% % \section{Additional Screenshots}
-% % \label{sec:app_screenshots}
+The whole-run comparison uses the complete archived observations, while the time-binned analysis restricts backend records to the selected experiment intervals. Table~\ref{tab:app_temporal_completeness} reproduces the validation counts from the archived temporal validation report. The estimated start time for System B in Experiment 21 is indicated explicitly.
 
-% % Insert any additional implementation screenshots (e.g. further CSV samples,
-% % Grafana/monitoring dashboards, or CI pipeline runs) that were not included
-% % in Chapter~\ref{chap:results}.
+\begin{table}[htbp]
+\centering
+\caption{Temporal alignment validation for the nine retained runs}
+\label{tab:app_temporal_completeness}
+\small
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+Exp. & System & All & In interval & Excluded & Excl. (\%) & Start source \\
+\midrule
+19 & A & 58,872 & 58,369 & 503 & 0.8544 & Recorded \\
+19 & B & 59,092 & 59,092 & 0 & 0.0000 & Recorded \\
+19 & C & 58,568 & 58,456 & 112 & 0.1912 & Recorded \\
+20 & A & 94,939 & 94,052 & 887 & 0.9343 & Recorded \\
+20 & B & 90,244 & 89,934 & 310 & 0.3435 & Recorded \\
+20 & C & 90,635 & 90,336 & 299 & 0.3299 & Recorded \\
+21 & A & 53,123 & 52,912 & 211 & 0.3972 & Recorded \\
+21 & B & 54,444 & 54,444 & 0 & 0.0000 & Estimated \\
+21 & C & 55,526 & 55,453 & 73 & 0.1315 & Recorded \\
+\bottomrule
+\end{tabular}
+\end{table}
 
+The final comparison contains 615,445 client requests and 615,443 backend records. The two-record difference is associated with the System C steady experiment. The temporal exclusion counts are distinct from missing backend records and from unavailable model predictions. Regression metrics are calculated using valid uniquely matched prediction--actual pairs, while prediction availability is evaluated relative to all recorded incoming decisions.
 
-% % \section{Project Schedule}
-% % \label{sec:app_schedule}
+\subsection{Raw Records and Archived Result Files}
 
-% % Insert the 25-week project schedule referenced in Section~\ref{sec:future_work}
-% % (from the Semester 1 proposal, Appendix B) here if required for examination purposes.
+The electronic research materials should retain the original k6 summaries, per-instance request CSV logs, System C decision logs and autoscaler event records for the retained runs. The per-request data should preserve the unique identifier where captured, original timestamps, experiment metadata, pre-execution observations, recorded response time and execution outcome. The decision records should retain prediction status, routing policy, selected backend and available timing fields.
+
+% OPTIONAL: Insert a genuine anonymized CSV/JSONL extract in
+% appendices/data/request_sample.csv and appendices/data/decision_sample.jsonl.
+% Use consecutive records from an identified retained run, preserving units.
+% Do not synthesize sample rows or imply all raw logs are included in the report ZIP.
+\IfFileExists{appendices/data/request_sample.csv}{%
+\lstinputlisting[caption={Extract from archived backend request telemetry},label={lst:app_raw_request}]{appendices/data/request_sample.csv}}{}
+\IfFileExists{appendices/data/decision_sample.jsonl}{%
+\lstinputlisting[caption={Extract from archived System C gateway decision records},label={lst:app_raw_decision}]{appendices/data/decision_sample.jsonl}}{}
+
+The processed experimental evidence is distributed across the following archived result sets. The full CSV files and workbook should accompany the electronic submission rather than being pasted into the printed appendix.
+
+\begin{itemize}
+ \item \textbf{Exploratory data analysis:} \texttt{eda(1).zip}, \texttt{request\_level\_phase2(1).zip}, \texttt{feature\_dependency\_analysis.zip} and \texttt{feature\_association\_analysis.zip}.
+ \item \textbf{Initial machine learning comparison:} \texttt{ML\_Scenario\_Comparison(1).xlsx}, containing the candidate comparisons for the six evaluation configurations.
+ \item \textbf{Frozen model evidence:} \texttt{final\_ml\_68\_69\_results.zip}, containing training-size results, candidate rankings, combined-versus-separate comparison screens, secondary offline test results, inference benchmarks and frozen-selection metadata.
+ \item \textbf{Final operational comparison:} \texttt{final\_research\_comparison\_v2\_20261219-163819.zip}, containing the experiment manifest, client and backend comparisons, prediction accuracy, decision overhead, backend capacity, endpoint-level and temporal analyses.
+\end{itemize}
+
+The final comparison report archive contains derived outputs, not the complete original per-request logs. The retained raw-run folders should therefore accompany the report archive separately where available. Similarly, the frozen model report archive should be accompanied by the actual fitted model artifact, exact runtime contract and training source. The selected experimental CU candidate is not an independently validated production model.
+
+\section{System Screenshots}
+\label{sec:app_screenshots}
+
+Supplementary screenshots can document the deployed system environment and demonstrate the origin of the recorded measurements. Relevant evidence includes the active service containers during a retained run, the completed k6 summary, the System C inference service and the decision-analysis output. Screenshots should identify the system and experiment where relevant, avoid revealing secrets, and be consistent with the archived numerical results.
+
+% Insert only genuine screenshots captured during the specified run or clearly
+% label new screenshots as reproduction/setup evidence, not original run evidence.
+\newcommand{\appscreenshot}[3]{%
+\IfFileExists{appendices/figures/#1.png}{%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{appendices/figures/#1.png}
+\caption{#2}
+\label{#3}
+\end{figure}}{}}
+\appscreenshot{system_a_containers}{System A deployed service and fixed backend pool}{fig:app_a_containers}
+\appscreenshot{system_b_containers}{System B deployed reactive scaling services and backend instances}{fig:app_b_containers}
+\appscreenshot{system_c_containers}{System C gateway, inference service, controller and backend instances}{fig:app_c_containers}
+\appscreenshot{k6_exp20_summary}{Recorded k6 summary of the retained System C peak workload}{fig:app_k6_summary}
+\appscreenshot{system_c_prediction_evaluation}{Recorded System C prediction evaluation output}{fig:app_prediction_output}
+
+\section{User Manual Excerpt}
+\label{sec:app_manual}
+
+\subsection{Getting Started}
+
+The framework is intended for experimental deployment by a researcher or developer. Reproduction requires the project source, the documented Docker environment, the shared application image, PostgreSQL service, k6 workload tools and the matching Python inference environment for System C. The selected fitted model and its corresponding runtime feature contract must be available before model-assisted experiments are attempted.
+
+Before commencing a run, the operator should verify the deployed revision, container resource settings, database state, gateway address and effective controller parameters. Systems A, B and C should be operated separately using the corresponding workload profiles. A dedicated report location should be assigned to each run to prevent overwriting archived measurements.
+
+\subsection{Common Operations}
+
+\begin{enumerate}
+ \item Start the selected system using its actual Docker Compose definition and documented environment configuration. Check container health, gateway connectivity and the intended initial active backend pool.
+ \item For System C, verify the fitted artifact and contract, inference service readiness and the intended inference, routing and scaling modes. A smoke test should confirm that valid requests can be served and that decision and backend observations are recorded.
+ \item Execute the desired k6 workload script using the correct system label, gateway URL and a unique output location. The following command is an example of the documented k6 interface for System C combined-endpoint peak traffic; it is a reproduction example rather than a transcript of the retained run.
+\end{enumerate}
+
+\begin{lstlisting}[language=bash,caption={Example k6 workload invocation from the repository root},label={lst:app_k6_command}]
+k6 run -e SYSTEM_TYPE=system-c -e BASE_URL=http://localhost:3000 --summary-export=k6_summary.json load-tests/Exp_20.js
+\end{lstlisting}
+
+\begin{enumerate}
+ \setcounter{enumi}{3}
+ \item Retain the workload summary, relevant backend CSV logs and, for System C, the gateway decision records. Preserve the autoscaler observations and the exact run configuration. Ensure log extraction is restricted to the intended run.
+ \item Evaluate System C prediction--actual pairs using the supplied runtime evaluation utility and analyze decision logs. Generate the client, backend, scaling, endpoint and temporal comparison reports from the archived measurements.
+ \item After the run, archive the reports and verify the manifest before preparing the next experiment. Do not modify an existing retained run or select replacement runs solely to improve reported metrics.
+\end{enumerate}
+
+\section{Ethical Approval}
+\label{sec:app_ethics}
+
+The evaluation uses synthetic requests directed at a controlled experimental application and does not collect questionnaire responses or involve human research participants. No human-participant ethical approval document has been supplied for this evaluation; the applicable institutional requirements should be confirmed with the research supervisor. Any actual institutional determination or approval, if required, should be attached here. Source code, telemetry and screenshots must be reviewed to remove credentials, personal information and unrelated confidential material before submission.

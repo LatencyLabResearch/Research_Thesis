@@ -1,0 +1,137 @@
+# ================================================================
+# SYSTEM B  -  Dynamic Round-Robin (OpenResty) + CPU autoscaler
+#
+#   Base pool : instance1, instance2   (always running)
+#   Standby   : instance3, instance4, instance5 (started/stopped by autoscaler)
+#
+#   Run:  docker compose --env-file ../.env up -d
+# ================================================================
+name: system-b
+
+include:
+  - ../common/postgres/postgres.yml
+
+x-app-env: &app-env
+  NODE_ENV: production
+  LOG_DIR: /app/logging/raw
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: ${POSTGRES_DB}
+  DB_USER: ${POSTGRES_USER}
+  DB_PASSWORD: ${POSTGRES_PASSWORD}
+  DB_POOL_SIZE: ${APP_DB_POOL_SIZE}
+  ALLOCATED_CORES: ${APP_ALLOCATED_CORES}
+
+x-app: &app
+  image: ${APP_IMAGE}:${APP_TAG}
+  platform: ${DOCKER_PLATFORM}
+  pull_policy: missing
+  mem_limit: ${APP_MEM}
+  mem_reservation: ${APP_MEM_RESERVE}
+  cpus: ${APP_CPUS}
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+
+  nginx:
+    image: ${OPENRESTY_IMAGE}
+    platform: ${DOCKER_PLATFORM}
+    container_name: system-b-nginx
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./nginx/nginx.conf:/usr/local/openresty/nginx/conf/nginx.conf:ro
+      - ./nginx/lua:/etc/nginx/lua:ro
+      - ../common/nginx/common-http.conf:/etc/nginx/common-http.conf:ro
+    expose:
+      - "3100"                     # autoscaler control port (Docker network only)
+    depends_on:
+      instance1: { condition: service_healthy }
+      instance2: { condition: service_healthy }
+    mem_limit: ${LB_MEM}
+    mem_reservation: ${LB_MEM_RESERVE}
+    cpus: ${LB_CPUS}
+    restart: unless-stopped
+
+  # ---------------- base pool (always on) ----------------
+  instance1:
+    <<: *app
+    container_name: system-b-instance1
+    environment:
+      <<: *app-env
+      PORT: "3001"
+      INSTANCE_ID: instance-1
+    volumes:
+      - ./experiment_logs:/app/logging
+    expose: ["3001"]
+    restart: unless-stopped
+
+  instance2:
+    <<: *app
+    container_name: system-b-instance2
+    environment:
+      <<: *app-env
+      PORT: "3002"
+      INSTANCE_ID: instance-2
+    volumes:
+      - ./experiment_logs:/app/logging
+    expose: ["3002"]
+    restart: unless-stopped
+
+  # ------------- standby pool (autoscaler controlled) -------------
+  # restart: "no"  ->  Docker must NOT auto-restart them when the
+  # autoscaler stops them, otherwise scale-down would be undone.
+  instance3:
+    <<: *app
+    container_name: system-b-instance3
+    environment:
+      <<: *app-env
+      PORT: "3003"
+      INSTANCE_ID: instance-3
+    volumes:
+      - ./experiment_logs:/app/logging
+    expose: ["3003"]
+    restart: "no"
+
+  instance4:
+    <<: *app
+    container_name: system-b-instance4
+    environment:
+      <<: *app-env
+      PORT: "3004"
+      INSTANCE_ID: instance-4
+    volumes:
+      - ./experiment_logs:/app/logging
+    expose: ["3004"]
+    restart: "no"
+
+  instance5:
+    <<: *app
+    container_name: system-b-instance5
+    environment:
+      <<: *app-env
+      PORT: "3005"
+      INSTANCE_ID: instance-5
+    volumes:
+      - ./experiment_logs:/app/logging
+    expose: ["3005"]
+    restart: "no"
+
+  # ---------------- autoscaler ----------------
+  autoscaler:
+    image: ${AUTOSCALER_IMAGE}:${AUTOSCALER_TAG}
+    platform: ${DOCKER_PLATFORM}
+    pull_policy: missing
+    container_name: system-b-autoscaler
+    environment:
+      COMPOSE_PROJECT_NAME: system-b
+      NGINX_POOL_URL: http://nginx:3100/internal/pool
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      nginx: { condition: service_started }
+    mem_limit: ${AUTOSCALER_MEM}
+    cpus: ${AUTOSCALER_CPUS}
+    restart: unless-stopped
