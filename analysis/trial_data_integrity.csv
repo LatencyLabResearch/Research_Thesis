@@ -1,0 +1,28 @@
+﻿System,Experiment,Pattern,Trial,K6Requests,BackendRecords,RequestDifference,BackendRecordRatio_pct,DuplicateRequestIDs,MissingRequestIDs,BackendHTTP200,BackendHTTP201,BackendHTTP500,BackendHTTP503,InstancesServingRequests,Instance1Requests,Instance2Requests,Instance3Requests,Instance4Requests,Instance5Requests,TimestampExcludedRecordsRecovered,RecoveryMethod,RecordedDifferenceExplanation,TimingAvailable
+system-a,Exp-19,Steady,1,58872,58872,0,100.0,0,0,50134,8738,0,0,3,19624,19624,19624,0,0,,,,True
+system-a,Exp-19,Steady,2,59254,59254,0,100.0,0,0,50327,8927,0,0,3,19749,19753,19752,0,0,,,,True
+system-a,Exp-19,Steady,3,59261,59261,0,100.0,0,0,50255,9006,0,0,3,19753,19754,19754,0,0,,,,True
+system-a,Exp-20,Peak,1,94939,94939,0,100.0,0,0,80617,14298,24,0,3,31646,31647,31646,0,0,,,,True
+system-a,Exp-20,Peak,2,83972,83972,0,100.0,0,0,71383,12529,60,0,3,27990,27991,27991,0,0,,,,True
+system-a,Exp-20,Peak,3,90370,90370,0,100.0,0,0,76531,13747,92,0,3,30123,30124,30123,0,0,81,Re-extracted experiment-specific records from isolated raw logs without timestamp restriction,,True
+system-a,Exp-21,Burst,1,53123,53123,0,100.0,0,0,42702,7560,2861,0,3,17707,17708,17708,0,0,,,,True
+system-a,Exp-21,Burst,2,51373,51373,0,100.0,0,0,40231,7141,4001,0,3,17124,17125,17124,0,0,,,,True
+system-a,Exp-21,Burst,3,56316,56316,0,100.0,0,0,46431,8109,1776,0,3,18772,18772,18772,0,0,,,,True
+system-b,Exp-19,Steady,1,59092,59092,0,100.0,0,0,50238,8854,0,0,3,27174,27174,4744,0,0,,,,True
+system-b,Exp-19,Steady,2,59082,59082,0,100.0,0,0,50249,8833,0,0,5,26020,26018,2750,2415,1879,,,,True
+system-b,Exp-19,Steady,3,59093,59092,1,99.99830775218723,0,0,50351,8741,0,0,5,24957,24955,3921,2108,3151,,,,True
+system-b,Exp-20,Peak,1,90244,90244,0,100.0,0,0,76482,13713,49,0,5,20290,20289,19855,17605,12205,,,,True
+system-b,Exp-20,Peak,2,78897,78897,0,100.0,0,0,66945,11845,107,0,5,17631,17629,17237,14129,12271,,,,True
+system-b,Exp-20,Peak,3,93399,93392,7,99.99250527307574,0,0,79340,14031,21,0,5,21204,21199,20914,17578,12497,41,Re-extracted experiment-specific records from isolated raw logs without timestamp restriction,Consistent with HTTP failures without backend records; exact cause unconfirmed,True
+system-b,Exp-21,Burst,1,54444,54444,0,100.0,0,0,44796,7985,1663,0,5,11399,11399,11182,10560,9904,,,,False
+system-b,Exp-21,Burst,2,52112,52112,0,100.0,0,0,42733,7710,1669,0,5,11488,11488,11144,9984,8008,,,,True
+system-b,Exp-21,Burst,3,53598,53598,0,100.0,0,0,44210,7823,1565,0,5,11894,11893,11605,9790,8416,19,Re-extracted experiment-specific records from isolated raw logs without timestamp restriction,,True
+system-c,Exp-19,Steady,1,58570,58568,2,99.99658528256786,0,0,49665,8903,0,0,2,29276,29292,0,0,0,,,,True
+system-c,Exp-19,Steady,2,58035,58033,2,99.99655380373912,0,0,49254,8779,0,0,2,29025,29008,0,0,0,,,,True
+system-c,Exp-19,Steady,3,58756,58756,0,100.0,0,0,49965,8791,0,0,2,29366,29390,0,0,0,,,,True
+system-c,Exp-20,Peak,1,90635,90635,0,100.0,0,0,77223,13408,4,0,5,31620,31547,11524,8890,7054,,,,True
+system-c,Exp-20,Peak,2,79188,78972,216,99.72723139869677,0,0,67040,11932,0,0,5,30953,31048,10214,4201,2556,,,,True
+system-c,Exp-20,Peak,3,93845,93845,0,100.0,0,0,79761,14084,0,0,5,39479,39936,10242,3507,681,,,,True
+system-c,Exp-21,Burst,1,55526,55526,0,100.0,0,0,45311,7930,2285,0,5,16163,16363,12117,6254,4629,,,,True
+system-c,Exp-21,Burst,2,46962,46962,0,100.0,0,0,36070,6306,4560,0,4,16484,16646,12988,844,0,,,,True
+system-c,Exp-21,Burst,3,53483,53483,0,100.0,0,0,44650,7709,1124,0,5,14980,15534,10053,7865,5051,,,,True
