@@ -425,7 +425,7 @@ The prediction target is the backend response duration \texttt{response\_time\_m
 
 Candidate predictors were investigated through successive feature configurations, feature association analysis, training-size comparisons, feature ablation and hyperparameter experiments. The earlier experimental comparisons included the feature configurations named F1\_v2 through F4\_v2; candidate combinations differ in their input sets. The final deployed CU candidate uses the F3\_v2 configuration with 15 features. The fitted pipeline includes median imputation of numeric variables and most-frequent imputation followed by one-hot encoding of categorical variables. Preprocessing parameters are learned during fitting and retained in the serialized pipeline. Runtime requests with invalid telemetry or unsupported categorical values are rejected by the mapper rather than silently treated as valid predictions.
 
-The model evaluation process compares regression alternatives, including a simple baseline(Dummy Regr, Linear Regression, Random Forest and XGBoost. Regression models are assessed through validation MAE, RMSE and $R^2$, with error under high-latency conditions and inference efficiency examined during finalization. Progressive training-size experiments investigate whether larger training samples yield sufficient gains to justify additional training costs. The finalization archive contains 42 analyzed training-size candidate records, 12 algorithm winners and 12 verified and benchmarked model artifacts; six research candidates were exported. These are distinct from the larger earlier model-comparison exercise.
+The model evaluation process compares regression alternatives, including a simple baseline(Dummy Regression), Linear Regression, Random Forest and XGBoost. Regression models are assessed through validation MAE, RMSE and $R^2$, with error under high-latency conditions and inference efficiency examined during finalization. Progressive training-size experiments investigate whether larger training samples yield sufficient gains to justify additional training costs. The finalization archive contains 42 analyzed training-size candidate records, 12 algorithm winners and 12 verified and benchmarked model artifacts; six research candidates were exported. These are distinct from the larger earlier model-comparison exercise.
 
 The finalization procedure screens combined candidates against separate-system reference candidates, including subgroup performance and high-latency MAE. The selection was frozen before the final archived test evaluation. The delivery metadata explicitly records that the test data was not an independent holdout, because it had been used in earlier analyses. These final archived test results are therefore secondary offline comparisons, not independent confirmatory evidence.
 
@@ -563,13 +563,50 @@ The baseline telemetry schema described in the archived application contains 29 
 \subsection{Data Preprocessing}
 \label{subsec:data_preprocessing}
 
-Raw records are ingested with their provenance and processed to create consistent analytical datasets. Preprocessing encompasses schema alignment, datatype conversion, missing or invalid value assessment, verification of timestamps and identifiers, and examination of feature availability. The distinction between missing values and legitimate zero values is maintained. High response times arising under stress workloads should not be removed solely because they are statistical outliers; they may represent the system behaviour under investigation. Exclusions or transformations must be stated with their rationale and applied consistently.
+Data preprocessing was performed to transform the raw telemetry 
+collected from Systems A and B into consistent analytical datasets 
+suitable for machine learning development. Within the Bronze--Silver--Gold 
+data engineering pipeline, preprocessing includes schema standardization, 
+datatype conversion, timestamp normalization, missing-value assessment, 
+invalid record identification, and verification of system and experiment 
+identifiers.
 
-Dataset preparation also includes canonical endpoint representation, consistent system and experiment labels, and examination of the relationship between request metadata and resource observations. The baseline code supplies the \texttt{concurrent\_users} header using k6's virtual-user identifier rather than a validated count of concurrent users. This field should not be interpreted as instantaneous concurrency unless reconstructed and verified. It is not part of the final 15-feature contract. Likewise, identifiers and the actual status of the arriving request must not become prediction-time inputs.
+Missing values are distinguished from valid zero values during data 
+preparation because both may have different meanings in system telemetry. 
+High-latency observations recorded during peak, burst, and stress workloads 
+are not considered invalid solely because they are statistical outliers. 
+These observations may represent genuine system behaviour under intensive 
+workload conditions. Therefore, data exclusions and transformations must 
+be justified and applied consistently across the datasets.
 
-Model preprocessing is fitted using the training partition rather than deriving imputation or encoding parameters from validation or test outcomes. The stored preprocessing pipeline is reused unchanged during inference. Leakage checks focus on pre-execution availability, separation of labels from features, chronological or group partition integrity, and the handling of historical features at split boundaries.
+Request metadata was standardized to maintain consistent endpoint 
+representations, HTTP methods, complexity classifications, and experiment 
+labels. During feature analysis, the \texttt{concurrent\_users} field was 
+identified as representing the virtual-user identifier supplied by k6, 
+rather than the actual number of concurrent users. Consequently, this 
+field cannot be interpreted as a direct concurrency measurement and is 
+excluded from the final 15-feature model configuration.
 
-\subsection{Workload Design and Experiment Protocol}
+To support pre-execution latency prediction, input features are separated 
+from information that becomes available only after request execution. 
+The actual response time is retained as the prediction target, while the 
+current request's response status and traceability identifiers are excluded 
+from the model inputs. Historical resource and latency measurements are 
+considered as candidate features when they are available before routing.
+
+During machine learning development, numerical features are processed 
+using median imputation, while categorical features are processed using 
+most-frequent imputation followed by one-hot encoding. These preprocessing 
+transformations are fitted using the training partition and subsequently 
+applied to the validation and test partitions. The fitted preprocessing 
+pipeline is stored together with the selected regression model and reused 
+during runtime inference in System C.
+
+Data leakage checks focus on the availability of features before request 
+execution, the separation of input features from the prediction target, 
+the integrity of chronological and experiment-level dataset partitions, 
+and the correct handling of historical observations across partition 
+boundaries.\subsection{Workload Design and Experiment Protocol}
 \label{sec:phase_ab}
 \label{subsec:phase_ab}
 
@@ -616,15 +653,78 @@ The final comparison archive records a selected run for each of the three system
 \subsection{Evaluation Metrics}
 \label{subsec:evaluation_metrics}
 
-The evaluation is divided into offline regression performance, online prediction performance, operational latency and reliability, decision overhead, and resource capacity. MAE, RMSE and $R^2$ are defined in Chapter 2 and used for both offline and matched runtime prediction evaluation. Underprediction and overprediction proportions provide complementary information about the direction of errors.
+The evaluation of the proposed framework focuses on machine learning 
+prediction accuracy, prediction reliability, application performance, 
+decision overhead, routing behaviour, scaling behaviour, and backend 
+capacity efficiency. These metrics provide a common basis for comparing 
+the operational performance of Systems A, B, and C, while also evaluating 
+the runtime predictive performance of System C.
 
-For runtime analysis, let $N_d$ denote the number of gateway decision records for the run, $N_p$ the number with a valid real model prediction, and $N_m$ the number of such predictions matched uniquely to actual backend records. The following separate ratios are used:
+The machine learning models are evaluated using Mean Absolute Error 
+(MAE), Root Mean Squared Error (RMSE), and the coefficient of 
+determination ($R^2$), as defined in Chapter~2. These metrics are 
+applied during both offline model evaluation and online prediction 
+evaluation. Underprediction and overprediction proportions are also 
+examined to determine whether the model tends to underestimate or 
+overestimate actual backend response times.
+
+During runtime evaluation, valid pre-execution latency predictions 
+are matched with their corresponding actual backend response times 
+using unique request identifiers. Prediction availability and prediction 
+matching are evaluated separately because the inference mechanism may 
+not generate a valid prediction for every incoming request.
+
+Let $N_d$ represent the total number of gateway decision records, 
+$N_p$ represent the number of decision records containing a valid 
+machine learning prediction, and $N_m$ represent the number of valid 
+predictions uniquely matched with their corresponding actual backend 
+records. The following metrics are calculated:
+
 \begin{align}
-\mathrm{Prediction\ availability} &= 100\frac{N_p}{N_d}, \\
-\mathrm{Valid\ prediction\ match\ rate} &= 100\frac{N_m}{N_p}, \\
-\mathrm{Overall\ matched\ prediction\ rate} &= 100\frac{N_m}{N_d}.
+\text{Prediction availability (\%)} 
+    &= 100 \times \frac{N_p}{N_d}, \\
+\text{Valid prediction match rate (\%)} 
+    &= 100 \times \frac{N_m}{N_p}, \\
+\text{Overall matched prediction rate (\%)} 
+    &= 100 \times \frac{N_m}{N_d}.
 \end{align}
-Ratios are undefined where their denominator is zero. A high match rate among valid predictions does not establish that predictions were available for all incoming requests.
+
+Prediction availability measures the proportion of gateway decisions 
+for which a valid model prediction was generated. The valid prediction 
+match rate measures the proportion of valid predictions successfully 
+matched with actual backend records. The overall matched prediction 
+rate represents the proportion of all gateway decisions included 
+in the runtime prediction accuracy evaluation.
+
+These ratios are undefined when their respective denominators are 
+zero. A high valid prediction match rate does not necessarily indicate 
+high prediction availability. Therefore, runtime prediction accuracy 
+is interpreted together with prediction availability and matching 
+coverage.
+
+Application performance is evaluated using both client-side 
+measurements collected by k6 and backend measurements recorded 
+through the request telemetry middleware. Client-side latency 
+represents the response duration observed by the workload generator, 
+whereas backend response duration represents the time measured by 
+the backend application. The latter is used as the prediction target 
+for the machine learning model.
+
+Mean and median latency describe general request performance, while 
+the 90th, 95th, and 99th percentile measurements, where available, 
+characterize slower requests. Throughput and failure rates are used 
+to evaluate the request-processing capability and reliability of 
+each architecture.
+
+The runtime evaluation of System C additionally examines the 
+processing overhead introduced by feature mapping, model inference, 
+communication, queueing, and pre-routing decision processing. 
+Routing behaviour and scaling behaviour are evaluated to determine 
+how the prediction-assisted architecture manages incoming requests 
+and backend resources.
+
+Table~\ref{tab:metrics_plan} summarizes the evaluation metrics and 
+their corresponding measurement sources.
 
 \begin{table}[htbp]
 \centering
@@ -633,27 +733,101 @@ Ratios are undefined where their denominator is zero. A high match rate among va
 \small
 \begin{tabular}{@{}p{3.3cm}p{4.6cm}p{4.8cm}@{}}
 \toprule
-\textbf{Evaluation aspect} & \textbf{Metrics} & \textbf{Measurement source} \\
+\textbf{Evaluation aspect} &
+\textbf{Metrics} &
+\textbf{Measurement source} \\
 \midrule
-Predictive accuracy & MAE, RMSE, $R^2$, signed error proportions & Matched actual/predicted backend latency \\
-Prediction reliability & Valid availability, matching, failure reasons & Gateway decision JSONL and backend CSV \\
-Client performance & Mean, median, p95 latency, throughput and HTTP failure rate & k6 summary \\
-Backend performance & Mean, median, p95, p99 latency and failure rate & Backend CSV \\
-Decision overhead & Mapping, inference, RPC, queueing and pre-routing time & System C instrumentation \\
-Routing behaviour & Round-robin and least-inflight distribution & Gateway decision records \\
-Scaling and capacity & Active-pool timeline, first scale-up, event counts, peak and average pool size & Autoscaler records and pool observations \\
-Capacity efficiency & Successful requests per instance-second & Successful requests and integrated pool capacity \\
+
+Offline predictive accuracy &
+MAE, RMSE, $R^2$, and high-latency MAE &
+Offline model evaluation datasets and evaluation reports \\[0.15cm]
+
+Online predictive accuracy &
+MAE, RMSE, $R^2$, underprediction and overprediction proportions &
+Uniquely matched predicted and actual backend response times \\[0.15cm]
+
+Prediction reliability &
+Prediction availability, valid prediction match rate, overall matched 
+prediction rate, and inference failure reasons &
+Gateway decision JSONL records and backend CSV records \\[0.15cm]
+
+Client performance &
+Request count, mean, median, p90, p95 and maximum latency, 
+throughput, and HTTP failure rate &
+k6 workload execution summaries \\[0.15cm]
+
+Backend performance &
+Request count, mean, median, p95 and p99 response duration, 
+and backend failure rate &
+Backend request telemetry CSV records \\[0.15cm]
+
+Decision overhead &
+Feature mapping time, inference time, RPC time, queueing time, 
+and total pre-routing decision time &
+System C runtime instrumentation \\[0.15cm]
+
+Routing behaviour &
+Round-robin and least-inflight routing counts and proportions &
+Gateway routing decision records \\[0.15cm]
+
+Scaling and capacity &
+Active backend pool timeline, first scale-up time, scaling event 
+counts, maximum and average active instance count &
+Autoscaler records and backend pool observations \\[0.15cm]
+
+Capacity efficiency &
+Successful requests per backend instance-second &
+Successful request counts and integrated backend capacity \\[0.15cm]
+
+Experimental repeatability &
+Trial-level mean, sample standard deviation, minimum, maximum, 
+and coefficient of variation where applicable &
+Repeated experimental results across the 27-trial evaluation \\
+
 \bottomrule
 \end{tabular}
 \end{table}
 
-Resource capacity over a run is represented by pool instance-seconds, calculated as the time integral of the active instance count:
+Backend resource allocation is evaluated using backend instance-seconds, 
+which represent the total active backend capacity allocated during 
+an experimental run. Backend capacity consumption and capacity 
+efficiency are calculated as follows:
+
 \begin{equation}
-C=\int_{0}^{T} n(t)\,dt,
+C = \int_{0}^{T} n(t)\,dt,
 \qquad
-E=\frac{N_{\mathrm{success}}}{C}.
+E = \frac{N_{\mathrm{success}}}{C}.
 \end{equation}
-For a piecewise constant pool, $C$ is obtained by summing instance count multiplied by the duration of each interval. $E$ is successful requests per backend instance-second, a capacity-efficiency proxy rather than a measure of monetary cost, physical energy use or all service resource consumption. The capacity metric does not include additional gateway or inference resource usage.
+
+Here, $C$ represents the total backend capacity in instance-seconds, 
+$n(t)$ represents the number of active backend instances at time $t$, 
+$T$ represents the observation duration, and $N_{\mathrm{success}}$ 
+represents the number of successful requests recorded during the 
+corresponding experimental run.
+
+For a backend pool whose instance count changes at discrete intervals, 
+the total backend capacity is calculated by multiplying the number 
+of active backend instances by the duration of each interval and 
+summing the resulting values:
+
+\begin{equation}
+C = \sum_{i=1}^{k} n_i \Delta t_i,
+\end{equation}
+
+where $n_i$ represents the number of active backend instances during 
+interval $i$, $\Delta t_i$ represents the duration of that interval 
+in seconds, and $k$ represents the total number of observed intervals.
+
+Backend capacity efficiency, represented by $E$, measures the number 
+of successful requests processed per backend instance-second. A higher 
+value indicates that more successful requests were processed relative 
+to the allocated backend capacity.
+
+However, this metric is used as a proxy for backend capacity efficiency 
+rather than a direct measurement of monetary cost, energy consumption, 
+or total infrastructure resource utilization. Additional resources 
+consumed by the gateway, database, inference service, and scaling 
+controller are not included in this capacity measurement.
 
 \subsection{Testing Approach}
 \label{subsec:testing_approach}
