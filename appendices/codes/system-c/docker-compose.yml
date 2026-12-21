@@ -1,0 +1,206 @@
+name: system-c
+
+include:
+  - ../common/postgres/postgres.yml
+
+x-app-env: &app-env
+  NODE_ENV: production
+  LOG_DIR: /app/logging/raw
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: ${POSTGRES_DB}
+  DB_USER: ${POSTGRES_USER}
+  DB_PASSWORD: ${POSTGRES_PASSWORD}
+  DB_POOL_SIZE: ${APP_DB_POOL_SIZE}
+  ALLOCATED_CORES: ${APP_ALLOCATED_CORES}
+  RESEARCH_TRUST_GATEWAY_REQUEST_ID: "1"
+
+x-app: &app
+  image: ${C_APP_IMAGE:-research-common-app:system-c-telemetry-v1}
+  build:
+    context: ../common/app
+    dockerfile: Dockerfile
+  platform: ${DOCKER_PLATFORM}
+  pull_policy: missing
+  mem_limit: ${APP_MEM}
+  mem_reservation: ${APP_MEM_RESERVE}
+  cpus: ${APP_CPUS}
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+
+  nginx:
+    image: ${OPENRESTY_IMAGE}
+    platform: ${DOCKER_PLATFORM}
+    container_name: system-c-nginx
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./nginx/nginx.conf:/usr/local/openresty/nginx/conf/nginx.conf:ro
+      - ./nginx/lua:/etc/nginx/lua:ro
+      - ./nginx/common-http-c.conf:/etc/nginx/common-http.conf:ro
+      - inference_socket:/run/ml
+      - ./decision_logs:/var/log/system-c
+    environment:
+      C_RUN_ID: ${C_RUN_ID:-dev}
+      C_ROUTING_ENABLED: ${C_ROUTING_ENABLED:-0}
+      C_SCALING_ENABLED: ${C_SCALING_ENABLED:-0}
+      C_INFERENCE_MODE: ${C_INFERENCE_MODE:-off}
+      C_MODEL_VARIANT: ${C_MODEL_VARIANT:-CU}
+      C_FEATURE_MAPPING_MODE: ${C_FEATURE_MAPPING_MODE:-disabled}
+      C_REFERENCE_BACKEND_ID: ${C_REFERENCE_BACKEND_ID:-instance1}
+      C_ROUTING_THRESHOLD_MS: ${C_ROUTING_THRESHOLD_MS:-300}
+      C_RPC_TIMEOUT_MS: ${C_RPC_TIMEOUT_MS:-50}
+      C_MAX_PENDING: ${C_MAX_PENDING:-32}
+      C_HEALTH_TTL_MS: ${C_HEALTH_TTL_MS:-5000}
+      C_CIRCUIT_FAILURE_THRESHOLD: ${C_CIRCUIT_FAILURE_THRESHOLD:-5}
+      C_CIRCUIT_OPEN_MS: ${C_CIRCUIT_OPEN_MS:-250}
+      C_CIRCUIT_HALF_OPEN_MAX_PROBES: ${C_CIRCUIT_HALF_OPEN_MAX_PROBES:-1}
+    expose:
+      - "3100"                     # autoscaler control port (Docker network only)
+    depends_on:
+      instance1: { condition: service_healthy }
+      instance2: { condition: service_healthy }
+    mem_limit: ${LB_MEM}
+    mem_reservation: ${LB_MEM_RESERVE}
+    cpus: ${LB_CPUS}
+    restart: unless-stopped
+
+  # ---------------- base pool (always on) ----------------
+  instance1:
+    <<: *app
+    container_name: system-c-instance1
+    environment:
+      <<: *app-env
+      PORT: "3001"
+      INSTANCE_ID: instance-1
+    volumes:
+      - ./experiment_logs:/app/logging
+    expose: ["3001"]
+    restart: unless-stopped
+
+  instance2:
+    <<: *app
+    container_name: system-c-instance2
+    environment:
+      <<: *app-env
+      PORT: "3002"
+      INSTANCE_ID: instance-2
+    volumes:
+      - ./experiment_logs:/app/logging
+    expose: ["3002"]
+    restart: unless-stopped
+
+  # ------------- standby pool (autoscaler controlled) -------------
+  # restart: "no"  ->  Docker must NOT auto-restart them when the
+  # autoscaler stops them, otherwise scale-down would be undone.
+  instance3:
+    <<: *app
+    container_name: system-c-instance3
+    environment:
+      <<: *app-env
+      PORT: "3003"
+      INSTANCE_ID: instance-3
+    volumes:
+      - ./experiment_logs:/app/logging
+    expose: ["3003"]
+    restart: "no"
+
+  instance4:
+    <<: *app
+    container_name: system-c-instance4
+    environment:
+      <<: *app-env
+      PORT: "3004"
+      INSTANCE_ID: instance-4
+    volumes:
+      - ./experiment_logs:/app/logging
+    expose: ["3004"]
+    restart: "no"
+
+  instance5:
+    <<: *app
+    container_name: system-c-instance5
+    environment:
+      <<: *app-env
+      PORT: "3005"
+      INSTANCE_ID: instance-5
+    volumes:
+      - ./experiment_logs:/app/logging
+    expose: ["3005"]
+    restart: "no"
+
+  # ---------------- autoscaler ----------------
+  autoscaler:
+    build: ./autoscaler
+    platform: ${DOCKER_PLATFORM}
+    container_name: system-c-autoscaler
+    environment:
+      COMPOSE_PROJECT_NAME: system-c
+      C_RUN_ID: ${C_RUN_ID:-dev}
+      C_HEALTH_TTL_MS: ${C_HEALTH_TTL_MS:-5000}
+      C_MONITOR_INTERVAL_MS: ${C_MONITOR_INTERVAL_MS:-1000}
+      NGINX_POOL_URL: http://nginx:3100/internal/pool
+      C_SCALING_ENABLED: ${C_SCALING_ENABLED:-0}
+      C_INFERENCE_MODE: ${C_INFERENCE_MODE:-off}
+      C_MODEL_VARIANT: ${C_MODEL_VARIANT:-CU}
+      C_FEATURE_MAPPING_MODE: ${C_FEATURE_MAPPING_MODE:-disabled}
+      C_REFERENCE_BACKEND_ID: ${C_REFERENCE_BACKEND_ID:-instance1}
+      C_SCALE_UP_MS: ${C_SCALE_UP_MS:-400}
+      C_SCALE_DOWN_MS: ${C_SCALE_DOWN_MS:-150}
+      C_WINDOW_SECONDS: ${C_WINDOW_SECONDS:-10}
+      C_UP_HOLD_MS: ${C_UP_HOLD_MS:-10000}
+      C_DOWN_HOLD_MS: ${C_DOWN_HOLD_MS:-30000}
+      C_COOLDOWN_MS: ${C_COOLDOWN_MS:-30000}
+      C_MIN_SAMPLES: ${C_MIN_SAMPLES:-20}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      nginx: { condition: service_started }
+    mem_limit: ${AUTOSCALER_MEM}
+    cpus: ${AUTOSCALER_CPUS}
+    restart: unless-stopped
+
+  inference:
+    build: ./inference
+    platform: ${DOCKER_PLATFORM}
+    environment:
+      C_RUN_ID: ${C_RUN_ID:-dev}
+      C_INFERENCE_MODE: ${C_INFERENCE_MODE:-off}
+      C_MODEL_VARIANT: ${C_MODEL_VARIANT:-CU}
+      C_SYNTHETIC_MS: ${C_SYNTHETIC_MS:-450}
+      C_FEATURE_MAPPING_MODE: ${C_FEATURE_MAPPING_MODE:-disabled}
+      C_REFERENCE_BACKEND_ID: ${C_REFERENCE_BACKEND_ID:-instance1}
+      C_HEALTH_TTL_MS: ${C_HEALTH_TTL_MS:-5000}
+      C_ROUTING_ENABLED: ${C_ROUTING_ENABLED:-0}
+      C_SCALING_ENABLED: ${C_SCALING_ENABLED:-0}
+      C_RPC_TIMEOUT_MS: ${C_RPC_TIMEOUT_MS:-50}
+      C_MAX_PENDING: ${C_MAX_PENDING:-32}
+      C_CIRCUIT_FAILURE_THRESHOLD: ${C_CIRCUIT_FAILURE_THRESHOLD:-5}
+      C_CIRCUIT_OPEN_MS: ${C_CIRCUIT_OPEN_MS:-250}
+      C_CIRCUIT_HALF_OPEN_MAX_PROBES: ${C_CIRCUIT_HALF_OPEN_MAX_PROBES:-1}
+      C_INFERENCE_WORKERS: ${C_INFERENCE_WORKERS:-1}
+      C_INFERENCE_MAX_CONCURRENCY: ${C_INFERENCE_MAX_CONCURRENCY:-1}
+      C_INFERENCE_QUEUE_CAPACITY: ${C_INFERENCE_QUEUE_CAPACITY:-0}
+      C_INFERENCE_IMPLEMENTATION: ${C_INFERENCE_IMPLEMENTATION:-pipeline}
+      C_INFERENCE_CPUS: ${C_INFERENCE_CPUS:-0.5}
+      C_INFERENCE_MEM: ${C_INFERENCE_MEM:-512m}
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    volumes:
+      - inference_socket:/run/ml
+      - ./inference/bundle/contract.json:/bundle/contract.json:ro
+      - ./inference/bundle/contract.cw.json:/bundle/contract.cw.json:ro
+      - ./inference/bundle/adapter.py:/bundle/adapter.py:ro
+      - ./inference/bundle/feature_mapping.py:/bundle/feature_mapping.py:ro
+      - ../ml/final_ml_delivery/models/combined_ab/unseen_experiments/model.joblib:/bundle/model.joblib:ro
+      - ../ml/final_ml_delivery/models/combined_ab/within_experiment/model.joblib:/bundle/model-cw.joblib:ro
+    cpus: ${C_INFERENCE_CPUS:-0.5}
+    mem_limit: ${C_INFERENCE_MEM:-512m}
+    restart: unless-stopped
+
+volumes:
+  inference_socket:
