@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex thesis"] 1797861763.61016 "thesis.aux" "thesis.bbl" "thesis" 1797861826.88253 0
+["bibtex thesis"] 1797875875.48059 "thesis.aux" "thesis.bbl" "thesis" 1797875915.66312 0
   "./references/references.bib" 1797779870 9788 dd470e1a1ffa7f43e5a54abc9ba7ab4e ""
   "C:/Program Files/MiKTeX/bibtex/bst/bibtex/ieeetr.bst" 1291864344 18361 1a00e58565e7f19bf2b3e1bfb82254ae ""
-  "thesis.aux" 1797861822 78602 389d9d06c174b0c0f7ec4bc1a4121b93 "pdflatex"
+  "thesis.aux" 1797875912 78648 362dec055e5d94fc6eafb1918f1be6d8 "pdflatex"
   (generated)
   "thesis.bbl"
   "thesis.blg"
   (rewritten before read)
-["pdflatex"] 1797861764.33996 "c:/Users/user/OneDrive/Desktop/Finalyear-Research/thesis.tex" "thesis.pdf" "thesis" 1797861826.88678 0
+["pdflatex"] 1797875876.2475 "c:/Users/user/OneDrive/Desktop/Finalyear-Research/thesis.tex" "thesis.pdf" "thesis" 1797875915.66889 0
   "C:/Program Files/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 80dc9bab7f31fb78a000ccfed0e27cab ""
   "C:/Program Files/MiKTeX/fonts/tfm/adobe/courier/pcrb8r.tfm" 1136765053 1292 3059476c50a24578715759f22652f3d0 ""
   "C:/Program Files/MiKTeX/fonts/tfm/adobe/courier/pcrb8t.tfm" 1136765053 1384 87406e4336af44af883a035f17f319d9 ""
@@ -204,7 +204,7 @@
   "chapters/chapter03/figures/system_b_architecture.png" 1797843723 640766 088ff99256b3edccd5f46c60608d743e ""
   "chapters/chapter03/figures/system_c_architecture.png" 1797843723 680189 92f5b8bdb051a3921bb37ca27f80d2db ""
   "chapters/chapter03/figures/system_c_decision_flow.png" 1797861550 562654 4a3d94413120116550c0d21f58111623 ""
-  "chapters/chapter04/chapter04.tex" 1797843723 98566 0fc1f89f377543b77da955c5e4dd5642 ""
+  "chapters/chapter04/chapter04.tex" 1797875820 99433 0b301f3c90ed6f878548fdd6ce3c971a ""
   "chapters/chapter04/figures/01_mean_client_latency.png" 1797779869 191866 b30af6f6729b56c0e6421effbfa8efda ""
   "chapters/chapter04/figures/02_p95_client_latency.png" 1797779869 196138 13869e6ae9787e118677ea9f7c876f83 ""
   "chapters/chapter04/figures/03_mean_backend_latency.png" 1797779869 193860 1a0654614c7877b010cc97a9879fb908 ""
@@ -238,18 +238,20 @@
   "chapters/chapter04/figures/repeatability_p95_latency.png" 1797843723 161939 40097d74b44aec8e507957c390ea032f ""
   "chapters/chapter04/figures/repeatability_prediction_availability.png" 1797843723 91287 02eb8ffeda20712f8356be1c108b8ed1 ""
   "chapters/chapter04/figures/repeatability_throughput.png" 1797843723 154579 4d8c17001b0dec7cc9e99cac96be82e5 ""
+  "chapters/chapter04/figures/request_full_correlation_panels.png" 1797874629 690938 0fadf0e2409b37aba586a7636c5871e4 ""
+  "chapters/chapter04/figures/window_correlation_panels.png" 1797874633 732738 00bcbdff5774f50403d126a182b43abb ""
   "chapters/chapter05/chapter05.tex" 1797843723 39062 b3a5025fd7a2e93d7d4c824d4cc82bcc ""
   "frontmatter/abbreviations.tex" 1797843723 2604 e3e858ad5c08ce7ab1389f3bf43caae0 ""
   "frontmatter/abstract.tex" 1797843723 2696 83323c58bbb02e7da76dd7f63a2944ce ""
   "frontmatter/acknowledgement.tex" 1797779870 821 7e839858310285b72e63e14222875174 ""
   "images/uok_logo.png" 1797779870 143864 eba31519ae3159d6b75e414fbd02a72b ""
-  "thesis.aux" 1797861822 78602 389d9d06c174b0c0f7ec4bc1a4121b93 "pdflatex"
-  "thesis.bbl" 1797861764 5365 038f71e0f201e0842cfe2a8425dacbcf "bibtex thesis"
-  "thesis.lof" 1797861822 9712 96e877eca0f95a6e2392923363c68375 "pdflatex"
-  "thesis.lot" 1797861822 7259 e2dc8ff4fa81024026c85b6c49b26c2f "pdflatex"
-  "thesis.out" 1797861822 34560 bd5ce811bfbf4c7b3cfe15538f9873ab "pdflatex"
+  "thesis.aux" 1797875912 78648 362dec055e5d94fc6eafb1918f1be6d8 "pdflatex"
+  "thesis.bbl" 1797875876 5365 038f71e0f201e0842cfe2a8425dacbcf "bibtex thesis"
+  "thesis.lof" 1797875912 9713 99f252b76e2a70eb6f56d81da9e43df1 "pdflatex"
+  "thesis.lot" 1797875912 7281 b92c38e0e1b974c49959f0796a1726ac "pdflatex"
+  "thesis.out" 1797875912 34560 bd5ce811bfbf4c7b3cfe15538f9873ab "pdflatex"
   "thesis.tex" 1797861550 4902 839653c3e55ce45fdb9d1d032ae28f72 ""
-  "thesis.toc" 1797861822 15699 b5cc6b9e07488e701145795812863e0a "pdflatex"
+  "thesis.toc" 1797875912 15699 24ed532e4ad0db765aa87ceb4c67123c "pdflatex"
   "uokthesis.cls" 1797843723 21651 7779bd7dffd0955f2d64586993f006fe ""
   (generated)
   "thesis.aux"

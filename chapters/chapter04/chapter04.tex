@@ -84,19 +84,19 @@ Request-level analysis retains individual request characteristics, resource obse
 \toprule
 Feature & AU & AW & BU & BW \\
 \midrule
-rolling\_avg\_latency\_5s & 0.980 & 0.975 & 0.969 & 0.965 \\
-p95\_latency\_5s & 0.974 & 0.966 & 0.956 & 0.955 \\
-p99\_latency\_5s & 0.964 & 0.956 & 0.927 & 0.931 \\
-active\_connections & 0.897 & 0.870 & 0.946 & 0.935 \\
-cpu\_utilization\_pct & -0.037 & 0.015 & -0.146 & -0.067 \\
-memory\_usage\_mb & 0.528 & 0.359 & 0.308 & 0.309 \\
-req\_per\_sec & -0.034 & 0.039 & -0.250 & -0.177 \\
+rolling\_avg\_latency\_5s & 0.978 & 0.975 & 0.969 & 0.964 \\
+p95\_latency\_5s & 0.973 & 0.966 & 0.955 & 0.954 \\
+p99\_latency\_5s & 0.964 & 0.956 & 0.926 & 0.930 \\
+active\_connections & 0.897 & 0.875 & 0.945 & 0.937 \\
+cpu\_utilization\_pct & -0.0420 & 0.021 & -0.144 & -0.068 \\
+memory\_usage\_mb & 0.528 & 0.370 & 0.312 & 0.297 \\
+req\_per\_sec & -0.035 & 0.041 & -0.245 & -0.175 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 
-Historical rolling latency is strongly associated with the request-level target across all four configurations. The Pearson correlation for five-second rolling mean latency ranges from 0.965 to 0.980. Active connections also exhibit strong positive relationships, ranging from 0.870 to 0.946. CPU utilization alone shows comparatively weak and inconsistent linear associations, while memory utilization has moderate positive associations. The relationship between request rate and latency is negative in both System B configurations and approximately zero in the System A configurations. Since the workload is closed-loop, an increase in observed latency can restrict the rate of completed or subsequent requests; these correlations do not establish that traffic intensity causes latency to decrease.
+Historical rolling latency is strongly associated with the request-level target across all four configurations. The Pearson correlation for five-second rolling mean latency ranges from 0.964 to 0.978. Active connections also exhibit strong positive relationships, ranging from 0.875 to 0.945. CPU utilization alone shows comparatively weak and inconsistent linear associations, while memory utilization has moderate positive associations. The relationship between request rate and latency is negative in both System B configurations and approximately zero in the System A configurations. Since the workload is closed-loop, an increase in observed latency can restrict the rate of completed or subsequent requests; these correlations do not establish that traffic intensity causes latency to decrease.
 
 \resultfigure{request_full_correlation_panels}{Full-training request-level Pearson correlation heatmaps for AU, AW, BU and BW}{fig:ch4_request_cor}
 
@@ -104,12 +104,24 @@ The request-level representation was selected because its observation unit and t
 
 \subsection{Sample-to-Full Correlation Verification}
 
-The request-level correlation analysis was verified by comparing 25,000 sampled training observations per configuration against the full corresponding training correlation matrices. Table~\ref{tab:ch4_corverify} shows the recorded mean and maximum absolute differences between defined correlation coefficients.
+The request-level correlation analysis was verified by 
+comparing 25,000 sampled training observations per 
+configuration with the corresponding full training datasets. 
+Pearson correlation coefficients between numerical features 
+and the target variable, \texttt{response\_time\_ms}, were 
+compared to assess the consistency of the sampled and full 
+training results. Table~\ref{tab:ch4_corverify} presents the 
+recorded mean and maximum absolute differences between 
+the defined feature--target correlation coefficients.
 
-% Source: request_level_phase2(1).zip/correlation_verification.json
+% Source: request_level_phase2(1).zip
+% correlation_verification/*/*/correlation_verification.json
+% correlation_verification/*/*/sample_vs_full_correlation.csv
+
 \begin{table}[htbp]
 \centering
-\caption{Agreement between sampled and full training Pearson matrices}
+\caption{Agreement between sampled and full-training 
+feature--target Pearson correlations}
 \label{tab:ch4_corverify}
 \small
 \begin{tabular}{@{}lrrrr@{}}
@@ -124,8 +136,26 @@ BW & 640,396 & 25,000 & 0.0050 & 0.0097 \\
 \end{tabular}
 \end{table}
 
+The mean absolute differences ranged from 0.0033 to 0.0070, 
+while the maximum observed difference was 0.0169. Among the 
+four configurations, AU recorded the lowest mean absolute 
+difference, whereas AW recorded the highest mean and maximum 
+absolute differences. Despite these variations, the small 
+differences across all configurations indicate that the 
+sampled datasets closely approximate the feature--target 
+Pearson correlations obtained from the full training datasets.
 
-The mean absolute differences are between 0.0033 and 0.0070, while the maximum observed difference is 0.0169. The sampled matrices therefore provide a close descriptive approximation to these full-training Pearson matrices. This supports the use of sampling for computationally constrained exploratory correlation analysis. It does not establish that a training sample is representative of all nonlinear relationships, rare high-latency observations, or model performance on unseen experiments.
+The \texttt{instance\_count} feature was excluded from the 
+System A correlation comparison because its value remained 
+constant throughout the experiments, making its Pearson 
+correlation undefined.
+
+These findings support the use of sampling for computationally 
+constrained exploratory correlation analysis. However, 
+agreement in Pearson correlation does not establish that the 
+sampled datasets fully represent nonlinear relationships, 
+rare high-latency observations, or predictive performance 
+on unseen experiments.
 
 \subsection{Feature Dependency and Association Analysis}
 

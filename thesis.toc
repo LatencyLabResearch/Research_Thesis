@@ -66,99 +66,99 @@
 \contentsline {section}{\numberline {4.1}Overview of Results}{62}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Performance Evaluation}{63}{section.4.2}%
 \contentsline {subsection}{\numberline {4.2.1}Window-Level Exploratory Data Analysis}{63}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Request-Level Exploratory Data Analysis}{64}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.2}Request-Level Exploratory Data Analysis}{63}{subsection.4.2.2}%
 \contentsline {subsection}{\numberline {4.2.3}Sample-to-Full Correlation Verification}{65}{subsection.4.2.3}%
-\contentsline {subsection}{\numberline {4.2.4}Feature Dependency and Association Analysis}{65}{subsection.4.2.4}%
-\contentsline {subsection}{\numberline {4.2.5}Initial Machine Learning Model Comparison}{67}{subsection.4.2.5}%
-\contentsline {subsection}{\numberline {4.2.6}Training Size, Feature Ablation and Final Candidate Selection}{68}{subsection.4.2.6}%
+\contentsline {subsection}{\numberline {4.2.4}Feature Dependency and Association Analysis}{66}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Initial Machine Learning Model Comparison}{68}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Training Size, Feature Ablation and Final Candidate Selection}{69}{subsection.4.2.6}%
 \contentsline {subsection}{\numberline {4.2.7}Secondary Offline Test Evaluation and Inference Benchmarking}{70}{subsection.4.2.7}%
-\contentsline {section}{\numberline {4.3}Functional Testing Results}{70}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Runtime Prediction Results}{71}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Prediction Availability and Request Matching}{71}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}Online Prediction Accuracy}{73}{subsection.4.4.2}%
-\contentsline {subsection}{\numberline {4.4.3}Temporal Prediction Behaviour}{74}{subsection.4.4.3}%
-\contentsline {subsection}{\numberline {4.4.4}Routing Behaviour and Decision Overhead}{75}{subsection.4.4.4}%
-\contentsline {section}{\numberline {4.5}Comparison with Existing Solutions}{77}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}Client-Side Performance}{77}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}Backend Performance}{79}{subsection.4.5.2}%
-\contentsline {subsection}{\numberline {4.5.3}Scaling Behaviour and Backend Capacity Efficiency}{80}{subsection.4.5.3}%
-\contentsline {subsection}{\numberline {4.5.4}Endpoint-Level and Complexity-Group Performance}{83}{subsection.4.5.4}%
-\contentsline {subsection}{\numberline {4.5.5}Temporal Performance Comparison}{85}{subsection.4.5.5}%
-\contentsline {section}{\numberline {4.6}Supplementary Exp-19 Replication Results}{87}{section.4.6}%
-\contentsline {subsection}{\numberline {4.6.1}Prediction Availability and Record Integrity}{87}{subsection.4.6.1}%
-\contentsline {subsection}{\numberline {4.6.2}Reproducibility of Prediction Errors}{88}{subsection.4.6.2}%
-\contentsline {subsection}{\numberline {4.6.3}Interpretation of Negative Coefficients of Determination}{91}{subsection.4.6.3}%
-\contentsline {subsection}{\numberline {4.6.4}Operational Behaviour During the Replication}{92}{subsection.4.6.4}%
-\contentsline {section}{\numberline {4.7}Experimental Repeatability Evaluation}{93}{section.4.7}%
-\contentsline {subsection}{\numberline {4.7.1}Experimental Design and Dataset Integrity}{93}{subsection.4.7.1}%
-\contentsline {subsection}{\numberline {4.7.2}Individual Trial Results}{94}{subsection.4.7.2}%
-\contentsline {subsection}{\numberline {4.7.3}Repeated-Trial Performance Comparison}{96}{subsection.4.7.3}%
-\contentsline {subsection}{\numberline {4.7.4}System C Prediction Accuracy and Repeatability}{98}{subsection.4.7.4}%
-\contentsline {subsection}{\numberline {4.7.5}Prediction Availability and Routing Behaviour}{100}{subsection.4.7.5}%
-\contentsline {subsection}{\numberline {4.7.6}Runtime Inference and Decision Overhead}{101}{subsection.4.7.6}%
-\contentsline {subsection}{\numberline {4.7.7}Interpretation of Repeatability Results}{103}{subsection.4.7.7}%
-\contentsline {section}{\numberline {4.8}Statistical Analysis}{104}{section.4.8}%
-\contentsline {section}{\numberline {4.9}Discussion}{105}{section.4.9}%
-\contentsline {subsection}{\numberline {4.9.1}Key Findings}{105}{subsection.4.9.1}%
-\contentsline {subsection}{\numberline {4.9.2}Addressing Research Questions}{106}{subsection.4.9.2}%
-\contentsline {subsection}{\numberline {4.9.3}Limitations of Results}{107}{subsection.4.9.3}%
-\contentsline {section}{\numberline {4.10}Chapter Summary}{108}{section.4.10}%
-\contentsline {chapter}{\numberline {5}Conclusion}{110}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Summary of Research}{110}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Key Findings and Contributions}{111}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Limitations}{116}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Future Work}{119}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Short-term Improvements}{119}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Long-term Research Directions}{121}{subsection.5.4.2}%
-\contentsline {section}{\numberline {5.5}Recommendations}{122}{section.5.5}%
-\contentsline {section}{\numberline {5.6}Concluding Remarks}{122}{section.5.6}%
-\contentsline {chapter}{Bibliography}{126}{chapter*.111}%
-\contentsline {chapter}{Appendices}{127}{section*.112}%
-\contentsline {chapter}{\numberline {A}Source Code}{128}{appendix.1.A}%
-\contentsline {section}{\numberline {A.1}Baseline Application, Telemetry and Load Management}{128}{section.1.A.1}%
-\contentsline {section}{\numberline {A.2}Baseline Gateway and Resource Management Implementations}{134}{section.1.A.2}%
-\contentsline {subsection}{\numberline {A.2.1}System A: Static Load Balancing}{134}{subsection.1.A.2.1}%
-\contentsline {subsection}{\numberline {A.2.2}System B: Dynamic Load Balancing}{135}{subsection.1.A.2.2}%
-\contentsline {section}{\numberline {A.3}Data Engineering and Machine Learning Implementation}{144}{section.1.A.3}%
-\contentsline {subsection}{\numberline {A.3.1}Data Preparation}{144}{subsection.1.A.3.1}%
-\contentsline {subsection}{\numberline {A.3.2}Dataset Partitioning}{144}{subsection.1.A.3.2}%
-\contentsline {subsection}{\numberline {A.3.3}Model Training and Selection}{144}{subsection.1.A.3.3}%
-\contentsline {section}{\numberline {A.4}System C Runtime Inference Implementation}{145}{section.1.A.4}%
-\contentsline {subsection}{\numberline {A.4.1}Gateway Request Context Construction}{145}{subsection.1.A.4.1}%
-\contentsline {subsection}{\numberline {A.4.2}Model Feature and Artifact Contract}{147}{subsection.1.A.4.2}%
-\contentsline {subsection}{\numberline {A.4.3}Feature Mapping and Model Adapter}{148}{subsection.1.A.4.3}%
-\contentsline {subsection}{\numberline {A.4.4}Inference Service}{172}{subsection.1.A.4.4}%
-\contentsline {subsection}{\numberline {A.4.5}Gateway-to-Inference Communication}{172}{subsection.1.A.4.5}%
-\contentsline {section}{\numberline {A.5}Prediction-Assisted Routing and Resource Management}{175}{section.1.A.5}%
-\contentsline {subsection}{\numberline {A.5.1}Request-Time Policy Selection}{175}{subsection.1.A.5.1}%
-\contentsline {subsection}{\numberline {A.5.2}Backend Selection}{180}{subsection.1.A.5.2}%
-\contentsline {subsection}{\numberline {A.5.3}Prediction Observation Aggregation}{180}{subsection.1.A.5.3}%
-\contentsline {subsection}{\numberline {A.5.4}Prediction-Informed Autoscaling}{181}{subsection.1.A.5.4}%
-\contentsline {section}{\numberline {A.6}Runtime Evaluation and Decision Analysis}{185}{section.1.A.6}%
-\contentsline {subsection}{\numberline {A.6.1}Prediction Evaluation}{185}{subsection.1.A.6.1}%
-\contentsline {subsection}{\numberline {A.6.2}Runtime Decision Analysis}{189}{subsection.1.A.6.2}%
-\contentsline {section}{\numberline {A.7}Deployment and Runtime Configuration}{191}{section.1.A.7}%
-\contentsline {subsection}{\numberline {A.7.1}System A Deployment Configuration}{191}{subsection.1.A.7.1}%
-\contentsline {subsection}{\numberline {A.7.2}System B Deployment Configuration}{193}{subsection.1.A.7.2}%
-\contentsline {subsection}{\numberline {A.7.3}System C Deployment Configuration}{196}{subsection.1.A.7.3}%
-\contentsline {subsection}{\numberline {A.7.4}System C Example Environment Configuration}{201}{subsection.1.A.7.4}%
-\contentsline {section}{\numberline {A.8}Workload Generation and Experimental Scripts}{201}{section.1.A.8}%
-\contentsline {subsection}{\numberline {A.8.1}Shared Workload Configuration}{201}{subsection.1.A.8.1}%
-\contentsline {subsection}{\numberline {A.8.2}Combined-Endpoint Steady Workload}{202}{subsection.1.A.8.2}%
-\contentsline {subsection}{\numberline {A.8.3}Combined-Endpoint Peak Workload}{205}{subsection.1.A.8.3}%
-\contentsline {subsection}{\numberline {A.8.4}Combined-Endpoint Burst Workload}{207}{subsection.1.A.8.4}%
-\contentsline {section}{\numberline {A.9}Database Schema and Connection Management}{210}{section.1.A.9}%
-\contentsline {subsection}{\numberline {A.9.1}Database Connection Management}{210}{subsection.1.A.9.1}%
-\contentsline {subsection}{\numberline {A.9.2}Database Initialization}{211}{subsection.1.A.9.2}%
-\contentsline {chapter}{\numberline {B}Supplementary Materials}{215}{appendix.1.B}%
-\contentsline {section}{\numberline {B.1}Survey Questionnaire}{215}{section.1.B.1}%
-\contentsline {section}{\numberline {B.2}Raw Test Data}{215}{section.1.B.2}%
-\contentsline {subsection}{\numberline {B.2.1}Full 23-Experiment Protocol}{215}{subsection.1.B.2.1}%
-\contentsline {subsection}{\numberline {B.2.2}Retained Final Comparison Runs}{217}{subsection.1.B.2.2}%
-\contentsline {subsection}{\numberline {B.2.3}Temporal Alignment and Data Completeness}{217}{subsection.1.B.2.3}%
-\contentsline {subsection}{\numberline {B.2.4}Raw Records and Archived Result Files}{218}{subsection.1.B.2.4}%
-\contentsline {section}{\numberline {B.3}System Screenshots}{218}{section.1.B.3}%
-\contentsline {section}{\numberline {B.4}User Manual Excerpt}{219}{section.1.B.4}%
-\contentsline {subsection}{\numberline {B.4.1}Getting Started}{219}{subsection.1.B.4.1}%
-\contentsline {subsection}{\numberline {B.4.2}Common Operations}{219}{subsection.1.B.4.2}%
-\contentsline {section}{\numberline {B.5}Ethical Approval}{220}{section.1.B.5}%
+\contentsline {section}{\numberline {4.3}Functional Testing Results}{71}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Runtime Prediction Results}{72}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Prediction Availability and Request Matching}{72}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Online Prediction Accuracy}{74}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Temporal Prediction Behaviour}{75}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}Routing Behaviour and Decision Overhead}{76}{subsection.4.4.4}%
+\contentsline {section}{\numberline {4.5}Comparison with Existing Solutions}{78}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Client-Side Performance}{78}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Backend Performance}{80}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Scaling Behaviour and Backend Capacity Efficiency}{81}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}Endpoint-Level and Complexity-Group Performance}{85}{subsection.4.5.4}%
+\contentsline {subsection}{\numberline {4.5.5}Temporal Performance Comparison}{86}{subsection.4.5.5}%
+\contentsline {section}{\numberline {4.6}Supplementary Exp-19 Replication Results}{88}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Prediction Availability and Record Integrity}{88}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Reproducibility of Prediction Errors}{89}{subsection.4.6.2}%
+\contentsline {subsection}{\numberline {4.6.3}Interpretation of Negative Coefficients of Determination}{92}{subsection.4.6.3}%
+\contentsline {subsection}{\numberline {4.6.4}Operational Behaviour During the Replication}{93}{subsection.4.6.4}%
+\contentsline {section}{\numberline {4.7}Experimental Repeatability Evaluation}{94}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Experimental Design and Dataset Integrity}{94}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}Individual Trial Results}{95}{subsection.4.7.2}%
+\contentsline {subsection}{\numberline {4.7.3}Repeated-Trial Performance Comparison}{97}{subsection.4.7.3}%
+\contentsline {subsection}{\numberline {4.7.4}System C Prediction Accuracy and Repeatability}{99}{subsection.4.7.4}%
+\contentsline {subsection}{\numberline {4.7.5}Prediction Availability and Routing Behaviour}{101}{subsection.4.7.5}%
+\contentsline {subsection}{\numberline {4.7.6}Runtime Inference and Decision Overhead}{102}{subsection.4.7.6}%
+\contentsline {subsection}{\numberline {4.7.7}Interpretation of Repeatability Results}{104}{subsection.4.7.7}%
+\contentsline {section}{\numberline {4.8}Statistical Analysis}{105}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Discussion}{106}{section.4.9}%
+\contentsline {subsection}{\numberline {4.9.1}Key Findings}{106}{subsection.4.9.1}%
+\contentsline {subsection}{\numberline {4.9.2}Addressing Research Questions}{107}{subsection.4.9.2}%
+\contentsline {subsection}{\numberline {4.9.3}Limitations of Results}{108}{subsection.4.9.3}%
+\contentsline {section}{\numberline {4.10}Chapter Summary}{109}{section.4.10}%
+\contentsline {chapter}{\numberline {5}Conclusion}{111}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Summary of Research}{111}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Key Findings and Contributions}{112}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Limitations}{117}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Future Work}{120}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Short-term Improvements}{120}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Long-term Research Directions}{122}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}Recommendations}{123}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Concluding Remarks}{123}{section.5.6}%
+\contentsline {chapter}{Bibliography}{127}{chapter*.111}%
+\contentsline {chapter}{Appendices}{128}{section*.112}%
+\contentsline {chapter}{\numberline {A}Source Code}{129}{appendix.1.A}%
+\contentsline {section}{\numberline {A.1}Baseline Application, Telemetry and Load Management}{129}{section.1.A.1}%
+\contentsline {section}{\numberline {A.2}Baseline Gateway and Resource Management Implementations}{135}{section.1.A.2}%
+\contentsline {subsection}{\numberline {A.2.1}System A: Static Load Balancing}{135}{subsection.1.A.2.1}%
+\contentsline {subsection}{\numberline {A.2.2}System B: Dynamic Load Balancing}{136}{subsection.1.A.2.2}%
+\contentsline {section}{\numberline {A.3}Data Engineering and Machine Learning Implementation}{145}{section.1.A.3}%
+\contentsline {subsection}{\numberline {A.3.1}Data Preparation}{145}{subsection.1.A.3.1}%
+\contentsline {subsection}{\numberline {A.3.2}Dataset Partitioning}{145}{subsection.1.A.3.2}%
+\contentsline {subsection}{\numberline {A.3.3}Model Training and Selection}{145}{subsection.1.A.3.3}%
+\contentsline {section}{\numberline {A.4}System C Runtime Inference Implementation}{146}{section.1.A.4}%
+\contentsline {subsection}{\numberline {A.4.1}Gateway Request Context Construction}{146}{subsection.1.A.4.1}%
+\contentsline {subsection}{\numberline {A.4.2}Model Feature and Artifact Contract}{148}{subsection.1.A.4.2}%
+\contentsline {subsection}{\numberline {A.4.3}Feature Mapping and Model Adapter}{149}{subsection.1.A.4.3}%
+\contentsline {subsection}{\numberline {A.4.4}Inference Service}{173}{subsection.1.A.4.4}%
+\contentsline {subsection}{\numberline {A.4.5}Gateway-to-Inference Communication}{173}{subsection.1.A.4.5}%
+\contentsline {section}{\numberline {A.5}Prediction-Assisted Routing and Resource Management}{176}{section.1.A.5}%
+\contentsline {subsection}{\numberline {A.5.1}Request-Time Policy Selection}{176}{subsection.1.A.5.1}%
+\contentsline {subsection}{\numberline {A.5.2}Backend Selection}{181}{subsection.1.A.5.2}%
+\contentsline {subsection}{\numberline {A.5.3}Prediction Observation Aggregation}{181}{subsection.1.A.5.3}%
+\contentsline {subsection}{\numberline {A.5.4}Prediction-Informed Autoscaling}{182}{subsection.1.A.5.4}%
+\contentsline {section}{\numberline {A.6}Runtime Evaluation and Decision Analysis}{186}{section.1.A.6}%
+\contentsline {subsection}{\numberline {A.6.1}Prediction Evaluation}{186}{subsection.1.A.6.1}%
+\contentsline {subsection}{\numberline {A.6.2}Runtime Decision Analysis}{190}{subsection.1.A.6.2}%
+\contentsline {section}{\numberline {A.7}Deployment and Runtime Configuration}{192}{section.1.A.7}%
+\contentsline {subsection}{\numberline {A.7.1}System A Deployment Configuration}{192}{subsection.1.A.7.1}%
+\contentsline {subsection}{\numberline {A.7.2}System B Deployment Configuration}{194}{subsection.1.A.7.2}%
+\contentsline {subsection}{\numberline {A.7.3}System C Deployment Configuration}{197}{subsection.1.A.7.3}%
+\contentsline {subsection}{\numberline {A.7.4}System C Example Environment Configuration}{202}{subsection.1.A.7.4}%
+\contentsline {section}{\numberline {A.8}Workload Generation and Experimental Scripts}{202}{section.1.A.8}%
+\contentsline {subsection}{\numberline {A.8.1}Shared Workload Configuration}{202}{subsection.1.A.8.1}%
+\contentsline {subsection}{\numberline {A.8.2}Combined-Endpoint Steady Workload}{203}{subsection.1.A.8.2}%
+\contentsline {subsection}{\numberline {A.8.3}Combined-Endpoint Peak Workload}{206}{subsection.1.A.8.3}%
+\contentsline {subsection}{\numberline {A.8.4}Combined-Endpoint Burst Workload}{208}{subsection.1.A.8.4}%
+\contentsline {section}{\numberline {A.9}Database Schema and Connection Management}{211}{section.1.A.9}%
+\contentsline {subsection}{\numberline {A.9.1}Database Connection Management}{211}{subsection.1.A.9.1}%
+\contentsline {subsection}{\numberline {A.9.2}Database Initialization}{212}{subsection.1.A.9.2}%
+\contentsline {chapter}{\numberline {B}Supplementary Materials}{216}{appendix.1.B}%
+\contentsline {section}{\numberline {B.1}Survey Questionnaire}{216}{section.1.B.1}%
+\contentsline {section}{\numberline {B.2}Raw Test Data}{216}{section.1.B.2}%
+\contentsline {subsection}{\numberline {B.2.1}Full 23-Experiment Protocol}{216}{subsection.1.B.2.1}%
+\contentsline {subsection}{\numberline {B.2.2}Retained Final Comparison Runs}{218}{subsection.1.B.2.2}%
+\contentsline {subsection}{\numberline {B.2.3}Temporal Alignment and Data Completeness}{218}{subsection.1.B.2.3}%
+\contentsline {subsection}{\numberline {B.2.4}Raw Records and Archived Result Files}{219}{subsection.1.B.2.4}%
+\contentsline {section}{\numberline {B.3}System Screenshots}{219}{section.1.B.3}%
+\contentsline {section}{\numberline {B.4}User Manual Excerpt}{220}{section.1.B.4}%
+\contentsline {subsection}{\numberline {B.4.1}Getting Started}{220}{subsection.1.B.4.1}%
+\contentsline {subsection}{\numberline {B.4.2}Common Operations}{220}{subsection.1.B.4.2}%
+\contentsline {section}{\numberline {B.5}Ethical Approval}{221}{section.1.B.5}%
