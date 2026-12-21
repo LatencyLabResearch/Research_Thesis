@@ -19,17 +19,43 @@ This chapter describes the methodology adopted to develop and evaluate a decisio
 }{\fbox{\parbox[c][3.0cm][c]{0.86\textwidth}{\centering
 \textbf{Figure to be inserted by the research team}\\[0.4em]
 \texttt{\detokenize{#1.png}}\\[0.4em]#2}}}
-\caption{#2}  
+\caption{#2}
 \label{#3}
 \end{figure}}
 
 \section{Research Design}
 \label{sec:research_design_rationale}
 
-A quantitative experimental research design was adopted.
- Three web application architectures were constructed using a common application context to compare static, reactive, and machine learning-assisted performance management strategies. System A provides the fixed-capacity static reference, System B provides the dynamic-pool reactive reference, and System C integrates latency prediction with adaptive routing and scaling. The use of two baseline architectures helps distinguish the practical performance of the integrated prediction-assisted system from the performance of conventional alternatives. It does not, by itself, isolate the causal contribution of each individual System C component.
+A quantitative experimental research design was adopted to evaluate the 
+effectiveness of machine learning-assisted performance management in web 
+applications. Three system architectures were developed using a common 
+web application and database design to compare static, reactive, and 
+prediction-assisted performance management approaches.
 
-The independent experimental factors are the system architecture and the workload scenario, including traffic intensity, temporal traffic pattern, and endpoint composition. The measured outcomes include client and backend response latency, throughput, request failure rate, backend instance capacity, scaling behaviour, predictive error, prediction availability, and pre-routing decision overhead. The application endpoints, database design and workload scripts provide a common basis for comparison. Resource settings, installation versions, initial application state and workload execution conditions are controlled as far as practicable and should be documented for each retained run.
+System A uses static round-robin load balancing with a fixed number of 
+backend instances. System B uses dynamic round-robin load balancing 
+with reactive autoscaling based on CPU utilization. System C integrates 
+machine learning-based latency prediction with adaptive routing and 
+prediction-informed autoscaling. Systems A and B serve as baseline 
+architectures for evaluating the performance of the proposed System C. 
+However, this comparison evaluates the overall performance of System C 
+rather than the individual contribution of its routing and scaling 
+mechanisms.
+
+The main experimental factors are the system architecture and workload 
+characteristics, including traffic intensity, traffic patterns, and 
+endpoint complexity. System performance is evaluated using client-side 
+and backend response latency, throughput, request failure rate, backend 
+resource allocation, and scaling behaviour. In addition, the machine 
+learning component is evaluated using prediction accuracy, prediction 
+availability, and pre-routing decision overhead.
+
+To ensure a consistent experimental environment, the three systems use 
+a common application, database design, endpoint definitions, and 
+workload scripts. Resource configurations, initial database conditions, 
+and experiment settings are controlled where practicable and documented 
+to support the reliability and reproducibility of the experimental 
+results.
 
 \subsection{Research Approach}
 \label{subsec:research_approach}
@@ -40,8 +66,12 @@ The research was carried out through the following interconnected phases.
 \item \textbf{Analysis and design:} Identify the research gap, define the response-time prediction target, specify the experimental variables, design the three architectures, and define the endpoint taxonomy and workload protocol.
 \item \textbf{Baseline implementation and data collection:} Implement Systems A and B and execute the baseline workload experiments. Collect per-request telemetry and client-side test summaries.
 \item \textbf{Data engineering and exploratory analysis:} Construct Bronze, Silver and Gold datasets, compare window-level and request-level representations, perform data-quality and feature-association analyses, and establish chronological and experiment-level data splits.
-\item \textbf{Model development and offline selection:} Compare regression algorithms and feature configurations, investigate training sample size and hyperparameters, evaluate generalization, and export research model candidates with a declared runtime feature contract.
-\item \textbf{System C implementation:} Integrate the selected experimental XGBoost artifact with OpenResty, implement pre-routing feature mapping, prediction-assisted policy selection, a separate prediction-informed scaling controller, fallback behaviour and decision logging.
+\item \textbf{Model development and offline selection:} 
+Compare regression algorithms and feature configurations, 
+investigate the effects of training sample size, feature 
+ablation, and hyperparameter tuning, evaluate predictive 
+performance and generalization, and select research model 
+candidates for runtime integration.\item \textbf{System C implementation:} Integrate the selected experimental XGBoost artifact with OpenResty, implement pre-routing feature mapping, prediction-assisted policy selection, a separate prediction-informed scaling controller, fallback behaviour and decision logging.
 \item \textbf{Testing and evaluation:} Verify the integration in controlled stages, compare actual and predicted backend response times, and evaluate all three architectures under selected common combined-endpoint workload scenarios.
 \end{enumerate}
 
@@ -53,8 +83,7 @@ The research was carried out through the following interconnected phases.
 \section{Development Environment}
 \label{sec:controlled_environment}
 
-The experimental platform consists of containerized web application services, a relational database, gateway and autoscaling components, a workload generator, and a machine learning environment. Docker Compose is used to define component dependencies, networking, and resource constraints. The baseline systems publish the same host gateway port and are executed sequentially to avoid direct cross-system interference. System C includes an additional inference service and telemetry integration, which are part of the cost of the proposed architecture.
-
+The experimental platform comprises containerized web application services, a relational database, gateway and autoscaling components, and a workload generator. Docker Compose is used to define service configurations, component dependencies, networking, and resource constraints. All three systems are executed sequentially using the same host gateway port to minimize cross-system interference and maintain consistent experimental conditions. System C incorporates an additional inference service and telemetry integration, whose computational overhead is considered part of the operational cost of the proposed architecture.
 \subsection{Hardware Specifications}
 \label{subsec:hardware}
 
@@ -102,27 +131,101 @@ The baseline controlled-environment configuration includes version-tagged images
 
 \begin{table}[htbp]
 \centering
-\caption{Software tools used in the research}
+\caption{Software tools and technologies used in the research}
 \label{tab:software_tools}
+\small
 \begin{tabular}{@{}p{4.8cm}p{8.2cm}@{}}
 \toprule
 \textbf{Technology} & \textbf{Purpose} \\
 \midrule
-Node.js and Express.js & Common REST API and backend telemetry middleware \\
-PostgreSQL & Relational data storage and query execution \\
-Nginx & Static gateway and round-robin routing in System A \\
-OpenResty and Lua & Dynamic-pool routing and pre-routing control in Systems B and C \\
-Docker and Docker Compose & Container orchestration, networking and resource allocation \\
-k6 and JavaScript & Controlled workload generation and client-side measurements \\
-Python, PySpark and Apache Parquet & Data processing and partitioned storage \\
-Pandas, NumPy and PyArrow & Tabular analysis, sampled and batched data access \\
-Scikit-learn and XGBoost & Fitted preprocessing pipelines, regression and model comparison \\
-Joblib & Serialization and loading of existing fitted model pipelines \\
-Git and GitHub & Version management and collaborative development \\
+
+Node.js and Express.js &
+Common REST API implementation, backend application services,
+and performance telemetry middleware \\
+
+PostgreSQL &
+Relational data storage, transaction management,
+and database query execution \\
+
+Nginx &
+Static gateway configuration and round-robin request routing
+in System A \\
+
+OpenResty and Lua &
+Dynamic-pool request routing, runtime telemetry integration,
+and pre-routing control in Systems B and C \\
+
+Docker and Docker Compose &
+Containerization, service orchestration, networking,
+dependency management, and resource allocation \\
+
+k6 and JavaScript &
+Controlled workload generation, performance testing,
+and client-side performance measurements \\
+
+Python &
+Data engineering, statistical analysis, machine learning
+development, and runtime inference \\
+
+Apache Spark and PySpark &
+Large-scale data processing, transformation, feature engineering,
+and implementation of the Medallion Architecture \\
+
+Apache Parquet &
+Columnar data storage, compression, and efficient
+partitioned dataset access \\
+
+DuckDB &
+Analytical SQL queries and exploratory data analysis
+on structured Parquet datasets \\
+
+Pandas, NumPy and PyArrow &
+Tabular data manipulation, numerical computation,
+and memory-efficient sampled and batched data access \\
+
+SciPy &
+Statistical analysis, correlation analysis,
+and feature association investigations \\
+
+Matplotlib and Seaborn &
+Exploratory data visualization, correlation heatmaps,
+and comparative model performance analysis \\
+
+Scikit-learn and XGBoost &
+Data preprocessing pipelines, regression model development,
+feature ablation, hyperparameter optimization,
+and model evaluation \\
+
+Joblib &
+Serialization, storage, and loading of fitted
+machine learning pipelines \\
+
+FastAPI and Uvicorn &
+Initial runtime prediction API development,
+service execution, and functional verification \\
+
+Git, GitHub and Git LFS &
+Source code version control, collaborative development,
+and management of large research artifacts \\
+
+Ubuntu and WSL2 &
+Linux-based development environment and
+containerized application execution \\
+
+Java Development Kit (JDK) &
+Java runtime support required for Apache Spark execution \\
+
+Visual Studio Code &
+Source code development, debugging,
+and project workspace management \\
+
+LaTeX &
+Research thesis preparation, academic typesetting,
+and technical documentation \\
+
 \bottomrule
 \end{tabular}
 \end{table}
-
 The archived baseline configuration specifies Node.js 20, PostgreSQL 16 and Nginx 1.27.2. The deployed System C uses a Python inference service and the fitted model's associated dependency set. Exact software versions, model checksum and image tags for the final runs must be taken from the saved environment and artifact metadata, particularly where the System C telemetry image differs from the original baseline image.
 
 \section{System Architecture}
