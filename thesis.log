@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.20)  21 DEC 2026 19:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.20)  21 DEC 2026 19:32
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -636,6 +636,7 @@ Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count368
 Package hyperref Info: Link coloring OFF on input line 70.
+ (thesis.out) (thesis.out)
 \@outlinefile=\write3
 \openout3 = `thesis.out'.
 
@@ -659,7 +660,7 @@ Package microtype Info: No adjustment of character kerning.
  (C:\Program Files\MiKTeX\tex/latex/microtype\mt-ptm.cfg
 File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
 )
-<images/uok_logo.png, id=3, 301.125pt x 292.09125pt>
+<images/uok_logo.png, id=657, 301.125pt x 292.09125pt>
 File: images/uok_logo.png Graphic file (type png)
 <use images/uok_logo.png>
 Package pdftex.def Info: images/uok_logo.png  used on input line 73.
@@ -694,31 +695,38 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [4
 
 
-] [5])
-No file thesis.toc.
+] [5]) (thesis.toc [6
+
+] [7] [8] [9])
 \tf@toc=\write4
 \openout4 = `thesis.toc'.
 
-[6
+ [10] (thesis.lof
+Overfull \hbox (16.8615pt too wide) in paragraph at lines 8--8
+ [][] [][]\T1/ptm/m/n/12 (-20) System C: real-time pre-execution in-fer-ence, adap-tive rout-ing and prediction- 
+ []
 
-]
-No file thesis.lof.
+[11
+
+] [12])
 \tf@lof=\write5
 \openout5 = `thesis.lof'.
 
-[7
+ [13] (thesis.lot
+Overfull \hbox (0.60822pt too wide) in paragraph at lines 16--16
+ [][] [][]\T1/ptm/m/n/12 (-20) Repeated-trial ex-per-i-men-tal de-sign for se-lected combined-endpoint work- 
+ []
 
-]
-No file thesis.lot.
+[14
+
+])
 \tf@lot=\write6
 \openout6 = `thesis.lot'.
 
-[8
-
-] (frontmatter/abbreviations.tex [9
+ [15] (frontmatter/abbreviations.tex [16
 
 
-] [10]) (chapters/chapter01/chapter01.tex
+] [17]) (chapters/chapter01/chapter01.tex
 Chapter 1.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
@@ -731,138 +739,24 @@ l.21
 
 ] [2] [3] [4] [5] [6] [7] [8] [9] [10]) (chapters/chapter02/chapter02.tex [11]
 Chapter 2.
-
-LaTeX Warning: Reference `tab:lit_synthesis' on page 12 undefined on input line 17.
-
-
-Package natbib Warning: Citation `khatouni2019' on page 12 undefined on input line 24.
-
 [12
 
 ]
-
-Package natbib Warning: Citation `mohamed2021' on page 13 undefined on input line 26.
-
-
-LaTeX Warning: Reference `sec:research_gap' on page 13 undefined on input line 26.
-
-
-Package natbib Warning: Citation `peng2021' on page 13 undefined on input line 28.
-
-
-Package natbib Warning: Citation `liyanage2025' on page 13 undefined on input line 30.
-
-
-Overfull \hbox (3.59541pt too wide) in paragraph at lines 30--31
-[]\T1/ptm/m/n/12 (-20) At the net-work edge, Liyan-age et al. [\T1/ptm/b/n/12 (-20) ? \T1/ptm/m/n/12 (-20) ][]  pro-posed a lightweight Rational-Exponential
+Overfull \hbox (0.23543pt too wide) in paragraph at lines 30--31
+[]\T1/ptm/m/n/12 (-20) At the net-work edge, Liyan-age et al. [[]][]  pro-posed a lightweight Rational-Exponential
  []
 
-
-Package natbib Warning: Citation `larrenie2023' on page 13 undefined on input line 32.
-
 [13]
-
-Package natbib Warning: Citation `tripathi2021' on page 14 undefined on input line 34.
-
-
-Package natbib Warning: Citation `ahamed2023' on page 14 undefined on input line 34.
-
-
-Package natbib Warning: Citation `fang2024' on page 14 undefined on input line 34.
-
-
 Overfull \hbox (1.46455pt too wide) in paragraph at lines 39--39
 |\T1/ptm/b/n/17.28 (-20) 2.3 From Pre-dic-tion to Ac-tion: Pre-dic-tive Re-source Man-
  []
 
-
-Package natbib Warning: Citation `morenovozmediano2019' on page 14 undefined on input line 44.
-
-
-Package natbib Warning: Citation `amannejad2019' on page 14 undefined on input line 46.
-
-
-LaTeX Warning: Reference `sec:system_c' on page 14 undefined on input line 46.
-
-[14]
-
-Package natbib Warning: Citation `mariemagdelaine2020' on page 15 undefined on input line 48.
-
-
-Package natbib Warning: Citation `rahimov2026' on page 15 undefined on input line 50.
-
-
-LaTeX Warning: Reference `sec:feature_engineering' on page 15 undefined on input line 50.
-
-
-Package natbib Warning: Citation `rahimov2026' on page 15 undefined on input line 50.
-
-
-Package natbib Warning: Citation `lu2011' on page 15 undefined on input line 52.
-
-
-Package natbib Warning: Citation `chawla2024' on page 15 undefined on input line 54.
-
-[15]
-
-Package natbib Warning: Citation `zhao2025' on page 16 undefined on input line 62.
-
-
-Package natbib Warning: Citation `zhao2025' on page 16 undefined on input line 62.
-
-
-Package natbib Warning: Citation `ghosh2026' on page 16 undefined on input line 64.
-
-
-Package natbib Warning: Citation `wang2025' on page 16 undefined on input line 66.
-
-
-LaTeX Warning: Reference `sec:tools_and_technologies' on page 16 undefined on input line 66.
-
-
-Package natbib Warning: Citation `crankshaw2020' on page 16 undefined on input line 68.
-
-[16]
-
-Package natbib Warning: Citation `saxena2023' on page 17 undefined on input line 70.
-
-
-LaTeX Warning: Reference `sec:latency_prediction_cluster' on page 17 undefined on input line 70.
-
-
-LaTeX Warning: Reference `sec:predictive_resource_mgmt' on page 17 undefined on input line 70.
-
-
-Package natbib Warning: Citation `liu2022' on page 17 undefined on input line 72.
-
-
-LaTeX Warning: Reference `sec:research_gap' on page 17 undefined on input line 72.
-
-
+[14] [15] [16]
 Overfull \hbox (12.2405pt too wide) in paragraph at lines 75--75
 |\T1/ptm/b/n/17.28 (-20) 2.5 Web-Application Per-for-mance Frame-works and Adap-
  []
 
-
-LaTeX Warning: Reference `sec:research_gap' on page 17 undefined on input line 78.
-
-
-Package natbib Warning: Citation `burchak2025' on page 17 undefined on input line 80.
-
-
-Package natbib Warning: Citation `mourougaradjane2022' on page 17 undefined on input line 82.
-
-
-Package natbib Warning: Citation `wang2025' on page 17 undefined on input line 82.
-
-
-Package natbib Warning: Citation `saxena2023' on page 17 undefined on input line 82.
-
-[17]
-
-Package natbib Warning: Citation `wu2020' on page 18 undefined on input line 84.
-
-(chapters/chapter02/tables/lit_synthesis.tex
+[17] (chapters/chapter02/tables/lit_synthesis.tex
 Overfull \hbox (6.12473pt too wide) in alignment at lines 1--6
  [] [] [] [] 
  []
@@ -881,9 +775,6 @@ Overfull \hbox (6.12473pt too wide) in alignment at lines 11--14
 Overfull \hbox (6.12473pt too wide) in alignment at lines 14--16
  [] [] [] [] 
  []
-
-
-Package natbib Warning: Citation `khatouni2019' on page 18 undefined on input line 17.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 17--17
@@ -931,9 +822,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 17--17
  []
 
 
-Package natbib Warning: Citation `mohamed2021' on page 18 undefined on input line 18.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 18--18
 []|\T1/ptm/m/n/12 (+20) DNN la-tency
  []
@@ -959,9 +847,6 @@ Underfull \hbox (badness 2158) in paragraph at lines 18--18
  []
 
 
-Package natbib Warning: Citation `peng2021' on page 18 undefined on input line 19.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 19--19
 []|\T1/ptm/m/n/12 (+20) Deep learn-ing,
  []
@@ -970,9 +855,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 19--19
 Underfull \hbox (badness 10000) in paragraph at lines 19--19
 \T1/ptm/m/n/12 (+20) multi-cloud la-
  []
-
-
-Package natbib Warning: Citation `liyanage2025' on page 18 undefined on input line 20.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 20--20
@@ -1000,7 +882,9 @@ Underfull \hbox (badness 10000) in paragraph at lines 20--20
  []
 
 
-Package natbib Warning: Citation `larrenie2023' on page 18 undefined on input line 21.
+Underfull \hbox (badness 10000) in paragraph at lines 21--21
+[]|\T1/ptm/m/n/12 (+20) Larrenie et
+ []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 21--21
@@ -1011,9 +895,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 21--21
 Underfull \hbox (badness 10000) in paragraph at lines 21--21
 \T1/ptm/m/n/12 (+20) adap-tive re-gres-
  []
-
-
-Package natbib Warning: Citation `tripathi2021' on page 18 undefined on input line 22.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 22--22
@@ -1036,7 +917,9 @@ Underfull \hbox (badness 10000) in paragraph at lines 22--22
  []
 
 
-Package natbib Warning: Citation `ahamed2023' on page 18 undefined on input line 23.
+Underfull \hbox (badness 10000) in paragraph at lines 23--23
+[]|\T1/ptm/m/n/12 (+20) Ahamed et
+ []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 23--23
@@ -1047,9 +930,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 23--23
 Underfull \hbox (badness 5036) in paragraph at lines 23--23
 []|\T1/ptm/m/n/12 (+20) Broad com-par-a-tive
  []
-
-
-Package natbib Warning: Citation `fang2024' on page 18 undefined on input line 24.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 24--24
@@ -1075,9 +955,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 24--24
 Underfull \hbox (badness 2020) in paragraph at lines 24--24
 []|\T1/ptm/m/n/12 (+20) Limited de-tail on real-
  []
-
-
-Package natbib Warning: Citation `morenovozmediano2019' on page 18 undefined on input line 25.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 25--25
@@ -1115,9 +992,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 25--25
  []
 
 
-Package natbib Warning: Citation `amannejad2019' on page 18 undefined on input line 26.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 26--26
 []|\T1/ptm/m/n/12 (+20) Amannejad et
  []
@@ -1131,9 +1005,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 26--26
 Underfull \hbox (badness 1838) in paragraph at lines 26--26
 \T1/ptm/m/n/12 (+20) stances needed for
  []
-
-
-Package natbib Warning: Citation `mariemagdelaine2020' on page 18 undefined on input line 27.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 27--27
@@ -1156,9 +1027,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 27--27
  []
 
 
-Package natbib Warning: Citation `rahimov2026' on page 18 undefined on input line 28.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 28--28
 []|\T1/ptm/m/n/12 (+20) Rahimov &
  []
@@ -1169,9 +1037,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 28--28
  []
 
 
-Package natbib Warning: Citation `lu2011' on page 18 undefined on input line 29.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 29--29
 []|\T1/ptm/m/n/12 (+20) Join-Idle-Queue
  []
@@ -1180,9 +1045,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 29--29
 Underfull \hbox (badness 10000) in paragraph at lines 29--29
 \T1/ptm/m/n/12 (+20) de-cou-pled load
  []
-
-
-Package natbib Warning: Citation `chawla2024' on page 18 undefined on input line 30.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 30--30
@@ -1210,9 +1072,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 30--30
  []
 
 
-Package natbib Warning: Citation `zhao2025' on page 18 undefined on input line 31.
-
-
 Underfull \hbox (badness 2035) in paragraph at lines 31--31
 []|\T1/ptm/m/n/12 (+20) Zhao & Geor-
  []
@@ -1228,9 +1087,6 @@ Underfull \hbox (badness 1558) in paragraph at lines 31--31
  []
 
 
-Package natbib Warning: Citation `ghosh2026' on page 18 undefined on input line 32.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 32--32
 []|\T1/ptm/m/n/12 (+20) 3-layer latency-
  []
@@ -1241,9 +1097,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 32--32
  []
 
 
-Package natbib Warning: Citation `wang2025' on page 18 undefined on input line 33.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 33--33
 []|\T1/ptm/m/n/12 (+20) Latency-aware
  []
@@ -1252,9 +1105,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 33--33
 Underfull \hbox (badness 10000) in paragraph at lines 33--33
 \T1/ptm/m/n/12 (+20) model se-lec-tion
  []
-
-
-Package natbib Warning: Citation `crankshaw2020' on page 18 undefined on input line 34.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 34--34
@@ -1277,7 +1127,9 @@ Underfull \hbox (badness 10000) in paragraph at lines 34--34
  []
 
 
-Package natbib Warning: Citation `saxena2023' on page 18 undefined on input line 35.
+Underfull \hbox (badness 10000) in paragraph at lines 35--35
+[]|\T1/ptm/m/n/12 (+20) Saxena et
+ []
 
 
 Overfull \hbox (56.1007pt too wide) in paragraph at lines 35--35
@@ -1293,9 +1145,6 @@ Underfull \hbox (badness 5504) in paragraph at lines 35--35
 Underfull \hbox (badness 1005) in paragraph at lines 35--35
 []|\T1/ptm/m/n/12 (+20) Survey-level; QNN im-
  []
-
-
-Package natbib Warning: Citation `liu2022' on page 18 undefined on input line 36.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 36--36
@@ -1323,9 +1172,6 @@ Underfull \hbox (badness 4132) in paragraph at lines 36--36
  []
 
 
-Package natbib Warning: Citation `burchak2025' on page 18 undefined on input line 37.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 37--37
 []|\T1/ptm/m/n/12 (+20) ML frame-work
  []
@@ -1339,9 +1185,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 37--37
 Underfull \hbox (badness 10000) in paragraph at lines 37--37
 \T1/ptm/m/n/12 (+20) per-for-mance
  []
-
-
-Package natbib Warning: Citation `mourougaradjane2022' on page 18 undefined on input line 38.
 
 
 Overfull \hbox (6.71901pt too wide) in paragraph at lines 38--38
@@ -1369,9 +1212,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 38--38
  []
 
 
-Package natbib Warning: Citation `wu2020' on page 18 undefined on input line 39.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 39--39
 []|\T1/ptm/m/n/12 (+20) Wu, Sun &
  []
@@ -1396,110 +1236,25 @@ Overfull \hbox (6.12473pt too wide) in alignment at lines 16--40
  [] [] [] [] 
  []
 
-[18] [19])
-
-LaTeX Warning: Reference `sec:latency_prediction_cluster' on page 20 undefined on input line 98.
-
-
-LaTeX Warning: Reference `sec:predictive_resource_mgmt' on page 20 undefined on input line 98.
-
-
-LaTeX Warning: Reference `sec:web_perf_frameworks' on page 20 undefined on input line 98.
-
-
-Package natbib Warning: Citation `burchak2025' on page 20 undefined on input line 98.
-
-
-Package natbib Warning: Citation `mourougaradjane2022' on page 20 undefined on input line 98.
-
-
-Package natbib Warning: Citation `morenovozmediano2019' on page 20 undefined on input line 98.
-
-
-Package natbib Warning: Citation `mariemagdelaine2020' on page 20 undefined on input line 98.
-
-
-Package natbib Warning: Citation `lu2011' on page 20 undefined on input line 98.
-
-[20]
-
-LaTeX Warning: Reference `sec:review_methodology' on page 21 undefined on input line 100.
-
-
-Package natbib Warning: Citation `rahimov2026' on page 21 undefined on input line 102.
-
-
-LaTeX Warning: Reference `chap:methodology' on page 21 undefined on input line 102.
-
-
-LaTeX Warning: Reference `chap:methodology' on page 21 undefined on input line 108.
-
-
-LaTeX Warning: Reference `sec:problem_statement' on page 21 undefined on input line 108.
-
-
-Package natbib Warning: Citation `mariemagdelaine2020' on page 21 undefined on input line 108.
-
-
-Package natbib Warning: Citation `amannejad2019' on page 21 undefined on input line 108.
-
-[21]
-
-LaTeX Warning: Reference `sec:web_perf_frameworks' on page 22 undefined on input line 110.
-
-
-Package natbib Warning: Citation `rahimov2026' on page 22 undefined on input line 110.
-
-
-LaTeX Warning: Reference `sec:predictive_resource_mgmt' on page 22 undefined on input line 110.
-
-
-LaTeX Warning: Reference `sec:validation_metrics' on page 22 undefined on input line 110.
-
-
-Package natbib Warning: Citation `rahimov2026' on page 22 undefined on input line 118.
-
-) (chapters/chapter03/chapter03.tex [22] [23]
+[18] [19]) [20] [21]) (chapters/chapter03/chapter03.tex [22] [23]
 Chapter 3.
 [24
 
 ]
-
-LaTeX Warning: Reference `subsec:experimental_repeatability' on page 25 undefined on input line 75.
-
-
-LaTeX Warning: Reference `subsec:repeatability_statistics' on page 25 undefined on input line 76.
-
-<chapters/chapter03/figures/research_methodology_workflow.png, id=219, 684.5575pt x 995.72pt>
+<chapters/chapter03/figures/research_methodology_workflow.png, id=1392, 684.5575pt x 995.72pt>
 File: chapters/chapter03/figures/research_methodology_workflow.png Graphic file (type png)
 <use chapters/chapter03/figures/research_methodology_workflow.png>
 Package pdftex.def Info: chapters/chapter03/figures/research_methodology_workflow.png  used on input line 114.
 (pdftex.def)             Requested size: 383.48549pt x 557.81212pt.
-[25] [26 <./chapters/chapter03/figures/research_methodology_workflow.png>]
-
-LaTeX Warning: Reference `tab:resource_allocation' on page 27 undefined on input line 134.
-
-
+ [25] [26 <./chapters/chapter03/figures/research_methodology_workflow.png>]
 Underfull \hbox (badness 1484) in paragraph at lines 154--155
 []|\T1/ptm/m/n/12 (+20) Windows Sub-sys-tem for Linux 2 (WSL2),
  []
-
-
-LaTeX Warning: Reference `tab:hardware_specifications' on page 27 undefined on input line 168.
 
 [27]
 Underfull \hbox (badness 2088) in paragraph at lines 209--210
 []|\T1/ptm/m/n/12 (+20) System C fi-nal ex-per-i-
  []
-
-
-LaTeX Warning: Reference `tab:resource_allocation' on page 28 undefined on input line 229.
-
-
-LaTeX Warning: Reference `subsec:hardware' on page 28 undefined on input line 236.
-
-
-LaTeX Warning: Reference `tab:hardware_specifications' on page 28 undefined on input line 237.
 
 [28] [29]
 LaTeX Font Info:    Trying to load font information for T1+pcr on input line 345.
@@ -1521,7 +1276,7 @@ Overfull \hbox (9.57785pt too wide) in paragraph at lines 344--353
  []
 
 [30]
-<chapters/chapter03/figures/overall_system_architecture.png, id=262, 1567.8575pt x 783.92876pt>
+<chapters/chapter03/figures/overall_system_architecture.png, id=1431, 1567.8575pt x 783.92876pt>
 File: chapters/chapter03/figures/overall_system_architecture.png Graphic file (type png)
 <use chapters/chapter03/figures/overall_system_architecture.png>
 Package pdftex.def Info: chapters/chapter03/figures/overall_system_architecture.png  used on input line 404.
@@ -1626,48 +1381,38 @@ Underfull \hbox (badness 10000) in paragraph at lines 462--462
 []|\T1/ptm/m/n/10.95 (+20) 3
  []
 
-
-LaTeX Warning: Reference `tab:endpoint_taxonomy' on page 32 undefined on input line 470.
-
 [32]
-<chapters/chapter03/figures/system_a_architecture.png, id=277, 277.5168pt x 208.1376pt>
+<chapters/chapter03/figures/system_a_architecture.png, id=1443, 277.5168pt x 208.1376pt>
 File: chapters/chapter03/figures/system_a_architecture.png Graphic file (type png)
 <use chapters/chapter03/figures/system_a_architecture.png>
 Package pdftex.def Info: chapters/chapter03/figures/system_a_architecture.png  used on input line 521.
 (pdftex.def)             Requested size: 383.48549pt x 287.63036pt.
  [33 <./chapters/chapter03/figures/system_a_architecture.png>]
-
-LaTeX Warning: Reference `tab:autoscaler_config' on page 34 undefined on input line 537.
-
-<chapters/chapter03/figures/system_b_architecture.png, id=285, 323.7696pt x 182.1204pt>
+<chapters/chapter03/figures/system_b_architecture.png, id=1449, 323.7696pt x 182.1204pt>
 File: chapters/chapter03/figures/system_b_architecture.png Graphic file (type png)
 <use chapters/chapter03/figures/system_b_architecture.png>
 Package pdftex.def Info: chapters/chapter03/figures/system_b_architecture.png  used on input line 569.
 (pdftex.def)             Requested size: 383.48549pt x 215.72276pt.
-[34 <./chapters/chapter03/figures/system_b_architecture.png>]
-<chapters/chapter03/figures/system_c_architecture.png, id=293, 359.6637pt x 154.176pt>
+ [34 <./chapters/chapter03/figures/system_b_architecture.png>]
+<chapters/chapter03/figures/system_c_architecture.png, id=1454, 359.6637pt x 154.176pt>
 File: chapters/chapter03/figures/system_c_architecture.png Graphic file (type png)
 <use chapters/chapter03/figures/system_c_architecture.png>
 Package pdftex.def Info: chapters/chapter03/figures/system_c_architecture.png  used on input line 627.
 (pdftex.def)             Requested size: 383.48549pt x 164.39029pt.
  [35]
-<chapters/chapter03/figures/data_engineering_pipeline.png, id=298, 783.92876pt x 1236.62pt>
+<chapters/chapter03/figures/data_engineering_pipeline.png, id=1459, 783.92876pt x 1236.62pt>
 File: chapters/chapter03/figures/data_engineering_pipeline.png Graphic file (type png)
 <use chapters/chapter03/figures/data_engineering_pipeline.png>
 Package pdftex.def Info: chapters/chapter03/figures/data_engineering_pipeline.png  used on input line 651.
 (pdftex.def)             Requested size: 383.48549pt x 604.94904pt.
- [36 <./chapters/chapter03/figures/system_c_architecture.png>] [37 <./chapters/chapter03/figures/data_engineering_pipeline.png>]
-
-LaTeX Warning: Reference `tab:split_counts' on page 38 undefined on input line 658.
-
-[38]
-<chapters/chapter03/figures/ml_partitioning_architecture.png, id=319, 1045.9075pt x 734.745pt>
+ [36 <./chapters/chapter03/figures/system_c_architecture.png>] [37 <./chapters/chapter03/figures/data_engineering_pipeline.png>] [38]
+<chapters/chapter03/figures/ml_partitioning_architecture.png, id=1475, 1045.9075pt x 734.745pt>
 File: chapters/chapter03/figures/ml_partitioning_architecture.png Graphic file (type png)
 <use chapters/chapter03/figures/ml_partitioning_architecture.png>
 Package pdftex.def Info: chapters/chapter03/figures/ml_partitioning_architecture.png  used on input line 685.
 (pdftex.def)             Requested size: 383.48549pt x 269.39612pt.
  [39 <./chapters/chapter03/figures/ml_partitioning_architecture.png>]
-<chapters/chapter03/figures/ml_model_development.png, id=327, 865.2325pt x 977.6525pt>
+<chapters/chapter03/figures/ml_model_development.png, id=1481, 865.2325pt x 977.6525pt>
 File: chapters/chapter03/figures/ml_model_development.png Graphic file (type png)
 <use chapters/chapter03/figures/ml_model_development.png>
 Package pdftex.def Info: chapters/chapter03/figures/ml_model_development.png  used on input line 702.
@@ -1682,30 +1427,20 @@ Overfull \hbox (0.4524pt too wide) in paragraph at lines 707--708
 \T1/ptm/m/n/12 (-20) pipeline, trained on a 100,000-record sam-ple of the com-bined base-line unseen-experiment
  []
 
-
-LaTeX Warning: Reference `tab:runtime_features' on page 40 undefined on input line 729.
-
 [40] [41 <./chapters/chapter03/figures/ml_model_development.png>]
-<chapters/chapter03/figures/runtime_feature_mapping.png, id=340, 965.6075pt x 1497.595pt>
+<chapters/chapter03/figures/runtime_feature_mapping.png, id=1492, 965.6075pt x 1497.595pt>
 File: chapters/chapter03/figures/runtime_feature_mapping.png Graphic file (type png)
 <use chapters/chapter03/figures/runtime_feature_mapping.png>
 Package pdftex.def Info: chapters/chapter03/figures/runtime_feature_mapping.png  used on input line 765.
 (pdftex.def)             Requested size: 383.48549pt x 594.75418pt.
-
-
-LaTeX Warning: Reference `tab:system_c_policy' on page 42 undefined on input line 804.
-
-
-LaTeX Warning: Reference `subsec:experimental_repeatability' on page 42 undefined on input line 804.
-
-[42] [43 <./chapters/chapter03/figures/runtime_feature_mapping.png>]
-<chapters/chapter03/figures/system_c_decision_flow.png, id=357, 323.7696pt x 182.1204pt>
+ [42] [43 <./chapters/chapter03/figures/runtime_feature_mapping.png>]
+<chapters/chapter03/figures/system_c_decision_flow.png, id=1509, 323.7696pt x 182.1204pt>
 File: chapters/chapter03/figures/system_c_decision_flow.png Graphic file (type png)
 <use chapters/chapter03/figures/system_c_decision_flow.png>
 Package pdftex.def Info: chapters/chapter03/figures/system_c_decision_flow.png  used on input line 811.
 (pdftex.def)             Requested size: 383.48549pt x 215.72276pt.
  [44 <./chapters/chapter03/figures/system_c_decision_flow.png>]
-<chapters/chapter03/figures/request_telemetry_sample.png, id=366, 323.7696pt x 182.1204pt>
+<chapters/chapter03/figures/request_telemetry_sample.png, id=1514, 323.7696pt x 182.1204pt>
 File: chapters/chapter03/figures/request_telemetry_sample.png Graphic file (type png)
 <use chapters/chapter03/figures/request_telemetry_sample.png>
 Package pdftex.def Info: chapters/chapter03/figures/request_telemetry_sample.png  used on input line 826.
@@ -1715,23 +1450,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 905--905
 []|\T1/ptm/m/n/10.95 (+20) Mixed dy-
  []
 
-<chapters/chapter03/figures/selected_workload_profiles.png, id=379, 208.1376pt x 277.5168pt>
+<chapters/chapter03/figures/selected_workload_profiles.png, id=1523, 208.1376pt x 277.5168pt>
 File: chapters/chapter03/figures/selected_workload_profiles.png Graphic file (type png)
 <use chapters/chapter03/figures/selected_workload_profiles.png>
 Package pdftex.def Info: chapters/chapter03/figures/selected_workload_profiles.png  used on input line 920.
 (pdftex.def)             Requested size: 383.48549pt x 511.34003pt.
-[47] [48 <./chapters/chapter03/figures/selected_workload_profiles.png>]
-
-LaTeX Warning: Reference `tab:repeatability_design' on page 49 undefined on input line 977.
-
-
-LaTeX Warning: Reference `tab:experiment_matrix' on page 49 undefined on input line 977.
-
-[49]
-
-LaTeX Warning: Reference `tab:system_c_policy' on page 50 undefined on input line 983.
-
-
+[47] [48 <./chapters/chapter03/figures/selected_workload_profiles.png>] [49]
 Overfull \hbox (4.01215pt too wide) in paragraph at lines 983--984
 \T1/pcr/m/n/12 common-app:1.0.2\T1/ptm/m/n/12 (-20) ; Sys-tem B's archived au-toscaler im-age is \T1/pcr/m/n/12 vipusa/research-
  []
@@ -1746,18 +1470,7 @@ Overfull \hbox (1.38504pt too wide) in paragraph at lines 995--996
 \T1/pcr/m/n/12 run_trial_c.ps1 \T1/ptm/m/n/12 (-20) and Sys-tem C ex-trac-tion script \T1/pcr/m/n/12 ex-tract_c_trial.py\T1/ptm/m/n/12 (-20) . These
  []
 
-
-LaTeX Warning: Reference `tab:repeatability_thresholds' on page 51 undefined on input line 1001.
-
-[51]
-
-LaTeX Warning: Reference `sec:ch4_repeatability' on page 52 undefined on input line 1028.
-
-[52] [53]
-
-LaTeX Warning: Reference `tab:metrics_plan' on page 54 undefined on input line 1107.
-
-
+[51] [52] [53]
 Underfull \hbox (badness 10000) in paragraph at lines 1124--1124
 []|\T1/ptm/m/n/10.95 (+20) Offline model eval-u-a-tion
  []
@@ -1798,81 +1511,314 @@ Underfull \hbox (badness 10000) in paragraph at lines 1164--1165
  []
 
 [54] [55] [56] [57]
-<chapters/chapter03/figures/prediction_evaluation_join.png, id=459, 359.6637pt x 154.176pt>
+<chapters/chapter03/figures/prediction_evaluation_join.png, id=1595, 359.6637pt x 154.176pt>
 File: chapters/chapter03/figures/prediction_evaluation_join.png Graphic file (type png)
 <use chapters/chapter03/figures/prediction_evaluation_join.png>
 Package pdftex.def Info: chapters/chapter03/figures/prediction_evaluation_join.png  used on input line 1311.
 (pdftex.def)             Requested size: 383.48549pt x 164.39029pt.
-
-
-LaTeX Warning: Reference `fig:comparative_evaluation' on page 58 undefined on input line 1314.
-
-
-LaTeX Warning: Reference `tab:repeatability_design' on page 58 undefined on input line 1314.
-
-
-LaTeX Warning: Reference `subsec:repeatability_statistics' on page 58 undefined on input line 1314.
-
-[58 <./chapters/chapter03/figures/prediction_evaluation_join.png>]
-<chapters/chapter03/figures/comparative_evaluation_workflow.png, id=465, 208.1376pt x 277.5168pt>
+ [58 <./chapters/chapter03/figures/prediction_evaluation_join.png>]
+<chapters/chapter03/figures/comparative_evaluation_workflow.png, id=1603, 208.1376pt x 277.5168pt>
 File: chapters/chapter03/figures/comparative_evaluation_workflow.png Graphic file (type png)
 <use chapters/chapter03/figures/comparative_evaluation_workflow.png>
 Package pdftex.def Info: chapters/chapter03/figures/comparative_evaluation_workflow.png  used on input line 1319.
 (pdftex.def)             Requested size: 383.48549pt x 511.34003pt.
  [59] [60 <./chapters/chapter03/figures/comparative_evaluation_workflow.png>]) (chapters/chapter04/chapter04.tex [61]
 Chapter 4.
-
-LaTeX Warning: Reference `chap:methodology' on page 62 undefined on input line 34.
-
-
-LaTeX Warning: Reference `sec:ch4_replication' on page 62 undefined on input line 34.
-
-
-LaTeX Warning: Reference `sec:ch4_repeatability' on page 62 undefined on input line 37.
-
-
-LaTeX Warning: Reference `tab:ch4_window' on page 62 undefined on input line 44.
-
 [62
 
-] [63]
-
-LaTeX Warning: Reference `tab:ch4_request' on page 64 undefined on input line 75.
-
-[64]
-
-LaTeX Warning: Reference `tab:ch4_corverify' on page 65 undefined on input line 107.
-
-[65]
-
-LaTeX Warning: Reference `tab:ch4_spearman' on page 66 undefined on input line 136.
-
-[66]
-
-LaTeX Warning: Reference `tab:ch4_initial_winners' on page 67 undefined on input line 169.
-
-
-LaTeX Warning: Reference `tab:ch4_size' on page 67 undefined on input line 198.
-
-[67]
-
-LaTeX Warning: Reference `tab:ch4_offline_val' on page 68 undefined on input line 223.
-
-[68]
-
-LaTeX Warning: Reference `tab:ch4_screen' on page 69 undefined on input line 248.
-
-
-LaTeX Warning: Reference `tab:ch4_offline_test' on page 69 undefined on input line 271.
-
-[69] [70]
+] [63] [64] [65] [66] [67] [68] [69] [70]
 Underfull \hbox (badness 1655) in paragraph at lines 314--315
 []|\T1/ptm/m/n/10.95 (+20) Workload ex-e-cu-tion ob-
  []
 
-
-LaTeX Warning: Reference `tab:ch4_match' on page 71 undefined on input line 334.
-
 [71]
-<chapters/chapter04/figures/08_prediction_availability.png, id=552, 568.0422pt x 351.714pt>
-File: chapters/chapter04/figures/08_predicti
+<chapters/chapter04/figures/08_prediction_availability.png, id=1671, 568.0422pt x 351.714pt>
+File: chapters/chapter04/figures/08_prediction_availability.png Graphic file (type png)
+<use chapters/chapter04/figures/08_prediction_availability.png>
+Package pdftex.def Info: chapters/chapter04/figures/08_prediction_availability.png  used on input line 354.
+(pdftex.def)             Requested size: 391.82393pt x 242.60779pt.
+ [72 <./chapters/chapter04/figures/08_prediction_availability.png>]
+<chapters/chapter04/figures/09_prediction_errors.png, id=1678, 857.1222pt x 356.532pt>
+File: chapters/chapter04/figures/09_prediction_errors.png Graphic file (type png)
+<use chapters/chapter04/figures/09_prediction_errors.png>
+Package pdftex.def Info: chapters/chapter04/figures/09_prediction_errors.png  used on input line 380.
+(pdftex.def)             Requested size: 391.82393pt x 162.98938pt.
+<chapters/chapter04/figures/10_r_squared.png, id=1679, 568.2831pt x 351.714pt>
+File: chapters/chapter04/figures/10_r_squared.png Graphic file (type png)
+<use chapters/chapter04/figures/10_r_squared.png>
+Package pdftex.def Info: chapters/chapter04/figures/10_r_squared.png  used on input line 381.
+(pdftex.def)             Requested size: 391.82393pt x 242.50046pt.
+ [73 <./chapters/chapter04/figures/09_prediction_errors.png>]
+<chapters/chapter04/figures/30_predicted_vs_actual_temporal.png, id=1687, 1288.5741pt x 402.0621pt>
+File: chapters/chapter04/figures/30_predicted_vs_actual_temporal.png Graphic file (type png)
+<use chapters/chapter04/figures/30_predicted_vs_actual_temporal.png>
+Package pdftex.def Info: chapters/chapter04/figures/30_predicted_vs_actual_temporal.png  used on input line 391.
+(pdftex.def)             Requested size: 391.82393pt x 122.25758pt.
+<chapters/chapter04/figures/31_prediction_matching_temporal.png, id=1688, 1288.5741pt x 367.1316pt>
+File: chapters/chapter04/figures/31_prediction_matching_temporal.png Graphic file (type png)
+<use chapters/chapter04/figures/31_prediction_matching_temporal.png>
+Package pdftex.def Info: chapters/chapter04/figures/31_prediction_matching_temporal.png  used on input line 392.
+(pdftex.def)             Requested size: 391.82393pt x 111.63605pt.
+ [74 <./chapters/chapter04/figures/10_r_squared.png> <./chapters/chapter04/figures/30_predicted_vs_actual_temporal.png>]
+<chapters/chapter04/figures/11_routing_policy.png, id=1698, 640.3122pt x 351.714pt>
+File: chapters/chapter04/figures/11_routing_policy.png Graphic file (type png)
+<use chapters/chapter04/figures/11_routing_policy.png>
+Package pdftex.def Info: chapters/chapter04/figures/11_routing_policy.png  used on input line 420.
+(pdftex.def)             Requested size: 391.82393pt x 215.23216pt.
+<chapters/chapter04/figures/12_inference_overhead.png, id=1699, 929.6331pt x 351.714pt>
+File: chapters/chapter04/figures/12_inference_overhead.png Graphic file (type png)
+<use chapters/chapter04/figures/12_inference_overhead.png>
+Package pdftex.def Info: chapters/chapter04/figures/12_inference_overhead.png  used on input line 421.
+(pdftex.def)             Requested size: 391.82393pt x 148.23944pt.
+ [75 <./chapters/chapter04/figures/31_prediction_matching_temporal.png>] [76 <./chapters/chapter04/figures/11_routing_policy.png> <./chapters/chapter04/figures/12_inference_overhead.png>]
+<chapters/chapter04/figures/01_mean_client_latency.png, id=1711, 1146.4431pt x 356.532pt>
+File: chapters/chapter04/figures/01_mean_client_latency.png Graphic file (type png)
+<use chapters/chapter04/figures/01_mean_client_latency.png>
+Package pdftex.def Info: chapters/chapter04/figures/01_mean_client_latency.png  used on input line 460.
+(pdftex.def)             Requested size: 391.82393pt x 121.85033pt.
+<chapters/chapter04/figures/02_p95_client_latency.png, id=1712, 1146.4431pt x 356.532pt>
+File: chapters/chapter04/figures/02_p95_client_latency.png Graphic file (type png)
+<use chapters/chapter04/figures/02_p95_client_latency.png>
+Package pdftex.def Info: chapters/chapter04/figures/02_p95_client_latency.png  used on input line 461.
+(pdftex.def)             Requested size: 391.82393pt x 121.85033pt.
+<chapters/chapter04/figures/05_throughput.png, id=1713, 1146.2022pt x 356.532pt>
+File: chapters/chapter04/figures/05_throughput.png Graphic file (type png)
+<use chapters/chapter04/figures/05_throughput.png>
+Package pdftex.def Info: chapters/chapter04/figures/05_throughput.png  used on input line 462.
+(pdftex.def)             Requested size: 391.82393pt x 121.87753pt.
+<chapters/chapter04/figures/06_http_failure_rate.png, id=1714, 1145.9613pt x 356.532pt>
+File: chapters/chapter04/figures/06_http_failure_rate.png Graphic file (type png)
+<use chapters/chapter04/figures/06_http_failure_rate.png>
+Package pdftex.def Info: chapters/chapter04/figures/06_http_failure_rate.png  used on input line 463.
+(pdftex.def)             Requested size: 391.82393pt x 121.90474pt.
+ [77] [78 <./chapters/chapter04/figures/01_mean_client_latency.png> <./chapters/chapter04/figures/02_p95_client_latency.png> <./chapters/chapter04/figures/05_throughput.png> <./chapters/chapter04/figures/06_http_failure_rate.png>]
+<chapters/chapter04/figures/03_mean_backend_latency.png, id=1727, 1146.4431pt x 356.532pt>
+File: chapters/chapter04/figures/03_mean_backend_latency.png Graphic file (type png)
+<use chapters/chapter04/figures/03_mean_backend_latency.png>
+Package pdftex.def Info: chapters/chapter04/figures/03_mean_backend_latency.png  used on input line 502.
+(pdftex.def)             Requested size: 391.82393pt x 121.85033pt.
+<chapters/chapter04/figures/04_p99_backend_latency.png, id=1728, 1146.2022pt x 356.532pt>
+File: chapters/chapter04/figures/04_p99_backend_latency.png Graphic file (type png)
+<use chapters/chapter04/figures/04_p99_backend_latency.png>
+Package pdftex.def Info: chapters/chapter04/figures/04_p99_backend_latency.png  used on input line 503.
+(pdftex.def)             Requested size: 391.82393pt x 121.87753pt.
+ [79]
+<chapters/chapter04/figures/13_autoscaling_exp-19.png, id=1734, 787.5021pt x 353.6412pt>
+File: chapters/chapter04/figures/13_autoscaling_exp-19.png Graphic file (type png)
+<use chapters/chapter04/figures/13_autoscaling_exp-19.png>
+Package pdftex.def Info: chapters/chapter04/figures/13_autoscaling_exp-19.png  used on input line 535.
+(pdftex.def)             Requested size: 391.82393pt x 175.95137pt.
+<chapters/chapter04/figures/14_autoscaling_exp-20.png, id=1735, 787.5021pt x 353.6412pt>
+File: chapters/chapter04/figures/14_autoscaling_exp-20.png Graphic file (type png)
+<use chapters/chapter04/figures/14_autoscaling_exp-20.png>
+Package pdftex.def Info: chapters/chapter04/figures/14_autoscaling_exp-20.png  used on input line 536.
+(pdftex.def)             Requested size: 391.82393pt x 175.95137pt.
+<chapters/chapter04/figures/15_autoscaling_exp-21.png, id=1736, 787.5021pt x 353.6412pt>
+File: chapters/chapter04/figures/15_autoscaling_exp-21.png Graphic file (type png)
+<use chapters/chapter04/figures/15_autoscaling_exp-21.png>
+Package pdftex.def Info: chapters/chapter04/figures/15_autoscaling_exp-21.png  used on input line 537.
+(pdftex.def)             Requested size: 391.82393pt x 175.95137pt.
+<chapters/chapter04/figures/18_pool_instance_seconds.png, id=1737, 640.0713pt x 362.3136pt>
+File: chapters/chapter04/figures/18_pool_instance_seconds.png Graphic file (type png)
+<use chapters/chapter04/figures/18_pool_instance_seconds.png>
+Package pdftex.def Info: chapters/chapter04/figures/18_pool_instance_seconds.png  used on input line 538.
+(pdftex.def)             Requested size: 391.82393pt x 221.79048pt.
+<chapters/chapter04/figures/19_backend_capacity_efficiency.png, id=1738, 640.5531pt x 362.3136pt>
+File: chapters/chapter04/figures/19_backend_capacity_efficiency.png Graphic file (type png)
+<use chapters/chapter04/figures/19_backend_capacity_efficiency.png>
+Package pdftex.def Info: chapters/chapter04/figures/19_backend_capacity_efficiency.png  used on input line 539.
+(pdftex.def)             Requested size: 391.82393pt x 221.63016pt.
+ [80 <./chapters/chapter04/figures/03_mean_backend_latency.png> <./chapters/chapter04/figures/04_p99_backend_latency.png>] [81 <./chapters/chapter04/figures/13_autoscaling_exp-19.png> <./chapters/chapter04/figures/14_autoscaling_exp-20.png> <./chapters/chapter04/figures/15_autoscaling_exp-21.png>] [82 <./chapters/chapter04/figures/18_pool_instance_seconds.png> <./chapters/chapter04/figures/19_backend_capacity_efficiency.png>]
+<chapters/chapter04/figures/21_endpoint_p95_latency.png, id=1758, 1293.3921pt x 402.0621pt>
+File: chapters/chapter04/figures/21_endpoint_p95_latency.png Graphic file (type png)
+<use chapters/chapter04/figures/21_endpoint_p95_latency.png>
+Package pdftex.def Info: chapters/chapter04/figures/21_endpoint_p95_latency.png  used on input line 553.
+(pdftex.def)             Requested size: 391.82393pt x 121.79747pt.
+<chapters/chapter04/figures/25_complexity_p95_latency.png, id=1759, 1293.3921pt x 402.0621pt>
+File: chapters/chapter04/figures/25_complexity_p95_latency.png Graphic file (type png)
+<use chapters/chapter04/figures/25_complexity_p95_latency.png>
+Package pdftex.def Info: chapters/chapter04/figures/25_complexity_p95_latency.png  used on input line 554.
+(pdftex.def)             Requested size: 391.82393pt x 121.79747pt.
+<chapters/chapter04/figures/26_complexity_successful_latency.png, id=1760, 1293.3921pt x 402.0621pt>
+File: chapters/chapter04/figures/26_complexity_successful_latency.png Graphic file (type png)
+<use chapters/chapter04/figures/26_complexity_successful_latency.png>
+Package pdftex.def Info: chapters/chapter04/figures/26_complexity_successful_latency.png  used on input line 555.
+(pdftex.def)             Requested size: 391.82393pt x 121.79747pt.
+ [83] [84 <./chapters/chapter04/figures/21_endpoint_p95_latency.png> <./chapters/chapter04/figures/25_complexity_p95_latency.png> <./chapters/chapter04/figures/26_complexity_successful_latency.png>]
+<chapters/chapter04/figures/27_latency_scaling_exp-19.png, id=1772, 856.8813pt x 577.4373pt>
+File: chapters/chapter04/figures/27_latency_scaling_exp-19.png Graphic file (type png)
+<use chapters/chapter04/figures/27_latency_scaling_exp-19.png>
+Package pdftex.def Info: chapters/chapter04/figures/27_latency_scaling_exp-19.png  used on input line 563.
+(pdftex.def)             Requested size: 391.82393pt x 264.0384pt.
+<chapters/chapter04/figures/28_latency_scaling_exp-20.png, id=1773, 856.8813pt x 577.4373pt>
+File: chapters/chapter04/figures/28_latency_scaling_exp-20.png Graphic file (type png)
+<use chapters/chapter04/figures/28_latency_scaling_exp-20.png>
+Package pdftex.def Info: chapters/chapter04/figures/28_latency_scaling_exp-20.png  used on input line 564.
+(pdftex.def)             Requested size: 391.82393pt x 264.0384pt.
+<chapters/chapter04/figures/29_latency_scaling_exp-21.png, id=1774, 856.8813pt x 577.4373pt>
+File: chapters/chapter04/figures/29_latency_scaling_exp-21.png Graphic file (type png)
+<use chapters/chapter04/figures/29_latency_scaling_exp-21.png>
+Package pdftex.def Info: chapters/chapter04/figures/29_latency_scaling_exp-21.png  used on input line 565.
+(pdftex.def)             Requested size: 391.82393pt x 264.0384pt.
+<chapters/chapter04/figures/32_backend_failure_temporal.png, id=1775, 1288.5741pt x 367.1316pt>
+File: chapters/chapter04/figures/32_backend_failure_temporal.png Graphic file (type png)
+<use chapters/chapter04/figures/32_backend_failure_temporal.png>
+Package pdftex.def Info: chapters/chapter04/figures/32_backend_failure_temporal.png  used on input line 566.
+(pdftex.def)             Requested size: 391.82393pt x 111.63605pt.
+ [85 <./chapters/chapter04/figures/27_latency_scaling_exp-19.png>] [86 <./chapters/chapter04/figures/28_latency_scaling_exp-20.png> <./chapters/chapter04/figures/29_latency_scaling_exp-21.png>]
+
+LaTeX Warning: Reference `subsec:steady_replication' on page 87 undefined on input line 575.
+
+[87 <./chapters/chapter04/figures/32_backend_failure_temporal.png>] [88] [89] [90] [91] [92] [93
+
+]
+<chapters/chapter04/figures/repeatability_average_latency.png, id=1836, 822.4326pt x 290.2845pt>
+File: chapters/chapter04/figures/repeatability_average_latency.png Graphic file (type png)
+<use chapters/chapter04/figures/repeatability_average_latency.png>
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_average_latency.png  used on input line 858.
+(pdftex.def)             Requested size: 391.82393pt x 138.2985pt.
+<chapters/chapter04/figures/repeatability_p95_latency.png, id=1837, 822.4326pt x 290.2845pt>
+File: chapters/chapter04/figures/repeatability_p95_latency.png Graphic file (type png)
+<use chapters/chapter04/figures/repeatability_p95_latency.png>
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_p95_latency.png  used on input line 875.
+(pdftex.def)             Requested size: 391.82393pt x 138.2985pt.
+<chapters/chapter04/figures/repeatability_throughput.png, id=1838, 822.4326pt x 290.2845pt>
+File: chapters/chapter04/figures/repeatability_throughput.png Graphic file (type png)
+<use chapters/chapter04/figures/repeatability_throughput.png>
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_throughput.png  used on input line 892.
+(pdftex.def)             Requested size: 391.82393pt x 138.2985pt.
+<chapters/chapter04/figures/repeatability_http_failure_rate.png, id=1839, 822.6735pt x 290.2845pt>
+File: chapters/chapter04/figures/repeatability_http_failure_rate.png Graphic file (type png)
+<use chapters/chapter04/figures/repeatability_http_failure_rate.png>
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_http_failure_rate.png  used on input line 909.
+(pdftex.def)             Requested size: 391.82393pt x 138.25864pt.
+ [94] [95] [96 <./chapters/chapter04/figures/repeatability_average_latency.png>] [97 <./chapters/chapter04/figures/repeatability_p95_latency.png> <./chapters/chapter04/figures/repeatability_throughput.png>]
+<chapters/chapter04/figures/repeatability_ml_prediction_errors.png, id=1861, 677.8926pt x 311.9655pt>
+File: chapters/chapter04/figures/repeatability_ml_prediction_errors.png Graphic file (type png)
+<use chapters/chapter04/figures/repeatability_ml_prediction_errors.png>
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_ml_prediction_errors.png  used on input line 959.
+(pdftex.def)             Requested size: 391.82393pt x 180.31653pt.
+<chapters/chapter04/figures/repeatability_ml_r2.png, id=1862, 518.6577pt x 319.6743pt>
+File: chapters/chapter04/figures/repeatability_ml_r2.png Graphic file (type png)
+<use chapters/chapter04/figures/repeatability_ml_r2.png>
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_ml_r2.png  used on input line 960.
+(pdftex.def)             Requested size: 391.82393pt x 241.4965pt.
+ [98 <./chapters/chapter04/figures/repeatability_http_failure_rate.png>] [99 <./chapters/chapter04/figures/repeatability_ml_prediction_errors.png>]
+<chapters/chapter04/figures/repeatability_prediction_availability.png, id=1874, 518.8986pt x 319.4334pt>
+File: chapters/chapter04/figures/repeatability_prediction_availability.png Graphic file (type png)
+<use chapters/chapter04/figures/repeatability_prediction_availability.png>
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_prediction_availability.png  used on input line 1008.
+(pdftex.def)             Requested size: 391.82393pt x 241.21216pt.
+ [100 <./chapters/chapter04/figures/repeatability_ml_r2.png>]
+<chapters/chapter04/figures/repeatability_inference_overhead.png, id=1881, 677.8926pt x 319.1925pt>
+File: chapters/chapter04/figures/repeatability_inference_overhead.png Graphic file (type png)
+<use chapters/chapter04/figures/repeatability_inference_overhead.png>
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_inference_overhead.png  used on input line 1028.
+(pdftex.def)             Requested size: 391.82393pt x 184.49374pt.
+ [101] [102 <./chapters/chapter04/figures/repeatability_prediction_availability.png> <./chapters/chapter04/figures/repeatability_inference_overhead.png>] [103] [104
+
+] [105] [106] [107]) (chapters/chapter05/chapter05.tex [108] [109]
+Chapter 5.
+[110
+
+] [111] [112] [113] [114] [115] [116] [117] [118] [119] [120]
+Overfull \hbox (9.59134pt too wide) in paragraph at lines 137--138
+[]\T1/ptm/b/n/12 (-20) Backend-specific and uncertainty-aware la-tency pre-dic-tion. \T1/ptm/m/n/12 (-20) Ex-tend the reference-
+ []
+
+[121] [122]) [123] (thesis.bbl [124
+
+
+] [125]) [126] [127
+
+
+] (appendices/appendixA.tex
+Appendix A.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 84.
+(appendices/code/common/app/src/middleware/metricsCollector.js [128
+
+] [129] [130] [131]) (appendices/code/common/app/src/middleware/requestLogger.js [132] [133]) (appendices/code/system-a/nginx/nginx.conf [134]) (appendices/code/system-b/nginx/nginx.conf [135]) [136] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (C:\Program Files\MiKTeX\tex/latex/listings\lstlang2.sty
+File: lstlang2.sty 2025/11/14 1.11b listings language file
+) (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (C:\Program Files\MiKTeX\tex/latex/listings\lstlang2.sty
+File: lstlang2.sty 2025/11/14 1.11b listings language file
+) (appendices/code/system-b/nginx/lua/balancer.lua) (appendices/code/common/autoscaler/index.js [137] [138] [139] [140] [141] [142]) [143] [144] (appendices/code/system-c/nginx/lua/features.lua [145] [146]) (appendices/code/system-c/inference/bundle/contract.json [147]) (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (appendices/code/system-c/inference/bundle/feature_mapping.py [148] [149] [150] [151] [152]) (appendices/code/system-c/inference/bundle/adapter.py [153] [154] [155] [156] [157] [158] [159] [160] [161] [162] [163] [164] [165] [166] [167] [168] [169] [170] [171]) (appendices/code/system-c/nginx/lua/rpc.lua [172] [173]) [174] (appendices/code/system-c/nginx/lua/access.lua [175] [176] [177] [178] [179]) (appendices/code/system-c/nginx/lua/balancer.lua) (appendices/code/system-c/nginx/lua/trend.lua [180]) (appendices/code/system-c/autoscaler/index.js [181] [182] [183] [184]) (appendices/code/system-c/tools/evaluate_predictions.py [185] [186] [187] [188]) (appendices/code/system-c/tools/analyze_decisions.py [189] [190]) (appendices/code/system-a/docker-compose.yml [191] [192]) (appendices/code/system-b/docker-compose.yml [193] [194] [195]) (appendices/code/system-c/docker-compose.yml [196] [197] [198] [199] [200]) (appendices/code/load-tests/config.js [201]) (appendices/code/load-tests/Exp_19.js [202] [203] [204]) (appendices/code/load-tests/Exp_20.js [205] [206]) (appendices/code/load-tests/Exp_21.js [207] [208] [209]) (appendices/code/common/app/src/database/db.js [210]) (appendices/code/common/app/src/database/init.js [211] [212] [213])) (appendices/appendixB.tex [214]
+Appendix B.
+
+Underfull \hbox (badness 10000) in paragraph at lines 25--26
+[]|\T1/ptm/m/n/10.95 (+20) Fail
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 30--31
+[]|\T1/ptm/m/n/10.95 (+20) Fail
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 60--60
+[]|\T1/ptm/m/n/10.95 (+20) Mixed
+ []
+
+[215
+
+] [216] [217]
+Overfull \hbox (21.69778pt too wide) in paragraph at lines 136--137
+[]\T1/ptm/b/n/12 (-20) Exploratory data anal-y-sis: \T1/pcr/m/n/12 eda(1).zip\T1/ptm/m/n/12 (-20) , \T1/pcr/m/n/12 re-quest_level_phase2(1).zip\T1/ptm/m/n/12 (-20) ,
+ []
+
+
+Overfull \hbox (89.14836pt too wide) in paragraph at lines 136--137
+\T1/pcr/m/n/12 fea-ture_dependency_analysis.zip \T1/ptm/m/n/12 (-20) and \T1/pcr/m/n/12 fea-ture_association_analysis.zip\T1/ptm/m/n/12 (-20) . 
+ []
+
+
+Overfull \hbox (18.34221pt too wide) in paragraph at lines 137--138
+[]\T1/ptm/b/n/12 (-20) Initial ma-chine learn-ing com-par-i-son: \T1/pcr/m/n/12 ML_Scenario_Comparison(1).xlsx\T1/ptm/m/n/12 (-20) ,
+ []
+
+
+Overfull \hbox (16.69522pt too wide) in paragraph at lines 138--139
+[]\T1/ptm/b/n/12 (-20) Frozen model ev-i-dence: \T1/pcr/m/n/12 fi-nal_ml_68_69_results.zip\T1/ptm/m/n/12 (-20) , con-tain-ing training-
+ []
+
+
+Overfull \hbox (37.43878pt too wide) in paragraph at lines 139--140
+[]\T1/ptm/b/n/12 (-20) Final op-er-a-tional com-par-i-son: \T1/pcr/m/n/12 final_research_comparison_v2_20261219-
+ []
+
+[218] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) [219]) [220] (thesis.aux)
+ ***********
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-26>
+ ***********
+
+
+LaTeX Warning: There were undefined references.
+
+Package rerunfilecheck Info: File `thesis.out' has not changed.
+(rerunfilecheck)             Checksum: BD5CE811BFBF4C7B3CFE15538F9873AB;34560.
+ ) 
+Here is how much of TeX's memory you used:
+ 27130 strings out of 467231
+ 460272 string characters out of 5410946
+ 1854703 words of memory out of 5000000
+ 51954 multiletter control sequences out of 15000+600000
+ 695483 words of font info for 362 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 89i,12n,93p,1830b,2535s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on thesis.pdf (238 pages, 12729911 bytes).
+PDF statistics:
+ 6446 PDF objects out of 7423 (max. 8388607)
+ 3811 named destinations out of 4296 (max. 500000)
+ 67089 words of extra memory for PDF output out of 74296 (max. 10000000)
+
