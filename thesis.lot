@@ -2,38 +2,38 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {2.1}{\ignorespaces Critical synthesis of the sources reviewed in this chapter. Sources marked \dag \ are non-peer-reviewed preprints, treated as provisional evidence.}}{11}{table.2.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Physical host configuration (complete from experiment host records)}}{19}{table.caption.6}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Documented container resource allocation}}{19}{table.caption.7}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Software tools used in the research}}{20}{table.caption.8}%
-\contentsline {table}{\numberline {3.4}{\ignorespaces Comparison of experimental architectures}}{22}{table.caption.10}%
-\contentsline {table}{\numberline {3.5}{\ignorespaces Application endpoint taxonomy}}{22}{table.caption.11}%
-\contentsline {table}{\numberline {3.6}{\ignorespaces Documented System B reactive autoscaler parameters}}{24}{table.caption.13}%
-\contentsline {table}{\numberline {3.7}{\ignorespaces Recorded request-level dataset partition populations}}{27}{table.caption.17}%
-\contentsline {table}{\numberline {3.8}{\ignorespaces Selected XGBoost estimator configuration from the runtime contract}}{29}{table.caption.20}%
-\contentsline {table}{\numberline {3.9}{\ignorespaces Ordered input features of the deployed CU prediction model}}{30}{table.caption.21}%
-\contentsline {table}{\numberline {3.10}{\ignorespaces System C example policy settings (verify final run configuration)}}{31}{table.caption.23}%
-\contentsline {table}{\numberline {3.11}{\ignorespaces Baseline experimental workload matrix}}{33}{table.caption.26}%
-\contentsline {table}{\numberline {3.12}{\ignorespaces Evaluation metrics and interpretation}}{35}{table.caption.28}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Physical host configuration (complete from experiment host records)}}{20}{table.caption.6}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Documented container resource allocation}}{20}{table.caption.7}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Software tools and technologies used in the research}}{21}{table.caption.8}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Comparison of experimental architectures}}{23}{table.caption.10}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Application endpoint taxonomy}}{23}{table.caption.11}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Documented System B reactive autoscaler parameters}}{25}{table.caption.13}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Recorded request-level dataset partition populations}}{28}{table.caption.17}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Selected XGBoost estimator configuration from the runtime contract}}{30}{table.caption.20}%
+\contentsline {table}{\numberline {3.9}{\ignorespaces Ordered input features of the deployed CU prediction model}}{31}{table.caption.21}%
+\contentsline {table}{\numberline {3.10}{\ignorespaces System C example policy settings (verify final run configuration)}}{32}{table.caption.23}%
+\contentsline {table}{\numberline {3.11}{\ignorespaces Baseline experimental workload matrix}}{34}{table.caption.26}%
+\contentsline {table}{\numberline {3.12}{\ignorespaces Evaluation metrics and interpretation}}{36}{table.caption.28}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Pearson correlations with future average latency}}{40}{table.caption.31}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Pearson correlations with request response time}}{41}{table.caption.33}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Agreement between sampled and full training Pearson matrices}}{42}{table.caption.35}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Spearman correlations with request response time}}{43}{table.caption.36}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Best full-training candidate by validation MAE in the initial model comparison}}{44}{table.caption.39}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces CU XGBoost training-size comparison (F3 v2, A00, T00)}}{45}{table.caption.41}%
-\contentsline {table}{\numberline {4.7}{\ignorespaces Frozen offline research candidates and validation performance}}{46}{table.caption.43}%
-\contentsline {table}{\numberline {4.8}{\ignorespaces CU comparison against same-algorithm separate reference candidates}}{46}{table.caption.44}%
-\contentsline {table}{\numberline {4.9}{\ignorespaces Secondary offline test evaluation of frozen candidates}}{47}{table.caption.45}%
-\contentsline {table}{\numberline {4.10}{\ignorespaces Functional integration evidence and scope of verification}}{48}{table.caption.46}%
-\contentsline {table}{\numberline {4.11}{\ignorespaces System C prediction availability and matching}}{49}{table.caption.47}%
-\contentsline {table}{\numberline {4.12}{\ignorespaces System C online regression accuracy on uniquely matched request pairs}}{50}{table.caption.49}%
-\contentsline {table}{\numberline {4.13}{\ignorespaces System C routing mix and inference/decision timing}}{52}{table.caption.54}%
-\contentsline {table}{\numberline {4.14}{\ignorespaces Client-side performance of the nine retained runs}}{54}{table.caption.57}%
-\contentsline {table}{\numberline {4.15}{\ignorespaces Backend response-time and record coverage by run}}{56}{table.caption.62}%
-\contentsline {table}{\numberline {4.16}{\ignorespaces Backend capacity and scaling behaviour by architecture and workload}}{58}{table.caption.65}%
-\contentsline {table}{\numberline {4.17}{\ignorespaces Request traceability and prediction availability for the two System C Exp-19 trials}}{65}{table.caption.78}%
-\contentsline {table}{\numberline {4.18}{\ignorespaces Matched request-level prediction diagnostics for the two System C Exp-19 trials}}{65}{table.caption.79}%
-\contentsline {table}{\numberline {4.19}{\ignorespaces Supplementary operational comparison of the two System C Exp-19 trials}}{69}{table.caption.86}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Pearson correlations with future average latency}}{41}{table.caption.31}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Pearson correlations with request response time}}{42}{table.caption.33}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Agreement between sampled and full training Pearson matrices}}{43}{table.caption.35}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Spearman correlations with request response time}}{44}{table.caption.36}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Best full-training candidate by validation MAE in the initial model comparison}}{45}{table.caption.39}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces CU XGBoost training-size comparison (F3 v2, A00, T00)}}{46}{table.caption.41}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Frozen offline research candidates and validation performance}}{47}{table.caption.43}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces CU comparison against same-algorithm separate reference candidates}}{47}{table.caption.44}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Secondary offline test evaluation of frozen candidates}}{48}{table.caption.45}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Functional integration evidence and scope of verification}}{49}{table.caption.46}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces System C prediction availability and matching}}{50}{table.caption.47}%
+\contentsline {table}{\numberline {4.12}{\ignorespaces System C online regression accuracy on uniquely matched request pairs}}{51}{table.caption.49}%
+\contentsline {table}{\numberline {4.13}{\ignorespaces System C routing mix and inference/decision timing}}{53}{table.caption.54}%
+\contentsline {table}{\numberline {4.14}{\ignorespaces Client-side performance of the nine retained runs}}{55}{table.caption.57}%
+\contentsline {table}{\numberline {4.15}{\ignorespaces Backend response-time and record coverage by run}}{57}{table.caption.62}%
+\contentsline {table}{\numberline {4.16}{\ignorespaces Backend capacity and scaling behaviour by architecture and workload}}{59}{table.caption.65}%
+\contentsline {table}{\numberline {4.17}{\ignorespaces Request traceability and prediction availability for the two System C Exp-19 trials}}{66}{table.caption.78}%
+\contentsline {table}{\numberline {4.18}{\ignorespaces Matched request-level prediction diagnostics for the two System C Exp-19 trials}}{66}{table.caption.79}%
+\contentsline {table}{\numberline {4.19}{\ignorespaces Supplementary operational comparison of the two System C Exp-19 trials}}{70}{table.caption.86}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

@@ -26,71 +26,71 @@
 \contentsline {section}{\numberline {2.9}Chapter Summary}{15}{section.2.9}%
 \contentsline {chapter}{\numberline {3}Methodology}{17}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Research Design}{17}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Research Approach}{17}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.1}Research Approach}{18}{subsection.3.1.1}%
 \contentsline {section}{\numberline {3.2}Development Environment}{18}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Hardware Specifications}{19}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Software Tools}{21}{subsection.3.2.2}%
-\contentsline {section}{\numberline {3.3}System Architecture}{21}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Common Application and Data Layer}{21}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}System A: Static Round-Robin Architecture}{23}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}System B: Reactive Dynamic-Pool Architecture}{23}{subsection.3.3.3}%
-\contentsline {subsection}{\numberline {3.3.4}System C: Decision-Aware Predictive Architecture}{24}{subsection.3.3.4}%
-\contentsline {section}{\numberline {3.4}Implementation}{25}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Data Engineering and Dataset Representation}{25}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Data Partitioning and Exploratory Analysis}{26}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Feature Engineering and Model Development}{27}{subsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.4.4}Selected Model and Runtime Feature Contract}{29}{subsection.3.4.4}%
-\contentsline {subsection}{\numberline {3.4.5}Routing Decision and Resource Scaling Logic}{30}{subsection.3.4.5}%
-\contentsline {section}{\numberline {3.5}Data Collection}{32}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Data Sources}{32}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Data Preprocessing}{32}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Workload Design and Experiment Protocol}{33}{subsection.3.5.3}%
-\contentsline {subsection}{\numberline {3.5.4}Execution and Collection Procedure}{34}{subsection.3.5.4}%
-\contentsline {section}{\numberline {3.6}Testing and Evaluation Strategy}{34}{section.3.6}%
-\contentsline {subsection}{\numberline {3.6.1}Evaluation Metrics}{34}{subsection.3.6.1}%
-\contentsline {subsection}{\numberline {3.6.2}Testing Approach}{36}{subsection.3.6.2}%
-\contentsline {subsection}{\numberline {3.6.3}Experimental Validity and Challenges}{37}{subsection.3.6.3}%
-\contentsline {section}{\numberline {3.7}Chapter Summary}{38}{section.3.7}%
-\contentsline {chapter}{\numberline {4}Results and Analysis}{39}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Overview of Results}{39}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Performance Evaluation}{39}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Window-Level Exploratory Data Analysis}{39}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Request-Level Exploratory Data Analysis}{40}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Sample-to-Full Correlation Verification}{42}{subsection.4.2.3}%
-\contentsline {subsection}{\numberline {4.2.4}Feature Dependency and Association Analysis}{42}{subsection.4.2.4}%
-\contentsline {subsection}{\numberline {4.2.5}Initial Machine Learning Model Comparison}{44}{subsection.4.2.5}%
-\contentsline {subsection}{\numberline {4.2.6}Training Size, Feature Ablation and Final Candidate Selection}{45}{subsection.4.2.6}%
-\contentsline {subsection}{\numberline {4.2.7}Secondary Offline Test Evaluation and Inference Benchmarking}{46}{subsection.4.2.7}%
-\contentsline {section}{\numberline {4.3}Functional Testing Results}{47}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Runtime Prediction Results}{48}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Prediction Availability and Request Matching}{48}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}Online Prediction Accuracy}{50}{subsection.4.4.2}%
-\contentsline {subsection}{\numberline {4.4.3}Temporal Prediction Behaviour}{51}{subsection.4.4.3}%
-\contentsline {subsection}{\numberline {4.4.4}Routing Behaviour and Decision Overhead}{52}{subsection.4.4.4}%
-\contentsline {section}{\numberline {4.5}Comparison with Existing Solutions}{54}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}Client-Side Performance}{54}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}Backend Performance}{56}{subsection.4.5.2}%
-\contentsline {subsection}{\numberline {4.5.3}Scaling Behaviour and Backend Capacity Efficiency}{57}{subsection.4.5.3}%
-\contentsline {subsection}{\numberline {4.5.4}Endpoint-Level and Complexity-Group Performance}{61}{subsection.4.5.4}%
-\contentsline {subsection}{\numberline {4.5.5}Temporal Performance Comparison}{62}{subsection.4.5.5}%
-\contentsline {section}{\numberline {4.6}Supplementary Exp-19 Replication Results}{64}{section.4.6}%
-\contentsline {subsection}{\numberline {4.6.1}Prediction Availability and Record Integrity}{64}{subsection.4.6.1}%
-\contentsline {subsection}{\numberline {4.6.2}Reproducibility of Prediction Errors}{65}{subsection.4.6.2}%
-\contentsline {subsection}{\numberline {4.6.3}Interpretation of Negative Coefficients of Determination}{68}{subsection.4.6.3}%
-\contentsline {subsection}{\numberline {4.6.4}Operational Behaviour During the Replication}{69}{subsection.4.6.4}%
-\contentsline {section}{\numberline {4.7}Statistical Analysis}{70}{section.4.7}%
-\contentsline {section}{\numberline {4.8}Discussion}{70}{section.4.8}%
-\contentsline {subsection}{\numberline {4.8.1}Key Findings}{70}{subsection.4.8.1}%
-\contentsline {subsection}{\numberline {4.8.2}Addressing Research Questions}{71}{subsection.4.8.2}%
-\contentsline {subsection}{\numberline {4.8.3}Limitations of Results}{73}{subsection.4.8.3}%
-\contentsline {section}{\numberline {4.9}Chapter Summary}{73}{section.4.9}%
-\contentsline {chapter}{\numberline {5}Conclusion}{75}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Summary of Research}{75}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Key Findings to Date}{75}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Limitations of the Interim Findings}{76}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Immediate Next Steps}{76}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Concluding Remarks}{77}{section.5.5}%
-\contentsline {chapter}{Bibliography}{80}{chapter*.87}%
-\contentsline {chapter}{Appendices}{81}{section*.88}%
-\contentsline {chapter}{\numberline {A}Source Code}{82}{appendix.1.A}%
-\contentsline {chapter}{\numberline {B}Supplementary Materials}{83}{appendix.1.B}%
+\contentsline {subsection}{\numberline {3.2.1}Hardware Specifications}{20}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Software Tools}{20}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}System Architecture}{22}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Common Application and Data Layer}{23}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}System A: Static Round-Robin Architecture}{24}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}System B: Reactive Dynamic-Pool Architecture}{24}{subsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.3.4}System C: Decision-Aware Predictive Architecture}{25}{subsection.3.3.4}%
+\contentsline {section}{\numberline {3.4}Implementation}{26}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Data Engineering and Dataset Representation}{26}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Data Partitioning and Exploratory Analysis}{27}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Feature Engineering and Model Development}{28}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.4}Selected Model and Runtime Feature Contract}{30}{subsection.3.4.4}%
+\contentsline {subsection}{\numberline {3.4.5}Routing Decision and Resource Scaling Logic}{31}{subsection.3.4.5}%
+\contentsline {section}{\numberline {3.5}Data Collection}{33}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Data Sources}{33}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Data Preprocessing}{33}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Workload Design and Experiment Protocol}{34}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.4}Execution and Collection Procedure}{35}{subsection.3.5.4}%
+\contentsline {section}{\numberline {3.6}Testing and Evaluation Strategy}{35}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Evaluation Metrics}{35}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Testing Approach}{37}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Experimental Validity and Challenges}{38}{subsection.3.6.3}%
+\contentsline {section}{\numberline {3.7}Chapter Summary}{39}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Results and Analysis}{40}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Overview of Results}{40}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Performance Evaluation}{40}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Window-Level Exploratory Data Analysis}{40}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Request-Level Exploratory Data Analysis}{41}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Sample-to-Full Correlation Verification}{43}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Feature Dependency and Association Analysis}{43}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Initial Machine Learning Model Comparison}{45}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Training Size, Feature Ablation and Final Candidate Selection}{46}{subsection.4.2.6}%
+\contentsline {subsection}{\numberline {4.2.7}Secondary Offline Test Evaluation and Inference Benchmarking}{47}{subsection.4.2.7}%
+\contentsline {section}{\numberline {4.3}Functional Testing Results}{48}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Runtime Prediction Results}{49}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Prediction Availability and Request Matching}{49}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Online Prediction Accuracy}{51}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Temporal Prediction Behaviour}{52}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}Routing Behaviour and Decision Overhead}{53}{subsection.4.4.4}%
+\contentsline {section}{\numberline {4.5}Comparison with Existing Solutions}{55}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Client-Side Performance}{55}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Backend Performance}{57}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Scaling Behaviour and Backend Capacity Efficiency}{58}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}Endpoint-Level and Complexity-Group Performance}{62}{subsection.4.5.4}%
+\contentsline {subsection}{\numberline {4.5.5}Temporal Performance Comparison}{63}{subsection.4.5.5}%
+\contentsline {section}{\numberline {4.6}Supplementary Exp-19 Replication Results}{65}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Prediction Availability and Record Integrity}{65}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}Reproducibility of Prediction Errors}{66}{subsection.4.6.2}%
+\contentsline {subsection}{\numberline {4.6.3}Interpretation of Negative Coefficients of Determination}{69}{subsection.4.6.3}%
+\contentsline {subsection}{\numberline {4.6.4}Operational Behaviour During the Replication}{70}{subsection.4.6.4}%
+\contentsline {section}{\numberline {4.7}Statistical Analysis}{71}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Discussion}{71}{section.4.8}%
+\contentsline {subsection}{\numberline {4.8.1}Key Findings}{71}{subsection.4.8.1}%
+\contentsline {subsection}{\numberline {4.8.2}Addressing Research Questions}{72}{subsection.4.8.2}%
+\contentsline {subsection}{\numberline {4.8.3}Limitations of Results}{74}{subsection.4.8.3}%
+\contentsline {section}{\numberline {4.9}Chapter Summary}{74}{section.4.9}%
+\contentsline {chapter}{\numberline {5}Conclusion}{76}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Summary of Research}{76}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Key Findings to Date}{76}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Limitations of the Interim Findings}{77}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Immediate Next Steps}{77}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Concluding Remarks}{78}{section.5.5}%
+\contentsline {chapter}{Bibliography}{81}{chapter*.87}%
+\contentsline {chapter}{Appendices}{82}{section*.88}%
+\contentsline {chapter}{\numberline {A}Source Code}{83}{appendix.1.A}%
+\contentsline {chapter}{\numberline {B}Supplementary Materials}{84}{appendix.1.B}%
