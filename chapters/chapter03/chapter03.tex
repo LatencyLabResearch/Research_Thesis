@@ -97,15 +97,55 @@ The host configuration and the container-level resource allocation are distinct.
 \toprule
 \textbf{Component} & \textbf{Specification} \\
 \midrule
-Processor and core count & [Insert actual CPU model and logical cores] \\
-Installed RAM & [Insert actual installed memory] \\
-Storage & [Insert drive type and capacity] \\
-Operating system and version & [Insert actual host OS / WSL2 distribution] \\
-Docker CPU and memory allocation & [Insert actual allocated resources] \\
-Load generator placement & [Confirm same host or separate machine for each run] \\
+Processor & 13th Generation Intel Core i7-1355U \\
+Physical CPU cores & 10 cores \\
+Logical processors & 12 threads \\
+Installed RAM & 16 GB (15.72 GiB reported) \\
+Storage & WD PC SN740 NVMe SSD, 512 GB (476.94 GiB) \\
+Host operating system & Microsoft Windows 11 Home Single Language, 
+64-bit (Build 26300) \\
+Virtualisation environment & Windows Subsystem for Linux 2 (WSL2), Ubuntu \\
+Container platform & Linux AMD64 (x86\_64) \\
+Docker version & 28.1.1 \\
+Docker Compose version & v2.35.1-desktop.1 \\
+Docker CPU availability & 12 logical processors \\
+Docker memory availability & Approximately 7.61 GiB \\
+Load generation tool & k6 \\
+Load generator placement & Native Windows execution through 
+PowerShell on the same physical host as the Docker-based 
+experimental systems \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+As presented in Table~\ref{tab:hardware_specifications},
+the experimental environment was established using Docker
+and Docker Compose within a WSL2-based Linux environment.
+The k6 load generation tool was executed natively through
+Windows PowerShell on the same physical host as the
+Docker-based experimental systems.
+
+To maintain consistency across the experimental systems,
+common components were assigned identical container-level
+resource limits through a shared environment configuration.
+System-specific resource requirements varied according to
+the number of active backend instances, autoscaling mechanisms,
+and the additional machine learning inference service introduced
+in System C. Although the load generator and experimental systems
+shared the physical host resources, this co-located execution
+configuration should be considered when interpreting the observed
+latency and throughput measurements.
+
+\textbf{Shared host resource contention.}
+The k6 load generator and the Docker-based experimental systems
+were executed on the same physical host. Consequently, both
+workload generation and application execution competed for
+shared CPU, memory, and operating system resources.
+This resource contention may have influenced the observed
+latency, throughput, and scaling behaviour, particularly
+under high-intensity workloads. Future evaluations could
+employ a dedicated external load generation host to reduce
+this potential source of interference.
 
 \begin{table}[htbp]
 \centering
@@ -118,13 +158,13 @@ Load generator placement & [Confirm same host or separate machine for each run] 
 Backend application & 0.5 & 512 MB & Per backend instance \\
 PostgreSQL & 1.0 & 1024 MB & Shared database per run \\
 Gateway & 0.5 & 256 MB & Nginx or OpenResty \\
-Baseline autoscaler & 0.25 & 128 MB & System B design \\
-Inference service & 0.5 & 512 MB & System C example configuration \\
+Autoscaler & 0.25 & 128 MB & Systems B and C \\
+Inference service & 2.0 & 512 MB & System C final experiment profiles \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The baseline controlled-environment configuration includes version-tagged images, a common CPU measurement convention, fixed application resource limits, a shared proxy configuration and a common database connection pool. The System C inference settings above are obtained from its archived example configuration; the final active environment file must be checked before these values are described as measured-run settings. Differences in total allocated capacity, gateway implementation and inference overhead are retained as characteristics of the architectures. Where multiple hosts were used, the corresponding host and Docker settings must be recorded separately.
+The recorded experiment configurations specify a database connection pool of 10 connections per application instance and PostgreSQL with a server connection limit of 100. The final System C profiles used two inference workers, a configured maximum concurrency of one, a queue capacity of two, and the single-row inference implementation. Its inference service was allocated 2.0 CPU cores and 512 MB of memory. These are configured container allocations, not measured consumption. Differences in aggregate backend capacity, gateway implementation, telemetry instrumentation and the additional inference service are characteristics of the architectures rather than resources that were forced to be equal. Exact physical host specifications and any host differences remain to be documented from the experiment machines.
 
 \subsection{Software Tools}
 \label{sec:tools_and_technologies}
@@ -290,17 +330,90 @@ The shared Node.js/Express application exposes six endpoints representing light,
 \toprule
 \textbf{ID} & \textbf{HTTP operation} & \textbf{Score} & \textbf{Queries} & \textbf{Description} \\
 \midrule
-L1 & GET \texttt{/api/users/:id} & 1 & 1 & User lookup \\
-L2 & GET \texttt{/api/orders/:id} & 1 & 1 & Order lookup \\
-M1 & POST \texttt{/api/orders} & 2 & 2 & Validate and insert order \\
-M2 & PATCH \texttt{/api/orders/:id/status} & 2 & 2 & Check and update status \\
-H1 & GET \texttt{/api/reports/user-orders} & 3 & 1 & Grouped reporting query \\
-H2 & GET \texttt{/api/analytics/order-summary} & 3 & 1 & Multi-CTE analytics query \\
+
+        L1 &
+        GET \texttt{/api/users/:id} &
+        1 (Light) &
+        1 &
+        Primary-key user lookup \\[0.2cm]
+
+        L2 &
+        GET \texttt{/api/orders/:id} &
+        1 (Light) &
+        1 &
+        Primary-key order lookup \\[0.2cm]
+
+        M1 &
+        POST \texttt{/api/orders} &
+        2 (Moderate) &
+        2 &
+        User validation and order insertion;
+        database write I/O \\[0.2cm]
+
+        M2 &
+        PATCH \texttt{/api/orders/:id/status} &
+        2 (Moderate) &
+        2 &
+        SELECT FOR UPDATE and status update;
+        row-level locking \\[0.2cm]
+
+        H1 &
+        GET \texttt{/api/reports/user-orders} &
+        3 (Heavy) &
+        1 &
+        LEFT JOIN and GROUP BY with five
+        aggregate functions \\[0.2cm]
+
+        H2 &
+        GET \texttt{/api/analytics/order-summary} &
+        3 (Heavy) &
+        1 &
+        Multi-CTE query with three sub-aggregations
+        and date-range filtering \\[0.2cm]
+
 \bottomrule
 \end{tabular}
 \end{table}
 
-The archived initialization implementation seeds 20 users and 10,000 orders using a fixed seed, with the first 200 orders initialized in the processing state. The original data setup documentation contains an inconsistent reference to 200 orders; the initialization code distinguishes the 10,000 seeded orders from the first 200 order IDs used by the workload. A fresh database and deterministic seeding are the intended initial-state controls. Before submission, the team should verify which retained experiment runs actually used a fresh database, because restarting a container without deleting or resetting its database volume does not guarantee equivalent initial state. The application-level query count in Table~\ref{tab:endpoint_taxonomy} excludes transaction-control statements.
+The endpoint taxonomy presented in
+Table~\ref{tab:endpoint_taxonomy} was consistently applied
+across Systems A, B and C. Endpoint complexity was
+classified according to the nature of the database operations,
+including primary-key lookups, transactional writes,
+row-level locking, joins and aggregation operations.
+
+The assigned complexity scores represent predefined workload
+characteristics rather than measured response-time rankings.
+Consequently, a heavy-complexity endpoint may execute a single
+database query while involving more complex processing than
+a moderate-complexity endpoint executing multiple queries.
+The application-level database query counts exclude
+transaction-control statements such as \texttt{BEGIN},
+\texttt{COMMIT}, and \texttt{ROLLBACK}.
+
+Following feedback received during the intermediate research
+presentation, the experimental methodology was refined to
+improve the consistency and control of the evaluation environment.
+A common application implementation and standardised container
+resource configurations were established across the experimental
+systems to minimise implementation-related differences.
+
+Database size was also identified as a potential factor
+influencing application response time, particularly for endpoints
+involving computationally intensive database queries. Accordingly,
+the database initialization mechanism was refined to generate
+20 users and 10,000 orders using a fixed random seed, with the
+first 200 orders initialized in the processing state. The increased
+initial dataset size supported a more representative database
+workload, particularly for the heavy-complexity H1 endpoint.
+
+As order-creation requests modify the database during workload
+execution, the total number of orders was recorded before and
+after relevant k6 experiments involving the POST endpoint.
+This monitoring procedure enabled the assessment of database
+growth during experimental execution and supported the
+identification of potential database-related influences on
+the observed performance measurements.
 
 \subsection{System A: Static Round-Robin Architecture}
 \label{sec:system_a}
