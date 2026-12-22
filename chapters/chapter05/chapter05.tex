@@ -42,7 +42,7 @@ The principal findings are presented in relation to the research questions, dist
 
     Consequently, the first research question is answered conditionally. Request-level estimation before routing is demonstrated, and the repeated observations support workload-dependent predictive performance. However, the steady-workload limitation, the difference between offline and runtime conditions and the conditional nature of matched-prediction evaluation preclude a conclusion of consistently accurate prediction.
 
-    \item \textbf{Prediction-assisted performance management offers a repeatable observed peak-tail-latency benefit, but not universal operational improvement.}
+    \item \textbf{Prediction-assisted performance management offers an observed peak-tail-latency benefit in the repeated-trial means, but not universal operational improvement.}
 
     The original comparison showed that System C achieved a peak p95 client response latency of 2,940.44 ms, compared with 3,538.49 ms for System A and 3,832.70 ms for System B. These represent original single-trial reductions of 16.90\% and 23.28\%, respectively. In that original peak run, C also achieved the lowest HTTP failure rate. Its original burst run achieved lower mean latency and higher throughput than the reference systems, but did not uniformly improve tail latency or failure rate.
 
@@ -105,9 +105,80 @@ The conclusions must be interpreted in the context of the following limitations.
 
     \item \textbf{Limited causal isolation and scaling validation.} System C introduces inference, telemetry integration, routing adaptation and prediction-informed scaling together, and uses additional inference resources. Preliminary diagnostic intervention configurations do not constitute a controlled, replicated component-level ablation design. The observed differences cannot therefore be uniquely attributed to either predictive routing or predictive scaling. Although the primary comparison recorded lower backend instance-seconds for C than B, it did not demonstrate earlier scale-up. Dependence of the scaling controller on valid recent predictions also motivates investigation of scale-down and idle-period behaviour, particularly when incoming requests cease. A consistently effective scale-down and recovery mechanism has not been established by the repeated client-performance summaries.
 
-    \item \textbf{Measurement integrity and timing limitations.} The 27-trial collection contains 228 more client HTTP requests than backend records. The aggregate backend-to-client count ratio (99.9874\%) is not a verified per-request match rate. Five trials contain non-zero count differences; the largest is associated with the 216 gateway HTTP 503 responses in System C Exp-20 Trial 2. Other discrepancies cannot be assigned definite causes from the consolidated records. Re-extraction recovered records excluded by timestamp filters in several runs, but the remaining differences were retained rather than imputed. System B Exp-21 Trial 1 lacks its original timing file, and the start time of System A Exp-20 Trial 2 was reconstructed. Prediction-availability-by-routing-time checks are explicitly recorded for five of nine C trials. These limitations restrict exact temporal alignment and event-level conclusions, but do not require replacing the available k6 summary values. Two runs (A Exp-20 Trial 3 and B Exp-20 Trial 2) exceeded the configured p95 threshold; these are observed performance outcomes and were retained in the analysis.
+    \item \textbf{Measurement integrity and timing limitations.} The 27-trial collection contains 228 more client HTTP requests than backend records. The aggregate backend-to-client count ratio (99.9874\%) is not a verified per-request match rate. Five trials contain non-zero count differences; the largest is associated with the 216 gateway HTTP 503 responses in System C Exp-20 Trial 2. The raw gateway decision logs confirm that all 216 responses had a \texttt{no\_healthy\_backend} reason, including 163 cases associated with stale telemetry. These recorded decision contexts do not establish the independent causal contribution of telemetry staleness or other architectural components. Other discrepancies cannot be assigned definite causes from the consolidated records. Re-extraction recovered records excluded by timestamp filters in several runs, but the remaining differences were retained rather than imputed. System B Exp-21 Trial 1 lacks its original timing file, and the start time of System A Exp-20 Trial 2 was reconstructed. Prediction-availability-by-routing-time checks are explicitly recorded for five of nine C trials. These limitations restrict exact temporal alignment and event-level conclusions, but do not require replacing the available k6 summary values. Two runs (A Exp-20 Trial 3 and B Exp-20 Trial 2) exceeded the configured p95 threshold; these are observed performance outcomes and were retained in the analysis.
 
     \item \textbf{Scope of resource and functional evaluation.} Backend instance-seconds are a proxy for the duration and quantity of allocated backend capacity. They do not account for the total CPU, memory, energy or cost of the gateway, inference service, database and control infrastructure. The original capacity comparisons should not be generalized to all 27 trials without comparable resource measurements. Furthermore, a consolidated executed unit-test report, production user validation and independent operational certification are not available. The conclusions concern the measured experimental behaviour rather than production readiness.
+
+
+
+    \item \textbf{Prediction-dependent scale-down limitation
+    during idle periods.}
+
+    An operational limitation was identified in the
+    prediction-informed autoscaling mechanism of System C.
+    When the incoming workload increased, the scaling
+    controller could initiate additional backend instances
+    based on recent latency predictions. However, when
+    incoming traffic subsequently ceased, no new request-level
+    latency predictions were generated. Consequently, the
+    controller lacked the fresh prediction information
+    required to initiate scale-down, allowing previously
+    allocated backend instances to remain active despite
+    the absence of incoming requests.
+
+    In contrast, the CPU-threshold-based reactive autoscaling
+    mechanism of System B could continue monitoring backend
+    resource utilization independently of incoming request
+    predictions. This limitation demonstrates that a scaling
+    mechanism relying exclusively on request-driven latency
+    predictions may be insufficient for managing resource
+    allocation during idle periods and abrupt workload
+    reductions.
+
+    The observed behaviour identifies a potential source of
+    unnecessary resource allocation after workload termination.
+    However, its frequency, duration and associated resource
+    consumption were not systematically quantified across
+    all repeated trials. Therefore, the current evaluation
+    does not establish the full resource-efficiency
+    implications of this limitation.
+
+    \item \textbf{Shared database architecture and lack of
+    database-layer scalability.}
+
+    Each experimental deployment utilized a single shared
+    PostgreSQL database service, while horizontal
+    scaling in Systems B and C was limited to backend
+    application instances. Consequently, increasing the
+    number of backend instances did not proportionally
+    increase database processing capacity.
+
+    Under demanding workloads, concurrent requests from
+    multiple backend instances could increase contention
+    for shared database resources, including database
+    connections, CPU capacity, memory and transaction
+    processing resources. This architectural constraint
+    could limit the performance improvements achievable
+    through application-layer routing and autoscaling alone.
+
+    The use of a common database architecture was intended
+    to maintain comparability across the three systems and
+    avoid introducing database distribution as an additional
+    experimental variable. However, database-layer
+    replication, horizontal scaling and distributed
+    transaction management were outside the scope of the
+    present implementation.
+
+    Introducing multiple database instances would require
+    appropriate synchronization and replication mechanisms,
+    together with verification of data integrity, transaction
+    consistency and recovery behaviour. The present research
+    did not systematically isolate or quantify the database
+    layer's contribution to the observed performance
+    degradation. Therefore, the shared database represents
+    a potential limiting factor rather than an independently
+    established cause of all performance limitations.
+
 \end{enumerate}
 
 These limitations define the extent to which the results can be generalized. They do not invalidate the observed outcomes; instead, they identify the specific checks, controls and improvements required to strengthen the framework's evidence and practical suitability.
@@ -122,13 +193,33 @@ Future research should build upon the implemented prototype and the completed 27
 \begin{enumerate}
     \item \textbf{Improve steady-workload prediction accuracy and calibration.} Conduct prospective error analysis with endpoint-conditioned and latency-range-specific MAE, RMSE, $R^2$ and signed error. Compare the CU model with operationally available baselines, including a historical rolling mean calculated strictly from previously completed requests and endpoint-specific latency estimates. The retrospective matched-actual mean used to interpret $R^2$ must not be used as a pre-execution input. Investigate workload-aware calibration, reference-backend alignment and error associated with the routing threshold. Evaluate identification of high-latency requests using threshold-appropriate precision and recall alongside regression accuracy. Use development data to select and calibrate candidates, and reserve genuinely independent workloads for prospective tests; the 27 evaluation trials must not be tuned upon and then represented as independent confirmation.
 
-    \item \textbf{Reduce the entire decision-path overhead and improve prediction availability.} Profile feature construction, telemetry acquisition, inference queueing, communication, estimator execution and gateway policy processing separately. Investigate bounded inference queues, efficient feature mapping, controlled concurrency, admission control, optimized communication and resource allocation, preserving telemetry freshness and deadlines. Monitor all-request p95 and p99 pre-routing time in addition to successful-inference latency; estimator execution time alone is insufficient. A workload- or latency-budget-aware bypass could retain conventional routing for stable, low-latency conditions when inference is unlikely to justify its cost. Under demanding workloads, test controlled fallback and circuit-breaker recovery to ensure that unavailable predictions do not delay service unnecessarily.
+    \item \textbf{Reduce the entire decision-path overhead and improve prediction availability.} Profile feature construction, telemetry acquisition, inference queueing, communication, estimator execution and gateway policy processing separately. Investigate bounded inference queues, efficient feature mapping, controlled concurrency, admission control, optimized communication and resource allocation, preserving telemetry freshness and deadlines. Monitor all-request p95 and p99 pre-routing time in addition to successful-inference latency; estimator execution time alone is insufficient. A workload- or latency-budget-aware bypass could retain conventional routing for stable, low-latency conditions when inference is unlikely to justify its cost. Under demanding workloads, test controlled fallback and circuit-breaker recovery to ensure that unavailable predictions do not delay service unnecessarily. Investigate backend eligibility checks, telemetry freshness and gateway health assessment to address the no-healthy-backend responses observed in System C Exp-20 Trial 2.
 
     \item \textbf{Refine routing and scaling policies using controlled experiments.} Calibrate routing thresholds and scaling conditions on development workloads before prospective evaluation. Compare matched-budget configurations with inference-only, prediction-assisted routing-only, predictive scaling-only and combined modes against equivalent non-predictive references. A CPU-reactive or hybrid controller provides a relevant comparison with prediction-informed scaling. Investigate how prediction lead time relates to instance startup and readiness delays; distinguish prediction-trigger events from completed capacity changes. Evaluate scale-down when request traffic becomes sparse or ceases, including safe idle-period conditions based on resource or activity measurements, monitoring windows, hysteresis and cooldowns. These mechanisms should be evaluated as future modifications rather than assumed to have been validated in the current results. Assess their effects on peak tail latency, burst reliability, capacity occupancy and total resource consumption together.
 
     \item \textbf{Strengthen replicated evaluation and statistical design.} The present study has already completed three trials per architecture and selected workload. A subsequent confirmatory study should increase the number of independently initialized runs, document a randomized or blocked run order, standardize warm-up and cooldown procedures, control host conditions, record workload generation settings and define retention and exclusion criteria in advance. Analyse the trial as the experimental unit, using run-level uncertainty estimates and an appropriately designed statistical comparison when enough repetitions are available. Retain threshold failures and unfavourable outcomes according to the pre-specified criteria. Expand the three-system evaluation progressively to the remaining baseline scenarios, including isolated endpoints and mixed dynamic and stress workloads, without implying that this complete comparison has already been performed.
 
     \item \textbf{Improve experimental traceability and functional verification.} Automate run initialization, verify database seed and resource state, record exact workload start and end times from a consistent clock, and capture code commits, container image hashes, model hashes, feature contracts, dependency versions and controller configuration for every run. Preserve raw gateway, backend, inference and scaling records with file-integrity manifests. Use explicit run and experiment identifiers and reconcile measurement-layer counts without forcing agreement or imputing absent observations. Record every prediction's timestamp relative to routing, including unavailable cases, and verify unique request matching. Consolidated integration and failure-handling tests should cover telemetry readiness, model availability, overload, fallback, scaling transitions, recovery and idle scale-down. These improvements would reduce ambiguities such as timestamp-filter exclusions, missing timing records and unmatched requests observed in the present study.
+    
+    \item \textbf{Develop a hybrid autoscaling mechanism.} 
+    To address the observed idle-period scale-down limitation,
+    future implementations should investigate a hybrid
+    autoscaling mechanism that combines prediction-informed
+    scale-up with CPU-based reactive scale-down.
+    
+    Latency predictions can support proactive capacity
+    allocation when incoming requests are available, while
+    continuous monitoring of CPU utilization and request
+    activity can support resource deallocation when traffic
+    decreases or ceases.
+
+    Appropriate monitoring windows, minimum instance limits,
+    cooldown periods and hysteresis should be incorporated
+    to prevent unnecessary scaling oscillations. The proposed
+    hybrid mechanism should be experimentally evaluated
+    against the existing prediction-informed controller of
+    System C and the CPU-based reactive controller of System B.
+
 \end{enumerate}
 
 \subsection{Long-term Research Directions}
@@ -141,6 +232,31 @@ Future research should build upon the implemented prototype and the completed 27
     \item \textbf{Distributed and production-representative deployment.} Extend the framework to multi-host and cloud-native environments, heterogeneous backend resources, distributed service dependencies and realistic network and traffic variability. Compare closed-loop and explicitly controlled arrival-rate workloads to examine whether the benefit observed under the selected peak profile transfers to other arrival conditions. Evaluate behaviour across applications, deployment platforms and longer-running workloads before any production recommendation.
 
     \item \textbf{Multi-objective performance and comprehensive resource management.} Investigate decision policies that jointly consider prediction uncertainty, service-level objectives, response-time percentiles, reliability, throughput, readiness delays and resource consumption. Measure total CPU and memory usage of all components, including inference and control infrastructure, together with energy or infrastructure cost where appropriate. Such measurements would permit a more comprehensive assessment than backend instance-seconds alone. Evaluate whether measured performance improvements and reduced allocated capacity can be achieved without compromising reliability or increasing total resource consumption.
+    \item \textbf{Database-layer scalability and data
+    integrity verification.}
+
+    Future research should investigate extending the
+    proposed framework beyond application-layer scalability
+    to include database-layer resource management. Potential
+    approaches include primary--replica PostgreSQL
+    architectures, read/write workload separation,
+    database replication and distributed data management.
+
+    Such extensions should incorporate systematic
+    verification of data integrity, transaction consistency,
+    replication lag, concurrent write behaviour and failure
+    recovery. Particular attention should be given to
+    maintaining correct application behaviour across
+    read-intensive and write-intensive endpoints.
+
+    Comparative experiments should investigate whether
+    database-layer scalability reduces shared-resource
+    contention and improves the effectiveness of
+    prediction-assisted routing and autoscaling. The
+    additional computational resources, synchronization
+    overhead and operational complexity should also be
+    considered when evaluating the overall efficiency
+    of the extended framework.
 \end{enumerate}
 
 \section{Recommendations}

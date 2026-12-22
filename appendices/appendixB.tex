@@ -118,28 +118,102 @@ Exp. & System & All & In interval & Excluded & Excl. (\%) & Start source \\
 The final comparison contains 615,445 client requests and 615,443 backend records. The two-record difference is associated with the System C steady experiment. The temporal exclusion counts are distinct from missing backend records and from unavailable model predictions. Regression metrics are calculated using valid uniquely matched prediction--actual pairs, while prediction availability is evaluated relative to all recorded incoming decisions.
 
 \subsection{Raw Records and Archived Result Files}
+\label{subsec:app_raw_records}
 
-The electronic research materials should retain the original k6 summaries, per-instance request CSV logs, System C decision logs and autoscaler event records for the retained runs. The per-request data should preserve the unique identifier where captured, original timestamps, experiment metadata, pre-execution observations, recorded response time and execution outcome. The decision records should retain prediction status, routing policy, selected backend and available timing fields.
+The experiments generated several types of records, including k6 test
+summaries, per-instance backend request logs, System C gateway decision
+logs and autoscaler event records. These records provide supporting
+information for the experimental analysis presented in this thesis.
 
-% OPTIONAL: Insert a genuine anonymized CSV/JSONL extract in
-% appendices/data/request_sample.csv and appendices/data/decision_sample.jsonl.
-% Use consecutive records from an identified retained run, preserving units.
-% Do not synthesize sample rows or imply all raw logs are included in the report ZIP.
-\IfFileExists{appendices/data/request_sample.csv}{%
-\lstinputlisting[caption={Extract from archived backend request telemetry},label={lst:app_raw_request}]{appendices/data/request_sample.csv}}{}
-\IfFileExists{appendices/data/decision_sample.jsonl}{%
-\lstinputlisting[caption={Extract from archived System C gateway decision records},label={lst:app_raw_decision}]{appendices/data/decision_sample.jsonl}}{}
+The backend request logs contain information such as request identifiers,
+where available, timestamps, experiment metadata, pre-execution
+observations, recorded response times and execution outcomes. The System C
+decision logs contain prediction status, the routing policy applied, the
+selected backend and the available decision-timing measurements. These
+fields allow the recorded requests and system decisions to be examined
+alongside the reported experimental results.
 
-The processed experimental evidence is distributed across the following archived result sets. The full CSV files and workbook should accompany the electronic submission rather than being pasted into the printed appendix.
+The complete request and decision logs are not reproduced in this
+appendix because of their volume. Instead, they are retained as
+supplementary research materials. Where genuine anonymised extracts are
+available, selected records can be included in the electronic version
+to illustrate the structure of the archived data.
+
+% Genuine anonymised samples only.
+% Include these files only when they exist and have been checked.
+% The samples should be taken from actual retained runs.
+% Do not create synthetic records to represent experimental observations.
+
+% Genuine anonymised samples only.
+% Include these files only when they exist and have been checked.
+
+\ifdefined\PrintVersion
+    % Printed thesis: omit raw-data extracts.
+\else
+    % Electronic thesis: include genuine extracts where available.
+
+    \IfFileExists{appendices/data/request_sample.csv}{%
+        \lstinputlisting[
+            caption={Extract from archived backend request telemetry},
+            label={lst:app_raw_request}
+        ]{appendices/data/request_sample.csv}
+    }{}
+
+    \IfFileExists{appendices/data/decision_sample.jsonl}{%
+        \lstinputlisting[
+            caption={Extract from archived System C gateway decision records},
+            label={lst:app_raw_decision}
+        ]{appendices/data/decision_sample.jsonl}
+    }{}
+
+\fi
+
+The processed experimental results are organised into the following
+archive files. These files contain the analysis outputs, model evaluation
+results and operational comparison reports used during the research.
 
 \begin{itemize}
- \item \textbf{Exploratory data analysis:} \texttt{eda(1).zip}, \texttt{request\_level\_phase2(1).zip}, \texttt{feature\_dependency\_analysis.zip} and \texttt{feature\_association\_analysis.zip}.
- \item \textbf{Initial machine learning comparison:} \texttt{ML\_Scenario\_Comparison(1).xlsx}, containing the candidate comparisons for the six evaluation configurations.
- \item \textbf{Frozen model evidence:} \texttt{final\_ml\_68\_69\_results.zip}, containing training-size results, candidate rankings, combined-versus-separate comparison screens, secondary offline test results, inference benchmarks and frozen-selection metadata.
- \item \textbf{Final operational comparison:} \texttt{final\_research\_comparison\_v2\_20261219-163819.zip}, containing the experiment manifest, client and backend comparisons, prediction accuracy, decision overhead, backend capacity, endpoint-level and temporal analyses.
+
+    \item \textbf{Exploratory data analysis:}
+    \texttt{eda(1).zip},
+    \texttt{request\_level\_phase2(1).zip},
+    \texttt{feature\_dependency\_analysis.zip} and
+    \texttt{feature\_association\_analysis.zip}.
+    These archives contain the exploratory analysis, request-level
+    analysis and feature association results.
+
+    \item \textbf{Initial machine learning comparison:}
+    \texttt{ML\_Scenario\_Comparison(1).xlsx}.
+    This workbook contains the candidate model comparisons across
+    the six evaluation configurations.
+
+    \item \textbf{Frozen model evidence:}
+    \texttt{final\_ml\_68\_69\_results.zip}.
+    This archive contains training-size results, candidate rankings,
+    combined-versus-separate model comparisons, secondary offline
+    test results, inference benchmarks and model selection metadata.
+
+    \item \textbf{Final operational comparison:}
+    \texttt{final\_research\_comparison\_v2\_20261219-163819.zip}.
+    This archive contains the experiment manifest, client and backend
+    comparisons, prediction accuracy, decision overhead, backend
+    capacity, endpoint-level results and temporal analyses.
+
 \end{itemize}
 
-The final comparison report archive contains derived outputs, not the complete original per-request logs. The retained raw-run folders should therefore accompany the report archive separately where available. Similarly, the frozen model report archive should be accompanied by the actual fitted model artifact, exact runtime contract and training source. The selected experimental CU candidate is not an independently validated production model.
+The final operational comparison archive contains processed results
+and analysis outputs rather than the complete original per-request logs.
+The original retained run folders are maintained separately where
+available. Similarly, the frozen model evidence archive contains
+evaluation results, while the corresponding fitted model artifact,
+runtime feature contract and training source are maintained as separate
+research materials.
+
+The selected experimental CU candidate was evaluated within the scope
+of this research. It has not been independently validated as a
+production model. The archived materials provide additional information
+for examining the experimental results and supporting the reproducibility
+of the reported evaluation.
 
 \section{System Screenshots}
 \label{sec:app_screenshots}
@@ -193,4 +267,4 @@ k6 run -e SYSTEM_TYPE=system-c -e BASE_URL=http://localhost:3000 --summary-expor
 \section{Ethical Approval}
 \label{sec:app_ethics}
 
-The evaluation uses synthetic requests directed at a controlled experimental application and does not collect questionnaire responses or involve human research participants. No human-participant ethical approval document has been supplied for this evaluation; the applicable institutional requirements should be confirmed with the research supervisor. Any actual institutional determination or approval, if required, should be attached here. Source code, telemetry and screenshots must be reviewed to remove credentials, personal information and unrelated confidential material before submission.
+The evaluation was conducted using synthetic requests sent to a controlled experimental web application. No human participants were involved, and no questionnaires, interviews or personal responses were collected. The ethical approval requirements for this type of experimental research are subject to the applicable university guidelines. Before submission, the source code, telemetry and screenshots will be reviewed to ensure that credentials, personal information and confidential data are not exposed.
