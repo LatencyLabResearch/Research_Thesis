@@ -1,0 +1,18 @@
+\begin{table}[ht]
+    \centering
+    \caption{Endpoint complexity taxonomy, identical across System A, B, and C.}
+    \label{tab:endpoint_taxonomy}
+    \small
+    \begin{tabular}{@{}p{1cm}p{3.2cm}p{1.8cm}p{1.5cm}p{4.5cm}@{}}
+        \toprule
+        \textbf{ID} & \textbf{Endpoint} & \textbf{Complexity} & \textbf{DB Queries} & \textbf{Primary Bottleneck} \\
+        \midrule
+        L1 & \texttt{GET /api/users/:id} & 1 (Light) & 1 & Single PK lookup on B-tree index; no write, no lock \\[0.2cm]
+        L2 & \texttt{GET /api/orders/:id} & 1 (Light) & 1 & Single PK lookup; structurally identical to L1 \\[0.2cm]
+        M1 & \texttt{POST /api/orders} & 2 (Moderate) & 2 & FK validation SELECT + INSERT; write I/O \\[0.2cm]
+        M2 & \texttt{PATCH /api/orders/:id/status} & 2 (Moderate) & 2 & SELECT FOR UPDATE (row lock) + UPDATE; lock contention \\[0.2cm]
+        H1 & \texttt{GET /api/reports/user-orders} & 3 (Heavy) & 1 (complex) & LEFT JOIN + GROUP BY, 5 aggregate functions \\[0.2cm]
+        H2 & \texttt{GET /api/analytics/order-summary} & 3 (Heavy) & 1 (CTE) & CTE with 3 sub-aggregations; date-range scan \\[0.2cm]
+        \bottomrule
+    \end{tabular}
+\end{table}
