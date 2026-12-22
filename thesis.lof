@@ -20,12 +20,12 @@
 \contentsline {figure}{\numberline {4.2}{\ignorespaces Full-training request-level Pearson correlation heatmaps for AU, AW, BU and BW}}{65}{figure.caption.36}%
 \contentsline {figure}{\numberline {4.3}{\ignorespaces Mixed feature association matrices for the four baseline configurations}}{67}{figure.caption.39}%
 \contentsline {figure}{\numberline {4.4}{\ignorespaces Mutual-information rankings for baseline request-level feature analysis}}{67}{figure.caption.40}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Validation MAE of full-training candidate models across six configurations}}{68}{figure.caption.42}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Validation MAE of full-training candidate models across six configurations}}{69}{figure.caption.42}%
 \contentsline {figure}{\numberline {4.6}{\ignorespaces CU XGBoost validation MAE and high-latency MAE by training sample size}}{69}{figure.caption.44}%
 \contentsline {figure}{\numberline {4.7}{\ignorespaces Real model prediction availability in steady, peak and burst workloads}}{73}{figure.caption.50}%
 \contentsline {figure}{\numberline {4.8}{\ignorespaces Online mean absolute error and root mean squared error by workload}}{74}{figure.caption.52}%
 \contentsline {figure}{\numberline {4.9}{\ignorespaces Coefficient of determination of online latency predictions by workload}}{75}{figure.caption.53}%
-\contentsline {figure}{\numberline {4.10}{\ignorespaces Time-window mean predicted and actual backend latency for matched pairs}}{75}{figure.caption.54}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Time-window mean predicted and actual backend latency for matched pairs}}{76}{figure.caption.54}%
 \contentsline {figure}{\numberline {4.11}{\ignorespaces Time-window matched prediction coverage relative to backend observations}}{76}{figure.caption.55}%
 \contentsline {figure}{\numberline {4.12}{\ignorespaces Observed distribution of round-robin and least-inflight routing policies}}{77}{figure.caption.57}%
 \contentsline {figure}{\numberline {4.13}{\ignorespaces System C model inference and total pre-routing latency}}{77}{figure.caption.58}%
@@ -36,7 +36,7 @@
 \contentsline {figure}{\numberline {4.18}{\ignorespaces Mean backend response latency across the three architectures}}{81}{figure.caption.65}%
 \contentsline {figure}{\numberline {4.19}{\ignorespaces 99th-percentile backend latency across the three architectures}}{81}{figure.caption.66}%
 \contentsline {figure}{\numberline {4.20}{\ignorespaces Active backend pool timeline during steady traffic}}{82}{figure.caption.68}%
-\contentsline {figure}{\numberline {4.21}{\ignorespaces Active backend pool timeline during peak traffic}}{82}{figure.caption.69}%
+\contentsline {figure}{\numberline {4.21}{\ignorespaces Active backend pool timeline during peak traffic}}{83}{figure.caption.69}%
 \contentsline {figure}{\numberline {4.22}{\ignorespaces Active backend pool timeline during burst traffic}}{83}{figure.caption.70}%
 \contentsline {figure}{\numberline {4.23}{\ignorespaces Integrated backend capacity measured in instance-seconds}}{83}{figure.caption.71}%
 \contentsline {figure}{\numberline {4.24}{\ignorespaces Successful requests per backend instance-second}}{84}{figure.caption.72}%
@@ -49,18 +49,18 @@
 \contentsline {figure}{\numberline {4.31}{\ignorespaces Time-binned backend failure rates across the three systems}}{88}{figure.caption.79}%
 \contentsline {figure}{\numberline {4.32}{\ignorespaces Coefficient of determination for the original and supplementary System C steady-workload trials}}{90}{figure.caption.82}%
 \contentsline {figure}{\numberline {4.33}{\ignorespaces Absolute prediction errors for the two System C Exp-19 trials}}{90}{figure.caption.83}%
-\contentsline {figure}{\numberline {4.34}{\ignorespaces Actual and predicted mean backend latency on matched requests in both Exp-19 trials}}{90}{figure.caption.84}%
-\contentsline {figure}{\numberline {4.35}{\ignorespaces Population standard deviations of matched actual and predicted backend response times}}{91}{figure.caption.85}%
-\contentsline {figure}{\numberline {4.36}{\ignorespaces Mean signed prediction bias in the original and supplementary Exp-19 trials}}{91}{figure.caption.86}%
-\contentsline {figure}{\numberline {4.37}{\ignorespaces Model RMSE compared with the retrospective constant-mean benchmark for each Exp-19 trial}}{91}{figure.caption.87}%
-\contentsline {figure}{\numberline {4.38}{\ignorespaces Trial-level mean client latency by architecture and workload. Circles denote individual trials and diamonds denote trial means (whiskers: one sample standard deviation).}}{97}{figure.caption.95}%
-\contentsline {figure}{\numberline {4.39}{\ignorespaces Trial-level client p95 latency by architecture and workload. Circles denote individual trials and diamonds denote trial means (whiskers: one sample standard deviation).}}{98}{figure.caption.97}%
-\contentsline {figure}{\numberline {4.40}{\ignorespaces Trial-level client throughput by architecture and workload. Circles denote individual trials and diamonds denote trial means (whiskers: one sample standard deviation).}}{98}{figure.caption.99}%
-\contentsline {figure}{\numberline {4.41}{\ignorespaces Trial-level HTTP failure rates by architecture and workload. Circles denote individual trials and diamonds denote trial means.}}{99}{figure.caption.101}%
-\contentsline {figure}{\numberline {4.42}{\ignorespaces MAE and RMSE of uniquely matched System C predictions across repeated trials (whiskers: one sample standard deviation).}}{100}{figure.caption.104}%
-\contentsline {figure}{\numberline {4.43}{\ignorespaces Coefficient of determination for System C across repeated trials; dashed line indicates zero (whiskers: one sample standard deviation).}}{101}{figure.caption.105}%
-\contentsline {figure}{\numberline {4.44}{\ignorespaces Prediction availability (\%) across the three System C trials per workload (whiskers: one sample standard deviation).}}{103}{figure.caption.108}%
-\contentsline {figure}{\numberline {4.45}{\ignorespaces Trial p95 model inference time (valid model predictions) and pre-routing time (all gateway decisions); separate vertical scales, whiskers denote one sample standard deviation.}}{103}{figure.caption.110}%
+\contentsline {figure}{\numberline {4.34}{\ignorespaces Actual and predicted mean backend latency on matched requests in both Exp-19 trials}}{91}{figure.caption.84}%
+\contentsline {figure}{\numberline {4.35}{\ignorespaces Population standard deviations of matched actual and predicted backend response times}}{92}{figure.caption.85}%
+\contentsline {figure}{\numberline {4.36}{\ignorespaces Mean signed prediction bias in the original and supplementary Exp-19 trials}}{92}{figure.caption.86}%
+\contentsline {figure}{\numberline {4.37}{\ignorespaces Model RMSE compared with the retrospective constant-mean benchmark for each Exp-19 trial}}{93}{figure.caption.87}%
+\contentsline {figure}{\numberline {4.38}{\ignorespaces Trial-level mean client latency by architecture and workload. Circles denote individual trials and diamonds denote trial means (whiskers: one sample standard deviation).}}{99}{figure.caption.95}%
+\contentsline {figure}{\numberline {4.39}{\ignorespaces Trial-level client p95 latency by architecture and workload. Circles denote individual trials and diamonds denote trial means (whiskers: one sample standard deviation).}}{100}{figure.caption.97}%
+\contentsline {figure}{\numberline {4.40}{\ignorespaces Trial-level client throughput by architecture and workload. Circles denote individual trials and diamonds denote trial means (whiskers: one sample standard deviation).}}{100}{figure.caption.99}%
+\contentsline {figure}{\numberline {4.41}{\ignorespaces Trial-level HTTP failure rates by architecture and workload. Circles denote individual trials and diamonds denote trial means.}}{101}{figure.caption.101}%
+\contentsline {figure}{\numberline {4.42}{\ignorespaces MAE and RMSE of uniquely matched System C predictions across repeated trials (whiskers: one sample standard deviation).}}{102}{figure.caption.104}%
+\contentsline {figure}{\numberline {4.43}{\ignorespaces Coefficient of determination for System C across repeated trials; dashed line indicates zero (whiskers: one sample standard deviation).}}{103}{figure.caption.105}%
+\contentsline {figure}{\numberline {4.44}{\ignorespaces Prediction availability (\%) across the three System C trials per workload (whiskers: one sample standard deviation).}}{105}{figure.caption.108}%
+\contentsline {figure}{\numberline {4.45}{\ignorespaces Trial p95 model inference time (valid model predictions) and pre-routing time (all gateway decisions); separate vertical scales, whiskers denote one sample standard deviation.}}{105}{figure.caption.110}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
