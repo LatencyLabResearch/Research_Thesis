@@ -159,7 +159,7 @@ on unseen experiments.
 
 \subsection{Feature Dependency and Association Analysis}
 
-The functional-dependency analysis examined 136 determinant–dependent candidate relationships per configuration using the full training datasets. Eight candidate determinant features were evaluated against the remaining 17 features to identify exact dependencies, constant variables and potential structural redundancy. Five observed exact dependencies were identified consistently in the four configurations. Endpoint identity determined HTTP method, complexity score and declared database query count; HTTP method and complexity score each determined the query count within the observed application taxonomy. System A additionally contained the constant instance-count feature. These relationships arise from the defined workload and application metadata and do not imply that the same functional dependencies will hold in an arbitrary web application.
+The functional-dependency analysis examined 136 determinant-–dependent candidate relationships per configuration using the full training datasets. Eight candidate determinant features were evaluated against the remaining 17 features to identify exact dependencies, constant variables and potential structural redundancy. Five observed exact dependencies were identified consistently in the four configurations. Endpoint identity determined HTTP method, complexity score and declared database query count; HTTP method and complexity score each determined the query count within the observed application taxonomy. System A additionally contained the constant instance-count feature. These relationships arise from the defined workload and application metadata and do not imply that the same functional dependencies will hold in an arbitrary web application.
 
 Rather than eliminating every structurally related input solely on the basis of dependency analysis, feature-set and ablation comparisons were used to examine whether removing redundant predictors affected prediction performance. This is important because a categorical endpoint may provide useful distinctions even if its associated numerical complexity is deterministic.
 
@@ -734,16 +734,12 @@ Scaling integration & C reaches five instances in peak and burst runs & Controll
 \section{Supplementary Exp-19 Replication Results}
 \label{sec:ch4_replication}
 
-    The negative steady-workload coefficient of determination in Table~\ref{tab:ch4_online} 
-    motivated a supplementary execution of System C under Exp-19, following the protocol in 
-    Section~\ref{subsec:steady_replication}. The original run (Trial 1) remains the System C 
-    observation in every primary comparison table and figure. Trial 2 is reported separately as
-    a supplementary within-architecture diagnostic observation. At the time
-    of this initial supplementary investigation, no
-    corresponding System A or System B replication had been
-    conducted, and none of the primary comparison results
-    were replaced or pooled. The subsequent balanced
-    repeatability study, presented in
+    The negative steady-workload coefficient of determination in Table~\ref{tab:ch4_online} motivated a supplementary execution of System C under Exp-19 using the same configured experimental conditions as the original run.
+    The original run (Trial 1) remains the System C observation in every primary comparison table and figure. 
+    Trial 2 is reported separately as a supplementary within-architecture diagnostic observation. 
+    At the time of this initial supplementary investigation, no corresponding System A or System B replication had been
+    conducted, and none of the primary comparison results were replaced or pooled. 
+    The subsequent balanced repeatability study, presented in
     Section~\ref{sec:ch4_repeatability}, includes repeated
     executions of all three architectures and incorporates
     both System C Exp-19 trials. Both trials used the CU XGBoost artifact, the same 
