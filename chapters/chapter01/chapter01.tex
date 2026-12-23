@@ -21,7 +21,7 @@ The development of machine learning (ML) techniques has introduced new opportuni
 
 In the context of web applications, request characteristics and system-level telemetry available at the point of request arrival can provide information about the conditions under which an incoming request is expected to execute. Such information may include endpoint complexity, request type, resource utilization, active connections, request arrival rates, and historical latency measurements. By learning relationships between these characteristics and observed response times, machine learning models can estimate the expected execution latency of an incoming request before its actual processing begins.
 
-Nevertheless, obtaining an accurate latency prediction does not necessarily guarantee improved application performance. The practical effectiveness of a predictive model depends on its ability to generate timely predictions and the manner in which those predictions are incorporated into operational decisions. Inference overhead, prediction errors, telemetry freshness, and the availability of predictions under intensive workloads may influence the overall effectiveness of a prediction-driven system.
+Nevertheless, accurate offline latency prediction does not necessarily translate into improved operational application performance. The practical effectiveness of a predictive model depends on its ability to generate timely predictions and the manner in which those predictions are incorporated into operational decisions. Runtime decision overhead (including inference), prediction errors, telemetry freshness, and the availability of predictions under intensive workloads may influence the overall effectiveness of a prediction-driven system.
 
 This research introduces a decision-aware machine learning framework for pre-execution latency prediction in web applications. Unlike approaches that treat latency prediction solely as an offline analytical task, the proposed framework integrates real-time latency estimation into the request-handling process to support adaptive routing and resource scaling decisions.
 
@@ -37,7 +37,7 @@ Static load balancing approaches generally distribute incoming requests accordin
 
 Reactive autoscaling approaches address resource demand by monitoring system utilization and adjusting the available computing capacity when predefined thresholds are reached. However, because these decisions depend on observed system conditions, there may be a delay between the emergence of increased demand and the availability of additional resources.
 
-The literature reviewed in this study indicates that machine learning can be applied to latency prediction and predictive resource management. However, the integration of request-level latency predictions into combined, real-time routing and scaling decisions requires further investigation, particularly with respect to the relationship between predictive accuracy and actual system performance.
+The literature reviewed in this study indicates that machine learning can be applied to latency prediction and predictive resource management. Within the literature reviewed, a remaining question concerns the workload conditions under which integrating request-level latency predictions into combined, real-time routing and scaling decisions offers operational benefits, rather than the absence of prior work on ML-assisted routing or autoscaling.
 
 Accordingly, this research identifies four principal problems.
 
@@ -61,7 +61,7 @@ Accordingly, this research identifies four principal problems.
 
 \end{enumerate}
 
-The central research problem addressed in this study is the need to investigate whether latency predictions generated before request execution can be effectively integrated into real-time routing and resource scaling decisions while maintaining acceptable prediction accuracy, decision overhead, and overall application performance.
+The central research problem is whether pre-execution latency predictions can be integrated into real-time routing and scaling decisions and under which workload conditions this integration offers measurable benefits. Evaluation therefore considers prediction accuracy and availability, inference and complete decision-path overhead, client latency, throughput, request failure rate, and backend capacity behaviour.
 
 To address this problem, the research develops and evaluates a decision-aware machine learning framework that combines pre-execution feature extraction, request-level latency prediction, adaptive routing, and resource scaling within a controlled web application environment.
 
@@ -74,7 +74,7 @@ The proposed framework is evaluated against both static and reactive performance
 \subsection{Primary Objective}
 \label{subsec:primary_objective}
 
-The primary objective of this research is to design, implement, and evaluate a decision-aware machine learning framework that predicts individual web application request latency before execution and utilizes these predictions to support adaptive request routing and proactive resource scaling under dynamic workload conditions.
+The primary objective of this research is to design, implement, and evaluate a decision-aware machine learning framework that predicts individual web application request latency before execution and utilizes these predictions to support adaptive request routing and prediction-informed resource scaling under dynamic workload conditions.
 
 \subsection{Specific Objectives}
 \label{subsec:specific_objectives}
@@ -91,7 +91,7 @@ To achieve the primary objective, the following specific research objectives are
 
     \item To design and implement a decision-aware performance management framework that integrates pre-execution latency predictions into adaptive request routing and resource scaling mechanisms.
 
-    \item To evaluate the proposed framework against static load balancing and reactive autoscaling approaches in terms of response latency, tail latency, throughput, request failure rate, resource utilization, and decision-making overhead.
+    \item To evaluate the proposed framework against static load balancing and reactive autoscaling approaches in terms of client and backend response latency, p95 tail latency, throughput, request failure rate, backend capacity allocation, scaling behaviour, and decision overhead across repeated workload executions.
 
 \end{enumerate}
 
@@ -105,9 +105,9 @@ Based on the identified research problem and research objectives, this study see
 
     \item \textbf{RQ1:} To what extent can individual web application request latency be accurately predicted using request-level and system-level features available before request execution under varying workload conditions?
 
-    \item \textbf{RQ2:} How does the integration of machine learning-based pre-execution latency prediction into adaptive routing and resource scaling decisions affect web application performance compared with static load balancing and reactive autoscaling approaches?
+    \item \textbf{RQ2:} How does the observed operational performance of System C, integrating ML-assisted routing and prediction-informed scaling, compare with static and reactive architectures under different workloads?
 
-    \item \textbf{RQ3:} What is the impact of machine learning inference overhead, prediction availability, and prediction accuracy on the overall effectiveness of real-time prediction-assisted performance management in web applications?
+    \item \textbf{RQ3:} How do prediction accuracy, prediction availability, and decision-path overhead relate to the observed operational effectiveness of the integrated prediction-assisted architecture?
 
 \end{enumerate}
 
@@ -148,7 +148,7 @@ The scope of the research is defined by the following aspects.
 
     Controlled workload experiments are conducted using the k6 performance testing tool. A total of 23 experimental scenarios are defined for the baseline systems, incorporating individual and combined endpoint workloads under different traffic conditions, including steady, peak, burst, mixed dynamic, and mixed stress patterns.
 
-    The comparative evaluation of all three systems focuses on selected combined-endpoint scenarios representing steady, peak, and burst traffic conditions.
+    The final comparative evaluation covers Exp-19 (steady), Exp-20 (peak), and Exp-21 (burst) combined-endpoint workloads, with three retained trials per system--workload combination: three systems $\times$ three selected workloads $\times$ three trials, totalling 27 operational runs. The original nine comparison runs are included in this total; the final comparison does not extend to all 23 baseline scenarios.
 
     \item \textbf{Data engineering and feature analysis}
 
@@ -162,11 +162,11 @@ The scope of the research is defined by the following aspects.
 
     Candidate machine learning models are evaluated using chronological within-experiment and unseen-experiment validation strategies to investigate predictive performance and generalization capability under different workload conditions.
 
-    The selected XGBoost regression model is integrated into System C for experimental evaluation within the real-time request-handling process.
+    The integrated XGBoost regression model is an experimental candidate trained on a 100,000-record subset of combined System A and System B baseline telemetry under the unseen-experiment configuration. Its deployment investigates operational feasibility rather than establishing production readiness.
 
     \item \textbf{Pre-execution latency prediction}
 
-    The predictive framework estimates the backend response latency of an incoming request at the point of request arrival, before the request is routed for execution.
+    The predictive framework estimates backend response latency before routing using incoming request characteristics and recent telemetry from a configured reference backend. It does not independently predict every candidate backend's latency or directly select the backend with the lowest predicted latency. Fallback routing is available when a valid prediction cannot be obtained.
 
     The scope of prediction is restricted to information available at prediction time, including incoming request characteristics and previously observed system-level telemetry. The actual response time of the incoming request is subsequently collected for prediction evaluation and is not used as an input to its own prediction.
 
@@ -195,11 +195,11 @@ Despite the controlled experimental methodology adopted in this research, severa
 
     \item \textbf{Limited application and endpoint diversity}
 
-    The experiments are conducted using a specific web application consisting of six REST API endpoints and a common relational database architecture. Although these endpoints represent different computational complexity levels, they may not capture the full diversity of application architectures, database access patterns, and processing requirements encountered in production environments.
+    The experiments are conducted using a specific web application consisting of six REST API endpoints and a common relational database architecture. Although these endpoints represent different computational complexity levels, they may not capture the full diversity of application architectures, database access patterns, and processing requirements encountered in production environments. Shared PostgreSQL capacity may constrain performance independently of backend scaling, but its causal contribution is not established by this comparison.
 
     \item \textbf{Restricted comparative workload coverage}
 
-    Although 23 experimental scenarios are defined for baseline data collection, the comparative evaluation involving Systems A, B, and C focuses on a selected subset of combined-endpoint workloads due to computational resource and time constraints. Therefore, the observed comparative performance cannot be assumed to apply to every experimental scenario.
+    Although 23 experimental scenarios are defined for baseline data collection, the comparative evaluation involving Systems A, B, and C focuses on a selected subset of combined-endpoint workloads due to computational resource and time constraints. The final comparison includes only three selected workloads and three retained trials per system--workload combination. This limited replication supports descriptive comparisons but restricts statistical generalizability beyond the observed runs.
 
     \item \textbf{Dependence on training data and feature availability}
 
@@ -211,7 +211,7 @@ Despite the controlled experimental methodology adopted in this research, severa
 
     Integrating machine learning inference into the request-handling path introduces additional computational and communication requirements, including feature preparation, inference service communication, queueing, and prediction generation.
 
-    Under intensive workload conditions, these requirements may increase decision-making latency and reduce the availability of valid predictions, potentially affecting the net performance benefits of the proposed framework.
+    Valid prediction availability declines under heavy workloads, reducing opportunities for ML-assisted decisions. The complete runtime decision path also incurs overhead beyond model execution. These constraints limit practical effectiveness, although their independent causal effects are not isolated.
 
     \item \textbf{Variability in prediction accuracy}
 
@@ -221,15 +221,15 @@ Despite the controlled experimental methodology adopted in this research, severa
 
     \item \textbf{Experimental model and architectural independence}
 
-    The deployed machine learning model is obtained from telemetry collected under the baseline system architectures. Although System C shares the underlying application architecture, its routing and scaling behaviour differs from that of Systems A and B.
+    The deployed machine learning model is an experimental candidate obtained from baseline telemetry and has not been independently validated as production-ready. Although System C shares the underlying application architecture, its routing and scaling behaviour differs from that of Systems A and B.
 
-    These operational differences may influence the relationship between input features and observed latency. Moreover, the comparison evaluates the integrated System C architecture rather than independently isolating the contribution of every routing, scaling, and inference component.
+    These operational differences may influence the relationship between input features and observed latency. Moreover, the comparison evaluates the integrated System C architecture rather than independently isolating the contribution of every routing, scaling, and inference component. Consistently earlier scaling than reactive autoscaling was not demonstrated, and idle-period scale-down and capacity recovery remain insufficiently validated.
 
     \item \textbf{Limited generalizability to production environments}
 
     The proposed framework is evaluated using controlled synthetic workloads rather than naturally occurring production traffic. Factors such as distributed network latency, geographic user distribution, infrastructure failures, long-term workload drift, and multi-tenant resource contention are not comprehensively evaluated.
 
-    Accordingly, the findings should be interpreted within the defined experimental scope, and further validation is required before establishing the suitability of the framework for production-scale deployment.
+    Accordingly, the findings do not establish universal performance or infrastructure cost benefits, and further validation is required before production-scale deployment. Backend instance-seconds measure allocated backend capacity, not total infrastructure cost; the primary-run capacity findings cannot be generalized to all 27 runs without comparable resource measurements.
 
 \end{enumerate}
 
@@ -239,7 +239,7 @@ Despite the controlled experimental methodology adopted in this research, severa
 
 This research contributes to the fields of software engineering, machine learning, and web application performance management by investigating the integration of pre-execution latency prediction into real-time operational decision-making.
 
-The significance of the study extends beyond the development of an accurate latency prediction model by examining whether predictive information can be translated into practical performance management decisions within a functioning web application environment.
+The significance of the study lies in examining whether predictive information can be translated into practical performance management decisions within a functioning web application environment, rather than in developing a new ML algorithm or a universally accurate predictor.
 
 \subsection{Theoretical Significance}
 \label{subsec:theoretical_significance}
@@ -255,7 +255,7 @@ Furthermore, the use of within-experiment and unseen-experiment evaluation strat
 
 The research establishes a comparative experimental methodology incorporating three web application architectures representing static, reactive, and prediction-assisted performance management approaches.
 
-The use of a common application environment, consistent endpoint definitions, structured telemetry collection, and controlled workload scenarios provides a foundation for evaluating the operational implications of different performance management strategies.
+The use of a common application environment, consistent endpoint definitions, structured telemetry collection, and repeated executions of selected controlled workloads provides a foundation for evaluating operational outcomes and their variability across trials.
 
 Additionally, the study evaluates machine learning predictions against actual request execution measurements while separately investigating system-level performance. This distinction enables predictive capability and operational effectiveness to be examined as related but separate aspects of the proposed framework.
 
@@ -273,7 +273,7 @@ This integration provides a practical foundation for investigating how predictiv
 
 From a practical software engineering perspective, the study provides insights into the potential benefits and challenges of incorporating predictive intelligence into conventional web application infrastructure.
 
-The comparative evaluation enables the identification of workload conditions under which prediction-assisted performance management may improve response latency, resource utilization, or throughput, while also revealing conditions under which conventional approaches remain more effective.
+The repeated-trial evaluation identifies a peak-workload client p95 latency benefit alongside a steady-workload latency disadvantage for System C. Earlier burst throughput and peak reliability advantages were not sustained in the repeated-trial means. These mixed outcomes inform the assessment of workload-dependent trade-offs rather than universal superiority.
 
 These findings may assist software engineers, system architects, and performance engineers in assessing the suitability of machine learning-based performance management techniques for latency-sensitive applications.
 
@@ -299,7 +299,7 @@ This chapter describes the experimental research design, development environment
 
 \textbf{Chapter 4: Results and Analysis}
 
-This chapter presents and analyses the experimental findings obtained throughout the research. It includes the results of exploratory data analysis, feature association analysis, machine learning model evaluation, real-time prediction validation, inference overhead measurement, and comparative performance evaluation of Systems A, B, and C.
+This chapter presents and analyses the experimental findings obtained throughout the research. It includes the results of exploratory data analysis, feature association analysis, machine learning model evaluation, real-time prediction validation, inference overhead measurement, and comparative performance evaluation of Systems A, B, and C, including the final 27-run repeated-trial evaluation and analysis of variability and persistence of the observed outcomes.
 
 The chapter further discusses the performance of the proposed framework under different workload conditions and addresses the identified research questions through the interpretation of experimental findings.
 
