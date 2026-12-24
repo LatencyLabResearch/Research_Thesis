@@ -2,12 +2,13 @@
 \chapter{Supplementary Materials}
 \label{app:supplementary}
 
-This appendix presents supplementary materials that support the experimental methodology and reproducibility of the research. It presents
-the workload protocol, the retained primary experiment manifest, temporal
-alignment and record integrity, the archived analysis outputs, the research
-source code reference and the experimental reproduction procedure. The
-complete request-level records and detailed numerical outputs are retained
-electronically rather than reproduced in full in the thesis.
+This appendix presents supplementary materials that support the
+experimental methodology and reproducibility of the research. These
+include the workload protocol, the retained primary experiment manifest,
+temporal alignment and record integrity, archived analysis outputs,
+the research source code reference and the experimental reproduction
+procedure. Complete request-level records and detailed numerical outputs
+are retained electronically rather than reproduced in full in the thesis.
 
 \section{Survey Questionnaire}
 \label{sec:app_survey}
@@ -36,10 +37,19 @@ are restricted to the combined steady, peak and burst workloads
 
 \begingroup
 \small
-\begin{longtable}{@{}p{1.6cm}p{1.7cm}p{5.5cm}p{1.1cm}p{1.4cm}p{1.2cm}@{}}
+\begin{longtable}{@{}
+    >{\raggedright\arraybackslash}p{1.6cm}
+    >{\raggedright\arraybackslash}p{1.7cm}
+    >{\raggedright\arraybackslash}p{5.5cm}
+    >{\centering\arraybackslash}p{1.1cm}
+    >{\centering\arraybackslash}p{1.4cm}
+    >{\centering\arraybackslash}p{1.2cm}
+@{}}
 \caption{Full k6 workload protocol recovered from the baseline experiment scripts}\label{tab:app_full_protocol}\\
 \toprule
-Exp. & Pattern & VU profile / stage targets & Dur. & p95 limit (ms) & Fail limit \\
+Exp. & Pattern & VU profile / stage targets & Dur. &
+\shortstack{p95 limit\\(ms)} &
+\shortstack{Fail\\limit} \\
 \midrule
 \endfirsthead
 \multicolumn{6}{c}{\tablename\ \thetable{} -- continued}\\
@@ -152,7 +162,7 @@ Total & 9 & 9 & 9 & 27 \\
 \end{table}
 
 The consolidated run inventory is retained in
-\texttt{final\_experiment\_inventory.csv} within the repeatability
+\nolinkurl{final_experiment_inventory.csv} within the repeatability
 analysis archive. The corresponding individual and aggregate results are
 reported in Section~\ref{sec:ch4_repeatability}. Fresh databases
 initialized with 20 users and 10,000 orders were used for the repeated
@@ -287,26 +297,27 @@ development code, runtime inference integration and evaluation utilities.
 The source code for the experimental framework is maintained in the following GitHub repository:
 
 \begin{description}[style=nextline, leftmargin=1.5em]
-    \item[Repository:] \href{https://github.com/LatencyLabResearch/Research_System_A_B_C}{\texttt{https://github.com/LatencyLabResearch/}\allowbreak\texttt{Research\_System\_A\_B\_C}}
+    \item[Repository:]
+    \url{https://github.com/LatencyLabResearch/Research_System_A_B_C}
 \end{description}
 
-The source repository and the separately retained experimental records
-serve complementary purposes: the source code documents the
-implementation, while the archived measurements and analysis outputs
-document the observed research findings. Large datasets and fitted
-model artifacts are treated as separate research materials unless
-explicitly included in the repository.
+The source repository and archived experimental records serve
+complementary purposes. The repository documents the implementation,
+while the archived measurements and analysis outputs document the
+observed research findings. Large datasets and fitted model artifacts
+are retained as separate research materials unless explicitly included
+in the repository.
 
 \section{User Manual Excerpt}
 \label{sec:app_manual}
 
 \subsection{Getting Started}
 
-The framework is intended for experimental deployment by a researcher
-or developer. Reproduction requires the research source code, the
-documented Docker environment, the common application image, PostgreSQL,
-k6 and, for System C, the matching Python inference environment together
-with the selected fitted model and runtime feature contract.
+The framework is intended for experimental deployment by researchers
+and developers. Reproduction requires the research source code, the
+documented Docker environment, the common application image, PostgreSQL
+and k6. System C additionally requires the matching Python inference
+environment, the selected fitted model and the runtime feature contract.
 
 Before execution, verify the deployed source revision, container
 resource limits, database initialization, gateway connectivity and
