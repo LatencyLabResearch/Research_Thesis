@@ -165,50 +165,180 @@ the final experimental repository before inclusion.
 
 
 \subsection{Data Preparation}
+\label{subsec:app_data_preparation}
 
-The data preparation stage converts the collected request
-observations into validated analytical records and extracts
-the features required by the prediction models.
+The data preparation process transforms raw performance telemetry
+collected from Systems A and B into structured datasets suitable
+for machine learning model development. The implementation uses
+Python, PySpark, and Apache Parquet within a layered
+Bronze--Silver--Gold data engineering architecture.
+
+The Bronze layer preserves the original request observations and
+their associated experiment metadata. The Silver layer performs
+schema standardization, datatype conversion, data cleaning, and
+validation to establish consistent request-level records. The
+Gold layer provides structured analytical datasets for exploratory
+data analysis and machine learning model development.
+
+Both window-level and request-level data representations were
+investigated during the research. The request-level representation
+was selected for the final machine learning implementation because
+the proposed framework requires an estimate of backend response
+latency for an individual incoming request before it is routed
+to a backend application instance.
+
+The request-level dataset incorporates request characteristics,
+system resource measurements, workload information, and historical
+performance indicators. The recorded backend response duration,
+\texttt{response\_time\_ms}, serves as the prediction target.
+Feature selection also considers the availability of input
+variables before request execution to support real-time
+prediction and reduce the risk of data leakage.
+
+The following source code listing presents the implementation
+used to prepare the request-level dataset for machine learning
+model development.
 
 \appsource
-{ml/data_preparation.py}
+{ml/02_ingest.py}
 {language=Python}
-{Request-level data preparation and feature extraction}
+{Raw request-level data ingestion}
+{lst:app_data_ingestion}
+
+\appsource
+{ml/09_silver_preprocess.py}
+{language=Python}
+{Silver-layer preprocessing and feature extraction}
 {lst:app_data_preparation}
 
-
 \subsection{Dataset Partitioning}
+\label{subsec:app_dataset_partitioning}
 
-The partitioning stage separates experiments into training,
-validation, and testing groups. This separation is intended
-to prevent information leakage between experimental runs.
+The dataset partitioning process organizes the prepared
+request-level observations into separate training, validation,
+and test datasets for machine learning model development and
+performance evaluation. Two partitioning strategies were
+investigated to assess predictive performance under different
+experimental conditions.
+
+\begin{itemize}
+
+    \item \textbf{Within-Experiment Partitioning:}
+    Request observations from each experiment are arranged
+    chronologically and divided into training, validation, and
+    test partitions. This strategy evaluates the ability of
+    the prediction models to estimate response latency for
+    subsequent observations within previously observed
+    experimental scenarios.
+
+    \item \textbf{Unseen-Experiment Partitioning:}
+    Complete experiments are assigned to separate training,
+    validation, and test groups. This strategy evaluates the
+    ability of the prediction models to generalize to
+    experimental scenarios that were not included during
+    model training.
+
+\end{itemize}
+
+These partitioning strategies were applied to System A,
+System B, and the combined System A and System B datasets,
+resulting in six experimental configurations: AW, AU, BW,
+BU, CW, and CU.
+
+The partitioning methodology maintains chronological separation
+within experiments and experiment-level separation in the
+unseen-experiment configuration. These arrangements reduce
+the risk of information leakage and provide a structured
+basis for comparing model performance. However, partition
+separation alone does not guarantee the absence of temporal
+feature leakage.
+
+The following source code listing presents the dataset
+partitioning implementation used to prepare the request-level
+training, validation, and test datasets.
 
 \appsource
-{ml/data_partitioning.py}
+{ml/28_create_request_splits.py}
 {language=Python}
-{Within-experiment and unseen-experiment dataset partitioning}
+{Within-experiment and unseen-experiment request-level dataset partitioning}
 {lst:app_partitioning}
 
-
 \subsection{Model Training and Selection}
+\label{subsec:app_model_training_selection}
 
-The model development stage constructs the regression
-pipelines, fits the preprocessing transformations using
-training data, trains candidate models, and performs
-validation-based model selection.
+The model training and selection process develops regression
+models to predict the backend response latency of individual
+web application requests. The prepared request-level datasets
+from Systems A and B, together with their combined datasets,
+provide the basis for model development across the six
+experimental configurations.
+
+Four regression approaches were evaluated: Dummy Regressor,
+Linear Regression, Random Forest, and XGBoost. The Dummy
+Regressor provides a baseline against which the predictive
+performance of the other regression models is assessed.
+
+The model development pipeline incorporates numerical and
+categorical preprocessing transformations. Numerical features
+are processed using median imputation, while categorical
+features are processed using most-frequent imputation followed
+by one-hot encoding. These transformations are fitted using
+the training data and retained within the fitted model pipeline
+for consistent application during evaluation and runtime
+inference.
+
+Successive feature configurations, including \texttt{F1\_v2},
+\texttt{F2\_v2}, \texttt{F3\_v2}, and \texttt{F4\_v2}, were
+investigated to evaluate the influence of different input
+feature combinations on predictive performance. Progressive
+training-size experiments, feature ablation, and
+hyperparameter tuning were also conducted to examine model
+accuracy, feature suitability, and computational efficiency.
+
+Candidate models were evaluated using Mean Absolute Error
+(MAE), Root Mean Squared Error (RMSE), and the coefficient
+of determination ($R^2$). Validation MAE served as the
+primary predictive performance criterion, while high-latency
+prediction error, subgroup performance, and inference
+efficiency were considered during model finalization.
+
+An XGBoost model trained on 100,000 observations from the
+combined unseen-experiment dataset (CU), using the
+\texttt{F3\_v2} configuration with 15 input features, was
+selected for experimental integration into System C.
+The fitted preprocessing pipeline and regression model
+were serialized for runtime inference. The selected candidate
+was designated for experimental use because it did not
+satisfy all comparative acceptance criteria during offline
+finalization.
+
+The following source code listings present the regression
+pipeline construction, candidate model training, evaluation,
+and final model selection procedures used in the research.
 
 \appsource
-{ml/model_training.py}
+{ml/request_ml_utils_v2.py}
 {language=Python}
-{Regression pipeline construction and model training}
+{Regression pipeline construction and preprocessing utilities}
+{lst:app_ml_utils}
+
+\appsource
+{ml/46_train_revised_feature_sets.py}
+{language=Python}
+{Candidate regression model training using revised feature configurations}
 {lst:app_training}
 
 \appsource
-{ml/model_selection.py}
+{ml/68_finalize_ml_candidates.py}
 {language=Python}
 {Candidate model selection and combined-versus-separate model screening}
 {lst:app_selection}
 
+\appsource
+{ml/69_evaluate_and_export_final_models.py}
+{language=Python}
+{Final candidate evaluation and model artifact export}
+{lst:app_model_selection}
 
 % IMPORTANT:
 % The four ML filenames above are destination aliases.

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.20)  22 DEC 2026 00:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.20)  24 DEC 2026 19:11
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -688,11 +688,7 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 ] [2] (frontmatter/acknowledgement.tex [3
 
 
-]) (frontmatter/abstract.tex
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 11.
- (C:\Program Files\MiKTeX\tex/latex/psnfss\ts1ptm.fd
-File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-) [4
+]) (frontmatter/abstract.tex [4
 
 
 ] [5]) (thesis.toc [6
@@ -713,6 +709,10 @@ Overfull \hbox (16.8615pt too wide) in paragraph at lines 8--8
 \openout5 = `thesis.lof'.
 
  [13] (thesis.lot
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 3.
+ (C:\Program Files\MiKTeX\tex/latex/psnfss\ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
 Overfull \hbox (0.60822pt too wide) in paragraph at lines 16--16
  [][] [][]\T1/ptm/m/n/12 (-20) Repeated-trial ex-per-i-men-tal de-sign for se-lected combined-endpoint work- 
  []
@@ -1538,250 +1538,272 @@ File: chapters/chapter04/figures/request_full_correlation_panels.png Graphic fil
 <use chapters/chapter04/figures/request_full_correlation_panels.png>
 Package pdftex.def Info: chapters/chapter04/figures/request_full_correlation_panels.png  used on input line 101.
 (pdftex.def)             Requested size: 391.82393pt x 293.88374pt.
- [64 <./chapters/chapter04/figures/window_correlation_panels.png>] [65 <./chapters/chapter04/figures/request_full_correlation_panels.png>] [66] [67] [68] [69] [70] [71]
+ [64 <./chapters/chapter04/figures/window_correlation_panels.png>] [65 <./chapters/chapter04/figures/request_full_correlation_panels.png>] [66]
+<chapters/chapter04/figures/feature_association_panels.png, id=1647, 997.326pt x 961.191pt>
+File: chapters/chapter04/figures/feature_association_panels.png Graphic file (type png)
+<use chapters/chapter04/figures/feature_association_panels.png>
+Package pdftex.def Info: chapters/chapter04/figures/feature_association_panels.png  used on input line 192.
+(pdftex.def)             Requested size: 391.82393pt x 377.6203pt.
+<chapters/chapter04/figures/mutual_information_panels.png, id=1648, 997.326pt x 780.516pt>
+File: chapters/chapter04/figures/mutual_information_panels.png Graphic file (type png)
+<use chapters/chapter04/figures/mutual_information_panels.png>
+Package pdftex.def Info: chapters/chapter04/figures/mutual_information_panels.png  used on input line 193.
+(pdftex.def)             Requested size: 391.82393pt x 306.63904pt.
+ [67] [68 <./chapters/chapter04/figures/feature_association_panels.png>]
+<chapters/chapter04/figures/initial_full_model_mae.png, id=1660, 867.24pt x 476.982pt>
+File: chapters/chapter04/figures/initial_full_model_mae.png Graphic file (type png)
+<use chapters/chapter04/figures/initial_full_model_mae.png>
+Package pdftex.def Info: chapters/chapter04/figures/initial_full_model_mae.png  used on input line 224.
+(pdftex.def)             Requested size: 391.82393pt x 215.50601pt.
+ [69 <./chapters/chapter04/figures/mutual_information_panels.png>]
+<chapters/chapter04/figures/cu_training_size_mae.png, id=1667, 867.24pt x 476.982pt>
+File: chapters/chapter04/figures/cu_training_size_mae.png Graphic file (type png)
+<use chapters/chapter04/figures/cu_training_size_mae.png>
+Package pdftex.def Info: chapters/chapter04/figures/cu_training_size_mae.png  used on input line 251.
+(pdftex.def)             Requested size: 391.82393pt x 215.50601pt.
+ [70 <./chapters/chapter04/figures/initial_full_model_mae.png>] [71 <./chapters/chapter04/figures/cu_training_size_mae.png>] [72]
 Underfull \hbox (badness 1655) in paragraph at lines 344--345
 []|\T1/ptm/m/n/10.95 (+20) Workload ex-e-cu-tion ob-
  []
 
-<chapters/chapter04/figures/08_prediction_availability.png, id=1674, 568.0422pt x 351.714pt>
+[73]
+<chapters/chapter04/figures/08_prediction_availability.png, id=1691, 568.0422pt x 351.714pt>
 File: chapters/chapter04/figures/08_prediction_availability.png Graphic file (type png)
 <use chapters/chapter04/figures/08_prediction_availability.png>
-Package pdftex.def Info: chapters/chapter04/figures/08_prediction_availability.png  used on input line 384.
+Package pdftex.def Info: chapters/chapter04/figures/08_prediction_availability.png  used on input line 391.
 (pdftex.def)             Requested size: 391.82393pt x 242.60779pt.
-[72] [73 <./chapters/chapter04/figures/08_prediction_availability.png>]
-<chapters/chapter04/figures/09_prediction_errors.png, id=1686, 857.1222pt x 356.532pt>
+ [74 <./chapters/chapter04/figures/08_prediction_availability.png>]
+<chapters/chapter04/figures/09_prediction_errors.png, id=1698, 857.1222pt x 356.532pt>
 File: chapters/chapter04/figures/09_prediction_errors.png Graphic file (type png)
 <use chapters/chapter04/figures/09_prediction_errors.png>
-Package pdftex.def Info: chapters/chapter04/figures/09_prediction_errors.png  used on input line 410.
+Package pdftex.def Info: chapters/chapter04/figures/09_prediction_errors.png  used on input line 425.
 (pdftex.def)             Requested size: 391.82393pt x 162.98938pt.
-<chapters/chapter04/figures/10_r_squared.png, id=1687, 568.2831pt x 351.714pt>
+<chapters/chapter04/figures/10_r_squared.png, id=1699, 568.2831pt x 351.714pt>
 File: chapters/chapter04/figures/10_r_squared.png Graphic file (type png)
 <use chapters/chapter04/figures/10_r_squared.png>
-Package pdftex.def Info: chapters/chapter04/figures/10_r_squared.png  used on input line 411.
+Package pdftex.def Info: chapters/chapter04/figures/10_r_squared.png  used on input line 426.
 (pdftex.def)             Requested size: 391.82393pt x 242.50046pt.
- [74 <./chapters/chapter04/figures/09_prediction_errors.png>]
-<chapters/chapter04/figures/30_predicted_vs_actual_temporal.png, id=1694, 1288.5741pt x 402.0621pt>
+ [75 <./chapters/chapter04/figures/09_prediction_errors.png>]
+<chapters/chapter04/figures/30_predicted_vs_actual_temporal.png, id=1706, 1288.5741pt x 402.0621pt>
 File: chapters/chapter04/figures/30_predicted_vs_actual_temporal.png Graphic file (type png)
 <use chapters/chapter04/figures/30_predicted_vs_actual_temporal.png>
-Package pdftex.def Info: chapters/chapter04/figures/30_predicted_vs_actual_temporal.png  used on input line 421.
+Package pdftex.def Info: chapters/chapter04/figures/30_predicted_vs_actual_temporal.png  used on input line 458.
 (pdftex.def)             Requested size: 391.82393pt x 122.25758pt.
-<chapters/chapter04/figures/31_prediction_matching_temporal.png, id=1695, 1288.5741pt x 367.1316pt>
+<chapters/chapter04/figures/31_prediction_matching_temporal.png, id=1707, 1288.5741pt x 367.1316pt>
 File: chapters/chapter04/figures/31_prediction_matching_temporal.png Graphic file (type png)
 <use chapters/chapter04/figures/31_prediction_matching_temporal.png>
-Package pdftex.def Info: chapters/chapter04/figures/31_prediction_matching_temporal.png  used on input line 422.
+Package pdftex.def Info: chapters/chapter04/figures/31_prediction_matching_temporal.png  used on input line 459.
 (pdftex.def)             Requested size: 391.82393pt x 111.63605pt.
- [75 <./chapters/chapter04/figures/10_r_squared.png>]
-<chapters/chapter04/figures/11_routing_policy.png, id=1704, 640.3122pt x 351.714pt>
+ [76 <./chapters/chapter04/figures/10_r_squared.png> <./chapters/chapter04/figures/30_predicted_vs_actual_temporal.png>]
+<chapters/chapter04/figures/11_routing_policy.png, id=1717, 640.3122pt x 351.714pt>
 File: chapters/chapter04/figures/11_routing_policy.png Graphic file (type png)
 <use chapters/chapter04/figures/11_routing_policy.png>
-Package pdftex.def Info: chapters/chapter04/figures/11_routing_policy.png  used on input line 450.
+Package pdftex.def Info: chapters/chapter04/figures/11_routing_policy.png  used on input line 503.
 (pdftex.def)             Requested size: 391.82393pt x 215.23216pt.
-<chapters/chapter04/figures/12_inference_overhead.png, id=1705, 929.6331pt x 351.714pt>
+<chapters/chapter04/figures/12_inference_overhead.png, id=1718, 929.6331pt x 351.714pt>
 File: chapters/chapter04/figures/12_inference_overhead.png Graphic file (type png)
 <use chapters/chapter04/figures/12_inference_overhead.png>
-Package pdftex.def Info: chapters/chapter04/figures/12_inference_overhead.png  used on input line 451.
+Package pdftex.def Info: chapters/chapter04/figures/12_inference_overhead.png  used on input line 504.
 (pdftex.def)             Requested size: 391.82393pt x 148.23944pt.
- [76 <./chapters/chapter04/figures/30_predicted_vs_actual_temporal.png> <./chapters/chapter04/figures/31_prediction_matching_temporal.png>] [77 <./chapters/chapter04/figures/11_routing_policy.png> <./chapters/chapter04/figures/12_inference_overhead.png>]
-<chapters/chapter04/figures/01_mean_client_latency.png, id=1718, 1146.4431pt x 356.532pt>
+ [77 <./chapters/chapter04/figures/31_prediction_matching_temporal.png>] [78 <./chapters/chapter04/figures/11_routing_policy.png> <./chapters/chapter04/figures/12_inference_overhead.png>]
+<chapters/chapter04/figures/01_mean_client_latency.png, id=1730, 1146.4431pt x 356.532pt>
 File: chapters/chapter04/figures/01_mean_client_latency.png Graphic file (type png)
 <use chapters/chapter04/figures/01_mean_client_latency.png>
-Package pdftex.def Info: chapters/chapter04/figures/01_mean_client_latency.png  used on input line 490.
+Package pdftex.def Info: chapters/chapter04/figures/01_mean_client_latency.png  used on input line 564.
 (pdftex.def)             Requested size: 391.82393pt x 121.85033pt.
-<chapters/chapter04/figures/02_p95_client_latency.png, id=1719, 1146.4431pt x 356.532pt>
+<chapters/chapter04/figures/02_p95_client_latency.png, id=1731, 1146.4431pt x 356.532pt>
 File: chapters/chapter04/figures/02_p95_client_latency.png Graphic file (type png)
 <use chapters/chapter04/figures/02_p95_client_latency.png>
-Package pdftex.def Info: chapters/chapter04/figures/02_p95_client_latency.png  used on input line 491.
+Package pdftex.def Info: chapters/chapter04/figures/02_p95_client_latency.png  used on input line 565.
 (pdftex.def)             Requested size: 391.82393pt x 121.85033pt.
-<chapters/chapter04/figures/05_throughput.png, id=1720, 1146.2022pt x 356.532pt>
+<chapters/chapter04/figures/05_throughput.png, id=1732, 1146.2022pt x 356.532pt>
 File: chapters/chapter04/figures/05_throughput.png Graphic file (type png)
 <use chapters/chapter04/figures/05_throughput.png>
-Package pdftex.def Info: chapters/chapter04/figures/05_throughput.png  used on input line 492.
+Package pdftex.def Info: chapters/chapter04/figures/05_throughput.png  used on input line 566.
 (pdftex.def)             Requested size: 391.82393pt x 121.87753pt.
-<chapters/chapter04/figures/06_http_failure_rate.png, id=1721, 1145.9613pt x 356.532pt>
+<chapters/chapter04/figures/06_http_failure_rate.png, id=1733, 1145.9613pt x 356.532pt>
 File: chapters/chapter04/figures/06_http_failure_rate.png Graphic file (type png)
 <use chapters/chapter04/figures/06_http_failure_rate.png>
-Package pdftex.def Info: chapters/chapter04/figures/06_http_failure_rate.png  used on input line 493.
+Package pdftex.def Info: chapters/chapter04/figures/06_http_failure_rate.png  used on input line 567.
 (pdftex.def)             Requested size: 391.82393pt x 121.90474pt.
- [78] [79 <./chapters/chapter04/figures/01_mean_client_latency.png> <./chapters/chapter04/figures/02_p95_client_latency.png> <./chapters/chapter04/figures/05_throughput.png> <./chapters/chapter04/figures/06_http_failure_rate.png>]
-<chapters/chapter04/figures/03_mean_backend_latency.png, id=1735, 1146.4431pt x 356.532pt>
+ [79] [80 <./chapters/chapter04/figures/01_mean_client_latency.png> <./chapters/chapter04/figures/02_p95_client_latency.png> <./chapters/chapter04/figures/05_throughput.png> <./chapters/chapter04/figures/06_http_failure_rate.png>]
+<chapters/chapter04/figures/03_mean_backend_latency.png, id=1747, 1146.4431pt x 356.532pt>
 File: chapters/chapter04/figures/03_mean_backend_latency.png Graphic file (type png)
 <use chapters/chapter04/figures/03_mean_backend_latency.png>
-Package pdftex.def Info: chapters/chapter04/figures/03_mean_backend_latency.png  used on input line 532.
+Package pdftex.def Info: chapters/chapter04/figures/03_mean_backend_latency.png  used on input line 629.
 (pdftex.def)             Requested size: 391.82393pt x 121.85033pt.
-<chapters/chapter04/figures/04_p99_backend_latency.png, id=1736, 1146.2022pt x 356.532pt>
+<chapters/chapter04/figures/04_p99_backend_latency.png, id=1748, 1146.2022pt x 356.532pt>
 File: chapters/chapter04/figures/04_p99_backend_latency.png Graphic file (type png)
 <use chapters/chapter04/figures/04_p99_backend_latency.png>
-Package pdftex.def Info: chapters/chapter04/figures/04_p99_backend_latency.png  used on input line 533.
+Package pdftex.def Info: chapters/chapter04/figures/04_p99_backend_latency.png  used on input line 630.
 (pdftex.def)             Requested size: 391.82393pt x 121.87753pt.
- [80] [81 <./chapters/chapter04/figures/03_mean_backend_latency.png> <./chapters/chapter04/figures/04_p99_backend_latency.png>]
-<chapters/chapter04/figures/13_autoscaling_exp-19.png, id=1747, 787.5021pt x 353.6412pt>
+ [81]
+<chapters/chapter04/figures/13_autoscaling_exp-19.png, id=1753, 787.5021pt x 353.6412pt>
 File: chapters/chapter04/figures/13_autoscaling_exp-19.png Graphic file (type png)
 <use chapters/chapter04/figures/13_autoscaling_exp-19.png>
-Package pdftex.def Info: chapters/chapter04/figures/13_autoscaling_exp-19.png  used on input line 565.
+Package pdftex.def Info: chapters/chapter04/figures/13_autoscaling_exp-19.png  used on input line 673.
 (pdftex.def)             Requested size: 391.82393pt x 175.95137pt.
-<chapters/chapter04/figures/14_autoscaling_exp-20.png, id=1748, 787.5021pt x 353.6412pt>
+<chapters/chapter04/figures/14_autoscaling_exp-20.png, id=1754, 787.5021pt x 353.6412pt>
 File: chapters/chapter04/figures/14_autoscaling_exp-20.png Graphic file (type png)
 <use chapters/chapter04/figures/14_autoscaling_exp-20.png>
-Package pdftex.def Info: chapters/chapter04/figures/14_autoscaling_exp-20.png  used on input line 566.
+Package pdftex.def Info: chapters/chapter04/figures/14_autoscaling_exp-20.png  used on input line 674.
 (pdftex.def)             Requested size: 391.82393pt x 175.95137pt.
-<chapters/chapter04/figures/15_autoscaling_exp-21.png, id=1749, 787.5021pt x 353.6412pt>
+<chapters/chapter04/figures/15_autoscaling_exp-21.png, id=1755, 787.5021pt x 353.6412pt>
 File: chapters/chapter04/figures/15_autoscaling_exp-21.png Graphic file (type png)
 <use chapters/chapter04/figures/15_autoscaling_exp-21.png>
-Package pdftex.def Info: chapters/chapter04/figures/15_autoscaling_exp-21.png  used on input line 567.
+Package pdftex.def Info: chapters/chapter04/figures/15_autoscaling_exp-21.png  used on input line 675.
 (pdftex.def)             Requested size: 391.82393pt x 175.95137pt.
-<chapters/chapter04/figures/18_pool_instance_seconds.png, id=1750, 640.0713pt x 362.3136pt>
+<chapters/chapter04/figures/18_pool_instance_seconds.png, id=1756, 640.0713pt x 362.3136pt>
 File: chapters/chapter04/figures/18_pool_instance_seconds.png Graphic file (type png)
 <use chapters/chapter04/figures/18_pool_instance_seconds.png>
-Package pdftex.def Info: chapters/chapter04/figures/18_pool_instance_seconds.png  used on input line 568.
+Package pdftex.def Info: chapters/chapter04/figures/18_pool_instance_seconds.png  used on input line 676.
 (pdftex.def)             Requested size: 391.82393pt x 221.79048pt.
-<chapters/chapter04/figures/19_backend_capacity_efficiency.png, id=1751, 640.5531pt x 362.3136pt>
+<chapters/chapter04/figures/19_backend_capacity_efficiency.png, id=1757, 640.5531pt x 362.3136pt>
 File: chapters/chapter04/figures/19_backend_capacity_efficiency.png Graphic file (type png)
 <use chapters/chapter04/figures/19_backend_capacity_efficiency.png>
-Package pdftex.def Info: chapters/chapter04/figures/19_backend_capacity_efficiency.png  used on input line 569.
+Package pdftex.def Info: chapters/chapter04/figures/19_backend_capacity_efficiency.png  used on input line 677.
 (pdftex.def)             Requested size: 391.82393pt x 221.63016pt.
- [82 <./chapters/chapter04/figures/13_autoscaling_exp-19.png>] [83 <./chapters/chapter04/figures/14_autoscaling_exp-20.png> <./chapters/chapter04/figures/15_autoscaling_exp-21.png> <./chapters/chapter04/figures/18_pool_instance_seconds.png>]
-<chapters/chapter04/figures/21_endpoint_p95_latency.png, id=1764, 1293.3921pt x 402.0621pt>
+ [82 <./chapters/chapter04/figures/03_mean_backend_latency.png> <./chapters/chapter04/figures/04_p99_backend_latency.png>] [83 <./chapters/chapter04/figures/13_autoscaling_exp-19.png> <./chapters/chapter04/figures/14_autoscaling_exp-20.png>] [84 <./chapters/chapter04/figures/15_autoscaling_exp-21.png> <./chapters/chapter04/figures/18_pool_instance_seconds.png>] [85 <./chapters/chapter04/figures/19_backend_capacity_efficiency.png>]
+<chapters/chapter04/figures/21_endpoint_p95_latency.png, id=1782, 1293.3921pt x 402.0621pt>
 File: chapters/chapter04/figures/21_endpoint_p95_latency.png Graphic file (type png)
 <use chapters/chapter04/figures/21_endpoint_p95_latency.png>
-Package pdftex.def Info: chapters/chapter04/figures/21_endpoint_p95_latency.png  used on input line 583.
+Package pdftex.def Info: chapters/chapter04/figures/21_endpoint_p95_latency.png  used on input line 715.
 (pdftex.def)             Requested size: 391.82393pt x 121.79747pt.
- [84 <./chapters/chapter04/figures/19_backend_capacity_efficiency.png>]
-<chapters/chapter04/figures/25_complexity_p95_latency.png, id=1770, 1293.3921pt x 402.0621pt>
+<chapters/chapter04/figures/25_complexity_p95_latency.png, id=1783, 1293.3921pt x 402.0621pt>
 File: chapters/chapter04/figures/25_complexity_p95_latency.png Graphic file (type png)
 <use chapters/chapter04/figures/25_complexity_p95_latency.png>
-Package pdftex.def Info: chapters/chapter04/figures/25_complexity_p95_latency.png  used on input line 584.
+Package pdftex.def Info: chapters/chapter04/figures/25_complexity_p95_latency.png  used on input line 716.
 (pdftex.def)             Requested size: 391.82393pt x 121.79747pt.
-<chapters/chapter04/figures/26_complexity_successful_latency.png, id=1771, 1293.3921pt x 402.0621pt>
+<chapters/chapter04/figures/26_complexity_successful_latency.png, id=1784, 1293.3921pt x 402.0621pt>
 File: chapters/chapter04/figures/26_complexity_successful_latency.png Graphic file (type png)
 <use chapters/chapter04/figures/26_complexity_successful_latency.png>
-Package pdftex.def Info: chapters/chapter04/figures/26_complexity_successful_latency.png  used on input line 585.
+Package pdftex.def Info: chapters/chapter04/figures/26_complexity_successful_latency.png  used on input line 717.
 (pdftex.def)             Requested size: 391.82393pt x 121.79747pt.
- [85 <./chapters/chapter04/figures/21_endpoint_p95_latency.png> <./chapters/chapter04/figures/25_complexity_p95_latency.png> <./chapters/chapter04/figures/26_complexity_successful_latency.png>]
-<chapters/chapter04/figures/27_latency_scaling_exp-19.png, id=1780, 856.8813pt x 577.4373pt>
+ [86 <./chapters/chapter04/figures/21_endpoint_p95_latency.png> <./chapters/chapter04/figures/25_complexity_p95_latency.png> <./chapters/chapter04/figures/26_complexity_successful_latency.png>]
+<chapters/chapter04/figures/27_latency_scaling_exp-19.png, id=1792, 856.8813pt x 577.4373pt>
 File: chapters/chapter04/figures/27_latency_scaling_exp-19.png Graphic file (type png)
 <use chapters/chapter04/figures/27_latency_scaling_exp-19.png>
-Package pdftex.def Info: chapters/chapter04/figures/27_latency_scaling_exp-19.png  used on input line 593.
+Package pdftex.def Info: chapters/chapter04/figures/27_latency_scaling_exp-19.png  used on input line 725.
 (pdftex.def)             Requested size: 391.82393pt x 264.0384pt.
-<chapters/chapter04/figures/28_latency_scaling_exp-20.png, id=1781, 856.8813pt x 577.4373pt>
+<chapters/chapter04/figures/28_latency_scaling_exp-20.png, id=1793, 856.8813pt x 577.4373pt>
 File: chapters/chapter04/figures/28_latency_scaling_exp-20.png Graphic file (type png)
 <use chapters/chapter04/figures/28_latency_scaling_exp-20.png>
-Package pdftex.def Info: chapters/chapter04/figures/28_latency_scaling_exp-20.png  used on input line 594.
+Package pdftex.def Info: chapters/chapter04/figures/28_latency_scaling_exp-20.png  used on input line 726.
 (pdftex.def)             Requested size: 391.82393pt x 264.0384pt.
-<chapters/chapter04/figures/29_latency_scaling_exp-21.png, id=1782, 856.8813pt x 577.4373pt>
+<chapters/chapter04/figures/29_latency_scaling_exp-21.png, id=1794, 856.8813pt x 577.4373pt>
 File: chapters/chapter04/figures/29_latency_scaling_exp-21.png Graphic file (type png)
 <use chapters/chapter04/figures/29_latency_scaling_exp-21.png>
-Package pdftex.def Info: chapters/chapter04/figures/29_latency_scaling_exp-21.png  used on input line 595.
+Package pdftex.def Info: chapters/chapter04/figures/29_latency_scaling_exp-21.png  used on input line 727.
 (pdftex.def)             Requested size: 391.82393pt x 264.0384pt.
-<chapters/chapter04/figures/32_backend_failure_temporal.png, id=1783, 1288.5741pt x 367.1316pt>
+<chapters/chapter04/figures/32_backend_failure_temporal.png, id=1795, 1288.5741pt x 367.1316pt>
 File: chapters/chapter04/figures/32_backend_failure_temporal.png Graphic file (type png)
 <use chapters/chapter04/figures/32_backend_failure_temporal.png>
-Package pdftex.def Info: chapters/chapter04/figures/32_backend_failure_temporal.png  used on input line 596.
+Package pdftex.def Info: chapters/chapter04/figures/32_backend_failure_temporal.png  used on input line 728.
 (pdftex.def)             Requested size: 391.82393pt x 111.63605pt.
+ [87 <./chapters/chapter04/figures/27_latency_scaling_exp-19.png>] [88 <./chapters/chapter04/figures/28_latency_scaling_exp-20.png> <./chapters/chapter04/figures/29_latency_scaling_exp-21.png>]
 
+LaTeX Warning: Reference `subsec:steady_replication' on page 89 undefined on input line 739.
 
-LaTeX Warning: Reference `subsec:steady_replication' on page 86 undefined on input line 605.
-
-[86 <./chapters/chapter04/figures/27_latency_scaling_exp-19.png>] [87 <./chapters/chapter04/figures/28_latency_scaling_exp-20.png> <./chapters/chapter04/figures/29_latency_scaling_exp-21.png>] [88 <./chapters/chapter04/figures/32_backend_failure_temporal.png>]
-<chapters/chapter04/figures/R01_r_squared_comparison.png, id=1804, 568.7649pt x 361.8318pt>
+[89 <./chapters/chapter04/figures/32_backend_failure_temporal.png>]
+<chapters/chapter04/figures/R01_r_squared_comparison.png, id=1817, 568.7649pt x 361.8318pt>
 File: chapters/chapter04/figures/R01_r_squared_comparison.png Graphic file (type png)
 <use chapters/chapter04/figures/R01_r_squared_comparison.png>
-Package pdftex.def Info: chapters/chapter04/figures/R01_r_squared_comparison.png  used on input line 673.
+Package pdftex.def Info: chapters/chapter04/figures/R01_r_squared_comparison.png  used on input line 823.
 (pdftex.def)             Requested size: 391.82393pt x 249.27222pt.
-<chapters/chapter04/figures/R02_mae_rmse_comparison.png, id=1805, 568.2831pt x 361.8318pt>
+<chapters/chapter04/figures/R02_mae_rmse_comparison.png, id=1818, 568.2831pt x 361.8318pt>
 File: chapters/chapter04/figures/R02_mae_rmse_comparison.png Graphic file (type png)
 <use chapters/chapter04/figures/R02_mae_rmse_comparison.png>
-Package pdftex.def Info: chapters/chapter04/figures/R02_mae_rmse_comparison.png  used on input line 675.
+Package pdftex.def Info: chapters/chapter04/figures/R02_mae_rmse_comparison.png  used on input line 825.
 (pdftex.def)             Requested size: 391.82393pt x 249.47649pt.
-<chapters/chapter04/figures/R03_actual_predicted_mean.png, id=1808, 568.2831pt x 361.8318pt>
+<chapters/chapter04/figures/R03_actual_predicted_mean.png, id=1821, 568.2831pt x 361.8318pt>
 File: chapters/chapter04/figures/R03_actual_predicted_mean.png Graphic file (type png)
 <use chapters/chapter04/figures/R03_actual_predicted_mean.png>
-Package pdftex.def Info: chapters/chapter04/figures/R03_actual_predicted_mean.png  used on input line 679.
+Package pdftex.def Info: chapters/chapter04/figures/R03_actual_predicted_mean.png  used on input line 829.
 (pdftex.def)             Requested size: 391.82393pt x 249.47649pt.
- [89] [90 <./chapters/chapter04/figures/R01_r_squared_comparison.png> <./chapters/chapter04/figures/R02_mae_rmse_comparison.png>]
-<chapters/chapter04/figures/R04_actual_predicted_std.png, id=1819, 568.2831pt x 361.8318pt>
+<chapters/chapter04/figures/R04_actual_predicted_std.png, id=1822, 568.2831pt x 361.8318pt>
 File: chapters/chapter04/figures/R04_actual_predicted_std.png Graphic file (type png)
 <use chapters/chapter04/figures/R04_actual_predicted_std.png>
-Package pdftex.def Info: chapters/chapter04/figures/R04_actual_predicted_std.png  used on input line 681.
+Package pdftex.def Info: chapters/chapter04/figures/R04_actual_predicted_std.png  used on input line 831.
 (pdftex.def)             Requested size: 391.82393pt x 249.47649pt.
-<chapters/chapter04/figures/R05_mean_prediction_bias.png, id=1820, 568.2831pt x 361.8318pt>
+<chapters/chapter04/figures/R05_mean_prediction_bias.png, id=1823, 568.2831pt x 361.8318pt>
 File: chapters/chapter04/figures/R05_mean_prediction_bias.png Graphic file (type png)
 <use chapters/chapter04/figures/R05_mean_prediction_bias.png>
-Package pdftex.def Info: chapters/chapter04/figures/R05_mean_prediction_bias.png  used on input line 683.
+Package pdftex.def Info: chapters/chapter04/figures/R05_mean_prediction_bias.png  used on input line 833.
 (pdftex.def)             Requested size: 391.82393pt x 249.47649pt.
-<chapters/chapter04/figures/R06_model_vs_baseline_rmse.png, id=1824, 568.2831pt x 361.8318pt>
+ [90] [91 <./chapters/chapter04/figures/R01_r_squared_comparison.png>] [92 <./chapters/chapter04/figures/R02_mae_rmse_comparison.png> <./chapters/chapter04/figures/R03_actual_predicted_mean.png>] [93 <./chapters/chapter04/figures/R04_actual_predicted_std.png> <./chapters/chapter04/figures/R05_mean_prediction_bias.png>]
+<chapters/chapter04/figures/R06_model_vs_baseline_rmse.png, id=1849, 568.2831pt x 361.8318pt>
 File: chapters/chapter04/figures/R06_model_vs_baseline_rmse.png Graphic file (type png)
 <use chapters/chapter04/figures/R06_model_vs_baseline_rmse.png>
-Package pdftex.def Info: chapters/chapter04/figures/R06_model_vs_baseline_rmse.png  used on input line 690.
+Package pdftex.def Info: chapters/chapter04/figures/R06_model_vs_baseline_rmse.png  used on input line 840.
 (pdftex.def)             Requested size: 391.82393pt x 249.47649pt.
- [91 <./chapters/chapter04/figures/R03_actual_predicted_mean.png>] [92 <./chapters/chapter04/figures/R04_actual_predicted_std.png> <./chapters/chapter04/figures/R05_mean_prediction_bias.png>] [93 <./chapters/chapter04/figures/R06_model_vs_baseline_rmse.png>] [94] [95] [96
+ [94 <./chapters/chapter04/figures/R06_model_vs_baseline_rmse.png>] [95] [96] [97
 
 ]
-<chapters/chapter04/figures/repeatability_average_latency.png, id=1863, 822.4326pt x 290.2845pt>
+<chapters/chapter04/figures/repeatability_average_latency.png, id=1877, 822.4326pt x 290.2845pt>
 File: chapters/chapter04/figures/repeatability_average_latency.png Graphic file (type png)
 <use chapters/chapter04/figures/repeatability_average_latency.png>
-Package pdftex.def Info: chapters/chapter04/figures/repeatability_average_latency.png  used on input line 888.
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_average_latency.png  used on input line 1042.
 (pdftex.def)             Requested size: 391.82393pt x 138.2985pt.
-<chapters/chapter04/figures/repeatability_p95_latency.png, id=1864, 822.4326pt x 290.2845pt>
+<chapters/chapter04/figures/repeatability_p95_latency.png, id=1878, 822.4326pt x 290.2845pt>
 File: chapters/chapter04/figures/repeatability_p95_latency.png Graphic file (type png)
 <use chapters/chapter04/figures/repeatability_p95_latency.png>
-Package pdftex.def Info: chapters/chapter04/figures/repeatability_p95_latency.png  used on input line 905.
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_p95_latency.png  used on input line 1059.
 (pdftex.def)             Requested size: 391.82393pt x 138.2985pt.
-<chapters/chapter04/figures/repeatability_throughput.png, id=1865, 822.4326pt x 290.2845pt>
+<chapters/chapter04/figures/repeatability_throughput.png, id=1879, 822.4326pt x 290.2845pt>
 File: chapters/chapter04/figures/repeatability_throughput.png Graphic file (type png)
 <use chapters/chapter04/figures/repeatability_throughput.png>
-Package pdftex.def Info: chapters/chapter04/figures/repeatability_throughput.png  used on input line 922.
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_throughput.png  used on input line 1076.
 (pdftex.def)             Requested size: 391.82393pt x 138.2985pt.
-<chapters/chapter04/figures/repeatability_http_failure_rate.png, id=1866, 822.6735pt x 290.2845pt>
+<chapters/chapter04/figures/repeatability_http_failure_rate.png, id=1880, 822.6735pt x 290.2845pt>
 File: chapters/chapter04/figures/repeatability_http_failure_rate.png Graphic file (type png)
 <use chapters/chapter04/figures/repeatability_http_failure_rate.png>
-Package pdftex.def Info: chapters/chapter04/figures/repeatability_http_failure_rate.png  used on input line 939.
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_http_failure_rate.png  used on input line 1093.
 (pdftex.def)             Requested size: 391.82393pt x 138.25864pt.
- [97] [98] [99 <./chapters/chapter04/figures/repeatability_average_latency.png>] [100 <./chapters/chapter04/figures/repeatability_p95_latency.png> <./chapters/chapter04/figures/repeatability_throughput.png>]
-<chapters/chapter04/figures/repeatability_ml_prediction_errors.png, id=1888, 677.8926pt x 311.9655pt>
+ [98] [99] [100 <./chapters/chapter04/figures/repeatability_average_latency.png>] [101 <./chapters/chapter04/figures/repeatability_p95_latency.png> <./chapters/chapter04/figures/repeatability_throughput.png>]
+<chapters/chapter04/figures/repeatability_ml_prediction_errors.png, id=1901, 677.8926pt x 311.9655pt>
 File: chapters/chapter04/figures/repeatability_ml_prediction_errors.png Graphic file (type png)
 <use chapters/chapter04/figures/repeatability_ml_prediction_errors.png>
-Package pdftex.def Info: chapters/chapter04/figures/repeatability_ml_prediction_errors.png  used on input line 989.
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_ml_prediction_errors.png  used on input line 1143.
 (pdftex.def)             Requested size: 391.82393pt x 180.31653pt.
-<chapters/chapter04/figures/repeatability_ml_r2.png, id=1889, 518.6577pt x 319.6743pt>
+<chapters/chapter04/figures/repeatability_ml_r2.png, id=1902, 518.6577pt x 319.6743pt>
 File: chapters/chapter04/figures/repeatability_ml_r2.png Graphic file (type png)
 <use chapters/chapter04/figures/repeatability_ml_r2.png>
-Package pdftex.def Info: chapters/chapter04/figures/repeatability_ml_r2.png  used on input line 990.
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_ml_r2.png  used on input line 1144.
 (pdftex.def)             Requested size: 391.82393pt x 241.4965pt.
- [101 <./chapters/chapter04/figures/repeatability_http_failure_rate.png>] [102 <./chapters/chapter04/figures/repeatability_ml_prediction_errors.png>]
-<chapters/chapter04/figures/repeatability_prediction_availability.png, id=1901, 518.8986pt x 319.4334pt>
+ [102 <./chapters/chapter04/figures/repeatability_http_failure_rate.png>] [103 <./chapters/chapter04/figures/repeatability_ml_prediction_errors.png>]
+<chapters/chapter04/figures/repeatability_prediction_availability.png, id=1915, 518.8986pt x 319.4334pt>
 File: chapters/chapter04/figures/repeatability_prediction_availability.png Graphic file (type png)
 <use chapters/chapter04/figures/repeatability_prediction_availability.png>
-Package pdftex.def Info: chapters/chapter04/figures/repeatability_prediction_availability.png  used on input line 1038.
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_prediction_availability.png  used on input line 1192.
 (pdftex.def)             Requested size: 391.82393pt x 241.21216pt.
- [103 <./chapters/chapter04/figures/repeatability_ml_r2.png>]
-<chapters/chapter04/figures/repeatability_inference_overhead.png, id=1909, 677.8926pt x 319.1925pt>
+<chapters/chapter04/figures/repeatability_inference_overhead.png, id=1917, 677.8926pt x 319.1925pt>
 File: chapters/chapter04/figures/repeatability_inference_overhead.png Graphic file (type png)
 <use chapters/chapter04/figures/repeatability_inference_overhead.png>
-Package pdftex.def Info: chapters/chapter04/figures/repeatability_inference_overhead.png  used on input line 1058.
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_inference_overhead.png  used on input line 1212.
 (pdftex.def)             Requested size: 391.82393pt x 184.49374pt.
- [104] [105 <./chapters/chapter04/figures/repeatability_prediction_availability.png> <./chapters/chapter04/figures/repeatability_inference_overhead.png>] [106] [107
+ [104 <./chapters/chapter04/figures/repeatability_ml_r2.png>] [105 <./chapters/chapter04/figures/repeatability_prediction_availability.png>] [106 <./chapters/chapter04/figures/repeatability_inference_overhead.png>] [107] [108
 
-] [108] [109] [110]) (chapters/chapter05/chapter05.tex [111] [112]
+] [109] [110] [111]) (chapters/chapter05/chapter05.tex [112] [113]
 Chapter 5.
-[113
+[114
 
-] [114] [115] [116] [117] [118] [119] [120] [121] [122] [123]
-Overfull \hbox (9.59134pt too wide) in paragraph at lines 137--138
+] [115] [116] [117] [118] [119] [120] [121] [122] [123] [124] [125]
+Overfull \hbox (9.59134pt too wide) in paragraph at lines 228--229
 []\T1/ptm/b/n/12 (-20) Backend-specific and uncertainty-aware la-tency pre-dic-tion. \T1/ptm/m/n/12 (-20) Ex-tend the reference-
  []
 
-[124] [125]) [126] (thesis.bbl [127
+[126] [127] [128]) [129] (thesis.bbl [130
 
 
-] [128]) [129] [130
+] [131]) [132] [133
 
 
 ] (appendices/appendixA.tex
 Appendix A.
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 84.
-(appendices/code/common/app/src/middleware/metricsCollector.js [131
+(appendices/code/common/app/src/middleware/metricsCollector.js [134
 
-] [132] [133] [134]) (appendices/code/common/app/src/middleware/requestLogger.js [135] [136]) (appendices/code/system-a/nginx/nginx.conf [137]) (appendices/code/system-b/nginx/nginx.conf [138]) [139] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+] [135] [136] [137]) (appendices/code/common/app/src/middleware/requestLogger.js [138] [139]) (appendices/code/system-a/nginx/nginx.conf [140]) (appendices/code/system-b/nginx/nginx.conf [141]) [142] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 ) (C:\Program Files\MiKTeX\tex/latex/listings\lstlang2.sty
 File: lstlang2.sty 2025/11/14 1.11b listings language file
@@ -1789,9 +1811,9 @@ File: lstlang2.sty 2025/11/14 1.11b listings language file
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 ) (C:\Program Files\MiKTeX\tex/latex/listings\lstlang2.sty
 File: lstlang2.sty 2025/11/14 1.11b listings language file
-) (appendices/code/system-b/nginx/lua/balancer.lua) (appendices/code/common/autoscaler/index.js [140] [141] [142] [143] [144] [145]) [146] [147] (appendices/code/system-c/nginx/lua/features.lua [148] [149]) (appendices/code/system-c/inference/bundle/contract.json [150]) (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+) (appendices/code/system-b/nginx/lua/balancer.lua) (appendices/code/common/autoscaler/index.js [143] [144] [145] [146] [147] [148]) [149] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
-) (appendices/code/system-c/inference/bundle/feature_mapping.py [151] [152] [153] [154] [155]) (appendices/code/system-c/inference/bundle/adapter.py [156] [157] [158] [159] [160] [161] [162] [163] [164] [165] [166] [167] [168] [169] [170] [171] [172] [173] [174]) (appendices/code/system-c/nginx/lua/rpc.lua [175] [176]) [177] (appendices/code/system-c/nginx/lua/access.lua [178] [179] [180] [181] [182]) (appendices/code/system-c/nginx/lua/balancer.lua) (appendices/code/system-c/nginx/lua/trend.lua [183]) (appendices/code/system-c/autoscaler/index.js [184] [185] [186] [187]) (appendices/code/system-c/tools/evaluate_predictions.py [188] [189] [190] [191]) (appendices/code/system-c/tools/analyze_decisions.py [192] [193]) (appendices/code/system-a/docker-compose.yml [194] [195]) (appendices/code/system-b/docker-compose.yml [196] [197] [198]) (appendices/code/system-c/docker-compose.yml [199] [200] [201] [202] [203]) (appendices/code/load-tests/config.js [204]) (appendices/code/load-tests/Exp_19.js [205] [206] [207]) (appendices/code/load-tests/Exp_20.js [208] [209]) (appendices/code/load-tests/Exp_21.js [210] [211] [212]) (appendices/code/common/app/src/database/db.js [213]) (appendices/code/common/app/src/database/init.js [214] [215] [216])) (appendices/appendixB.tex [217]
+) [150] (appendices/code/ml/02_ingest.py [151] [152] [153]) (appendices/code/ml/09_silver_preprocess.py [154] [155] [156] [157] [158] [159]) [160] (appendices/code/ml/28_create_request_splits.py [161] [162] [163] [164] [165] [166] [167] [168] [169]) [170] [171] (appendices/code/system-c/nginx/lua/features.lua [172] [173]) (appendices/code/system-c/inference/bundle/contract.json [174]) (appendices/code/system-c/inference/bundle/feature_mapping.py [175] [176] [177] [178]) (appendices/code/system-c/inference/bundle/adapter.py [179] [180] [181] [182] [183] [184] [185] [186] [187] [188] [189] [190] [191] [192] [193] [194] [195] [196] [197] [198]) (appendices/code/system-c/inference/app.py [199] [200] [201] [202] [203] [204] [205] [206] [207] [208] [209] [210] [211] [212] [213]) [214] (appendices/code/system-c/nginx/lua/rpc.lua [215] [216]) (appendices/code/system-c/nginx/lua/access.lua [217] [218] [219] [220] [221]) (appendices/code/system-c/nginx/lua/balancer.lua [222]) (appendices/code/system-c/nginx/lua/trend.lua) (appendices/code/system-c/autoscaler/index.js [223] [224] [225] [226]) [227] (appendices/code/system-c/tools/evaluate_predictions.py [228] [229] [230]) (appendices/code/system-c/tools/analyze_decisions.py [231] [232]) [233] (appendices/code/system-a/docker-compose.yml [234] [235]) (appendices/code/system-b/docker-compose.yml [236] [237] [238]) (appendices/code/system-c/docker-compose.yml [239] [240] [241] [242]) [243] (appendices/code/load-tests/config.js [244]) (appendices/code/load-tests/Exp_19.js [245] [246]) (appendices/code/load-tests/Exp_20.js [247] [248] [249]) (appendices/code/load-tests/Exp_21.js [250] [251]) [252] (appendices/code/common/app/src/database/db.js) (appendices/code/common/app/src/database/init.js [253] [254] [255] [256])) (appendices/appendixB.tex [257]
 Appendix B.
 
 Underfull \hbox (badness 10000) in paragraph at lines 25--26
@@ -1808,38 +1830,33 @@ Underfull \hbox (badness 10000) in paragraph at lines 60--60
 []|\T1/ptm/m/n/10.95 (+20) Mixed
  []
 
-[218
+[258
 
-] [219] [220]
-Overfull \hbox (21.69778pt too wide) in paragraph at lines 136--137
+] [259] [260]
+Overfull \hbox (21.69778pt too wide) in paragraph at lines 177--184
 []\T1/ptm/b/n/12 (-20) Exploratory data anal-y-sis: \T1/pcr/m/n/12 eda(1).zip\T1/ptm/m/n/12 (-20) , \T1/pcr/m/n/12 re-quest_level_phase2(1).zip\T1/ptm/m/n/12 (-20) ,
  []
 
 
-Overfull \hbox (89.14836pt too wide) in paragraph at lines 136--137
-\T1/pcr/m/n/12 fea-ture_dependency_analysis.zip \T1/ptm/m/n/12 (-20) and \T1/pcr/m/n/12 fea-ture_association_analysis.zip\T1/ptm/m/n/12 (-20) . 
+Overfull \hbox (89.14836pt too wide) in paragraph at lines 177--184
+\T1/pcr/m/n/12 fea-ture_dependency_analysis.zip \T1/ptm/m/n/12 (-20) and \T1/pcr/m/n/12 fea-ture_association_analysis.zip\T1/ptm/m/n/12 (-20) .
  []
 
 
-Overfull \hbox (18.34221pt too wide) in paragraph at lines 137--138
-[]\T1/ptm/b/n/12 (-20) Initial ma-chine learn-ing com-par-i-son: \T1/pcr/m/n/12 ML_Scenario_Comparison(1).xlsx\T1/ptm/m/n/12 (-20) ,
+Overfull \hbox (17.7422pt too wide) in paragraph at lines 185--189
+[]\T1/ptm/b/n/12 (-20) Initial ma-chine learn-ing com-par-i-son: \T1/pcr/m/n/12 ML_Scenario_Comparison(1).xlsx\T1/ptm/m/n/12 (-20) .
  []
 
 
-Overfull \hbox (16.69522pt too wide) in paragraph at lines 138--139
-[]\T1/ptm/b/n/12 (-20) Frozen model ev-i-dence: \T1/pcr/m/n/12 fi-nal_ml_68_69_results.zip\T1/ptm/m/n/12 (-20) , con-tain-ing training-
- []
-
-
-Overfull \hbox (37.43878pt too wide) in paragraph at lines 139--140
+Overfull \hbox (37.43878pt too wide) in paragraph at lines 196--201
 []\T1/ptm/b/n/12 (-20) Final op-er-a-tional com-par-i-son: \T1/pcr/m/n/12 final_research_comparison_v2_20261219-
  []
 
-[221] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+[261] [262] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 ) (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
-) [222]) [223] (thesis.aux)
+)) [263] (thesis.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-26>
@@ -1852,17 +1869,17 @@ Package rerunfilecheck Info: File `thesis.out' has not changed.
 (rerunfilecheck)             Checksum: BD5CE811BFBF4C7B3CFE15538F9873AB;34560.
  ) 
 Here is how much of TeX's memory you used:
- 27173 strings out of 467231
- 462834 string characters out of 5410946
- 1855244 words of memory out of 5000000
- 51994 multiletter control sequences out of 15000+600000
- 695483 words of font info for 362 fonts, out of 8000000 for 9000
+ 28990 strings out of 467231
+ 498262 string characters out of 5410946
+ 1858471 words of memory out of 5000000
+ 52286 multiletter control sequences out of 15000+600000
+ 695290 words of font info for 359 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 89i,12n,93p,1830b,2535s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 89i,12n,93p,1867b,2506s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on thesis.pdf (241 pages, 14634970 bytes).
+Output written on thesis.pdf (281 pages, 19149407 bytes).
 PDF statistics:
- 6474 PDF objects out of 7423 (max. 8388607)
- 3814 named destinations out of 4296 (max. 500000)
- 67129 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 8426 PDF objects out of 8907 (max. 8388607)
+ 5327 named destinations out of 6186 (max. 500000)
+ 67149 words of extra memory for PDF output out of 74296 (max. 10000000)
 

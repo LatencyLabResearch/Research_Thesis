@@ -280,11 +280,6 @@ INPUT .\frontmatter\abstract.tex
 INPUT .\frontmatter\abstract.tex
 INPUT .\frontmatter\abstract.tex
 INPUT frontmatter\abstract.tex
-INPUT C:\Program Files\MiKTeX\tex\latex\psnfss\ts1ptm.fd
-INPUT C:\Program Files\MiKTeX\tex\latex\psnfss\ts1ptm.fd
-INPUT C:\Program Files\MiKTeX\tex\latex\psnfss\ts1ptm.fd
-INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8c.tfm
-INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmr8c.vf
 INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmb8t.vf
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb8r.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8t.tfm
@@ -302,6 +297,11 @@ OUTPUT thesis.lof
 INPUT .\thesis.lot
 INPUT .\thesis.lot
 INPUT thesis.lot
+INPUT C:\Program Files\MiKTeX\tex\latex\psnfss\ts1ptm.fd
+INPUT C:\Program Files\MiKTeX\tex\latex\psnfss\ts1ptm.fd
+INPUT C:\Program Files\MiKTeX\tex\latex\psnfss\ts1ptm.fd
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8c.tfm
+INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmr8c.vf
 OUTPUT thesis.lot
 INPUT .\frontmatter\abbreviations.tex
 INPUT .\frontmatter\abbreviations.tex
@@ -462,6 +462,30 @@ INPUT .\chapters\chapter04\figures\request_full_correlation_panels.png
 INPUT .\chapters\chapter04\figures\request_full_correlation_panels.png
 INPUT .\chapters\chapter04\figures\request_full_correlation_panels.png
 INPUT .\chapters\chapter04\figures\request_full_correlation_panels.png
+INPUT .\chapters\chapter04\figures\feature_association_panels.png
+INPUT .\chapters\chapter04\figures\feature_association_panels.png
+INPUT .\chapters\chapter04\figures\feature_association_panels.png
+INPUT .\chapters\chapter04\figures\feature_association_panels.png
+INPUT .\chapters\chapter04\figures\feature_association_panels.png
+INPUT .\chapters\chapter04\figures\feature_association_panels.png
+INPUT .\chapters\chapter04\figures\mutual_information_panels.png
+INPUT .\chapters\chapter04\figures\mutual_information_panels.png
+INPUT .\chapters\chapter04\figures\mutual_information_panels.png
+INPUT .\chapters\chapter04\figures\mutual_information_panels.png
+INPUT .\chapters\chapter04\figures\mutual_information_panels.png
+INPUT .\chapters\chapter04\figures\mutual_information_panels.png
+INPUT .\chapters\chapter04\figures\initial_full_model_mae.png
+INPUT .\chapters\chapter04\figures\initial_full_model_mae.png
+INPUT .\chapters\chapter04\figures\initial_full_model_mae.png
+INPUT .\chapters\chapter04\figures\initial_full_model_mae.png
+INPUT .\chapters\chapter04\figures\initial_full_model_mae.png
+INPUT .\chapters\chapter04\figures\initial_full_model_mae.png
+INPUT .\chapters\chapter04\figures\cu_training_size_mae.png
+INPUT .\chapters\chapter04\figures\cu_training_size_mae.png
+INPUT .\chapters\chapter04\figures\cu_training_size_mae.png
+INPUT .\chapters\chapter04\figures\cu_training_size_mae.png
+INPUT .\chapters\chapter04\figures\cu_training_size_mae.png
+INPUT .\chapters\chapter04\figures\cu_training_size_mae.png
 INPUT .\chapters\chapter04\figures\08_prediction_availability.png
 INPUT .\chapters\chapter04\figures\08_prediction_availability.png
 INPUT .\chapters\chapter04\figures\08_prediction_availability.png
@@ -748,6 +772,18 @@ INPUT appendices\code\system-b\nginx\lua\balancer.lua
 INPUT .\appendices\code\common\autoscaler\index.js
 INPUT .\appendices\code\common\autoscaler\index.js
 INPUT appendices\code\common\autoscaler\index.js
+INPUT .\appendices\code\ml\02_ingest.py
+INPUT .\appendices\code\ml\02_ingest.py
+INPUT C:\Program Files\MiKTeX\tex\latex\listings\lstlang1.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\listings\lstlang1.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\listings\lstlang1.sty
+INPUT appendices\code\ml\02_ingest.py
+INPUT .\appendices\code\ml\09_silver_preprocess.py
+INPUT .\appendices\code\ml\09_silver_preprocess.py
+INPUT appendices\code\ml\09_silver_preprocess.py
+INPUT .\appendices\code\ml\28_create_request_splits.py
+INPUT .\appendices\code\ml\28_create_request_splits.py
+INPUT appendices\code\ml\28_create_request_splits.py
 INPUT .\appendices\code\system-c\nginx\lua\features.lua
 INPUT .\appendices\code\system-c\nginx\lua\features.lua
 INPUT appendices\code\system-c\nginx\lua\features.lua
@@ -756,13 +792,13 @@ INPUT .\appendices\code\system-c\inference\bundle\contract.json
 INPUT appendices\code\system-c\inference\bundle\contract.json
 INPUT .\appendices\code\system-c\inference\bundle\feature_mapping.py
 INPUT .\appendices\code\system-c\inference\bundle\feature_mapping.py
-INPUT C:\Program Files\MiKTeX\tex\latex\listings\lstlang1.sty
-INPUT C:\Program Files\MiKTeX\tex\latex\listings\lstlang1.sty
-INPUT C:\Program Files\MiKTeX\tex\latex\listings\lstlang1.sty
 INPUT appendices\code\system-c\inference\bundle\feature_mapping.py
 INPUT .\appendices\code\system-c\inference\bundle\adapter.py
 INPUT .\appendices\code\system-c\inference\bundle\adapter.py
 INPUT appendices\code\system-c\inference\bundle\adapter.py
+INPUT .\appendices\code\system-c\inference\app.py
+INPUT .\appendices\code\system-c\inference\app.py
+INPUT appendices\code\system-c\inference\app.py
 INPUT .\appendices\code\system-c\nginx\lua\rpc.lua
 INPUT .\appendices\code\system-c\nginx\lua\rpc.lua
 INPUT appendices\code\system-c\nginx\lua\rpc.lua
