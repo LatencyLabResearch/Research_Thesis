@@ -1679,4 +1679,93 @@ Package pdftex.def Info: chapters/chapter04/figures/repeatability_http_failure_r
 File: chapters/chapter04/figures/repeatability_ml_prediction_errors.png Graphic file (type png)
 <use chapters/chapter04/figures/repeatability_ml_prediction_errors.png>
 Package pdftex.def Info: chapters/chapter04/figures/repeatability_ml_prediction_errors.png  used on input line 1137.
-(pdftex.def)             Requested size:
+(pdftex.def)             Requested size: 391.82393pt x 180.31653pt.
+<chapters/chapter04/figures/repeatability_ml_r2.png, id=1913, 518.6577pt x 319.6743pt>
+File: chapters/chapter04/figures/repeatability_ml_r2.png Graphic file (type png)
+<use chapters/chapter04/figures/repeatability_ml_r2.png>
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_ml_r2.png  used on input line 1138.
+(pdftex.def)             Requested size: 391.82393pt x 241.4965pt.
+ [101 <./chapters/chapter04/figures/repeatability_http_failure_rate.png>] [102 <./chapters/chapter04/figures/repeatability_ml_prediction_errors.png>]
+<chapters/chapter04/figures/repeatability_prediction_availability.png, id=1926, 518.8986pt x 319.4334pt>
+File: chapters/chapter04/figures/repeatability_prediction_availability.png Graphic file (type png)
+<use chapters/chapter04/figures/repeatability_prediction_availability.png>
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_prediction_availability.png  used on input line 1186.
+(pdftex.def)             Requested size: 391.82393pt x 241.21216pt.
+<chapters/chapter04/figures/repeatability_inference_overhead.png, id=1928, 677.8926pt x 319.1925pt>
+File: chapters/chapter04/figures/repeatability_inference_overhead.png Graphic file (type png)
+<use chapters/chapter04/figures/repeatability_inference_overhead.png>
+Package pdftex.def Info: chapters/chapter04/figures/repeatability_inference_overhead.png  used on input line 1206.
+(pdftex.def)             Requested size: 391.82393pt x 184.49374pt.
+ [103 <./chapters/chapter04/figures/repeatability_ml_r2.png>] [104 <./chapters/chapter04/figures/repeatability_prediction_availability.png>] [105 <./chapters/chapter04/figures/repeatability_inference_overhead.png>] [106] [107
+
+] [108] [109] [110] [111]) (chapters/chapter05/chapter05.tex
+Overfull \hbox (6.5265pt too wide) in paragraph at lines 1294--7
+[]\T1/ptm/m/n/12 (-20) These de-scrip-tive re-sults iden-tify the con-di-tions and con-straints un-der which prediction-
+ []
+
+[112]
+Chapter 5.
+[113
+
+] [114]
+Overfull \hbox (3.14174pt too wide) in paragraph at lines 55--56
+[]\T1/ptm/b/n/12 (-20) Prediction-assisted per-for-mance man-age-ment demon-strated workload-specific
+ []
+
+[115] [116] [117] [118] [119] [120] [121] [122]
+Overfull \hbox (9.59134pt too wide) in paragraph at lines 269--271
+[]\T1/ptm/b/n/12 (-20) Backend-specific and uncertainty-aware la-tency pre-dic-tion. \T1/ptm/m/n/12 (-20) Ex-tend the reference-
+ []
+
+[123] [124]) [125] (thesis.bbl [126
+
+
+] [127]) [128] [129
+
+
+] (appendices/appendixA.tex
+Appendix A.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 84.
+(appendices/code/common/app/src/middleware/metricsCollector.js [130
+
+] [131] [132] [133]) (appendices/code/common/app/src/middleware/requestLogger.js [134] [135]) (appendices/code/system-a/nginx/nginx.conf [136]) (appendices/code/system-b/nginx/nginx.conf [137]) [138] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (C:\Program Files\MiKTeX\tex/latex/listings\lstlang2.sty
+File: lstlang2.sty 2025/11/14 1.11b listings language file
+) (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (C:\Program Files\MiKTeX\tex/latex/listings\lstlang2.sty
+File: lstlang2.sty 2025/11/14 1.11b listings language file
+) (appendices/code/system-b/nginx/lua/balancer.lua) (appendices/code/common/autoscaler/index.js [139] [140] [141] [142] [143] [144]) [145] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) [146] (appendices/code/ml/02_ingest.py [147] [148] [149]) (appendices/code/ml/09_silver_preprocess.py [150] [151] [152] [153] [154] [155]) [156] (appendices/code/ml/28_create_request_splits.py [157] [158] [159] [160] [161] [162] [163] [164] [165]) [166] (appendices/code/ml/request_ml_utils_v2.py [167] [168] [169] [170] [171] [172] [173] [174] [175] [176] [177] [178] [179] [180]) (appendices/code/ml/46_train_revised_feature_sets.py [181] [182] [183] [184] [185] [186] [187] [188] [189] [190] [191] [192] [193]) (appendices/code/ml/68_finalize_ml_candidates.py [194] [195] [196] [197] [198] [199] [200] [201] [202] [203] [204] [205] [206] [207] [208] [209] [210] [211] [212] [213] [214]) (appendices/code/ml/69_evaluate_and_export_final_models.py [215] [216] [217] [218] [219] [220] [221] [222] [223] [224] [225] [226] [227] [228] [229]) [230] (appendices/code/system-c/nginx/lua/features.lua [231]) (appendices/code/system-c/inference/bundle/contract.json [232] [233]) (appendices/code/system-c/inference/bundle/feature_mapping.py [234] [235] [236] [237]) (appendices/code/system-c/inference/bundle/adapter.py [238] [239] [240] [241] [242] [243] [244] [245] [246] [247] [248] [249] [250] [251] [252] [253] [254] [255] [256]) [257] (appendices/code/system-c/inference/app.py [258] [259] [260] [261] [262] [263] [264] [265] [266] [267] [268] [269] [270] [271] [272]) (appendices/code/system-c/nginx/lua/rpc.lua [273] [274] [275]) (appendices/code/system-c/nginx/lua/access.lua [276] [277] [278] [279] [280]) (appendices/code/system-c/nginx/lua/balancer.lua) (appendices/code/system-c/nginx/lua/trend.lua [281]) (appendices/code/system-c/autoscaler/index.js [282] [283] [284] [285]) [286] (appendices/code/system-c/tools/evaluate_predictions.py [287] [288] [289]) (appendices/code/system-c/tools/analyze_decisions.py [290] [291]) [292] (appendices/code/system-a/docker-compose.yml [293]) [294] (appendices/code/system-b/docker-compose.yml [295] [296] [297]) (appendices/code/system-c/docker-compose.yml [298] [299] [300] [301]) [302] (appendices/code/load-tests/config.js) [303] (appendices/code/load-tests/Exp_19.js [304] [305]) (appendices/code/load-tests/Exp_20.js [306] [307]) [308] (appendices/code/load-tests/Exp_21.js [309] [310]) (appendices/code/common/app/src/database/db.js [311]) (appendices/code/common/app/src/database/init.js [312] [313] [314])) (appendices/appendixB.tex [315]
+Appendix B.
+[316
+
+] [317] [318] [319] [320] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) [321]) [322] (thesis.aux)
+ ***********
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-26>
+ ***********
+Package rerunfilecheck Info: File `thesis.out' has not changed.
+(rerunfilecheck)             Checksum: 6601BD3246CF6E4A88BF217C7551799B;35611.
+ ) 
+Here is how much of TeX's memory you used:
+ 32261 strings out of 467231
+ 561989 string characters out of 5410946
+ 1852800 words of memory out of 5000000
+ 52513 multiletter control sequences out of 15000+600000
+ 694786 words of font info for 358 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 89i,12n,93p,1345b,2514s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on thesis.pdf (341 pages, 19750296 bytes).
+PDF statistics:
+ 12275 PDF objects out of 12825 (max. 8388607)
+ 8356 named destinations out of 8907 (max. 500000)
+ 65133 words of extra memory for PDF output out of 74296 (max. 10000000)
+
