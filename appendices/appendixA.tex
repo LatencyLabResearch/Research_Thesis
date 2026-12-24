@@ -1,701 +1,136 @@
-
-%% ============================================================================
 %% appendices/appendixA.tex
-%% Appendix A - Source Code
-%%
-%% IMPORTANT:
-%% - Include only source files from the verified experimental revision.
-%% - Language definitions are maintained centrally in uokthesis.cls.
-%% - Source files are stored under appendices/code/.
-%% - Replace destination aliases with verified repository paths.
-%% ============================================================================
 
 \chapter{Source Code}
 \label{app:code}
 
-This appendix presents the principal implementation components of the
-experimental framework described in Chapter~\ref{chap:methodology}.
-The selected source listings document the implementation of the
-experimental systems, data collection mechanisms, machine learning
-pipeline, prediction-assisted routing, resource management, and
-runtime evaluation.
+The source code developed for this research comprises the
+experimental web application, baseline system configurations,
+data engineering and machine learning pipeline, and the
+prediction-assisted framework implemented in System C.
 
-The listings are intended to support reproducibility by illustrating
-how the implemented components interact with the experimental
-measurements and evaluation procedures.
+The research source code is available through the following
+GitHub repository:
 
-Only source files corresponding to the verified experimental
-implementation should be included. Complete repository files,
-including supporting dependencies, auxiliary utilities, and the
-remaining workload scripts, should be retained with the electronic
-project submission. The listings must correspond to the versions
-used to produce the results reported in this thesis.
+\begin{description}[style=nextline, leftmargin=1.5em]
+    \item[Repository:]
+    \url{https://github.com/LatencyLabResearch/Research_System_A_B_C}
+\end{description}
 
-% ============================================================================
-% SOURCE LISTING HELPER
-% ============================================================================
+The principal implementation components outlined below support
+the methodology described in Chapter~\ref{chap:methodology}.
+The experimental workload protocol, archived research materials
+and reproduction procedure are documented in
+Appendix~\ref{app:supplementary}.
 
-% Usage:
-% \appsource{filename}{listing options}{caption}{label}
-
-% The helper checks whether the source file exists before including it.
-% Missing files are reported during drafting and must be resolved
-% before final submission.
-
-\newcommand{\appsource}[4]{%
-    \IfFileExists{appendices/code/#1}{%
-        \lstinputlisting[
-            #2,
-            caption={#3},
-            label={#4}
-        ]{appendices/code/#1}%
-    }{%
-        \par\noindent
-        \textbf{Source listing to insert:} #3.\par
-        \noindent
-        \texttt{\detokenize{appendices/code/#1}}\par
-    }%
-}
-
-% ============================================================================
-% A.1 BASELINE APPLICATION AND TELEMETRY
-% ============================================================================
-
-\section{Baseline Application, Telemetry and Load Management}
+\section{Baseline Application and Telemetry}
 \label{sec:app_middleware}
 
-The shared application implements six API endpoints representing
-light, moderate, and heavy request-processing characteristics.
-The application middleware collects request-level metadata and
-system observations at the request boundary.
-
-The completed-request logging mechanism records the actual
-response time after request execution. This distinction between
-pre-execution observations and post-execution measurements is
-fundamental to the latency prediction task.
-
-The following listings document the shared application telemetry
-collection and request logging mechanisms.
-
-\appsource
-{common/app/src/middleware/metricsCollector.js}
-{language=JavaScript}
-{Request-level metrics collection and response-time measurement}
-{lst:app_middleware_collector}
-
-\appsource
-{common/app/src/middleware/requestLogger.js}
-{language=JavaScript}
-{Per-instance request telemetry logging}
-{lst:app_middleware_logger}
-
-
-% ============================================================================
-% A.2 BASELINE GATEWAYS AND AUTOSCALING
-% ============================================================================
+The common web application implements six API endpoints with
+different request-processing characteristics. Its middleware
+collects request-level metadata and system observations, while
+completed-request logging records the measured backend response
+time. These components provide the telemetry used in the
+performance analysis and model development.
 
 \section{Baseline Gateway and Resource Management Implementations}
 \label{sec:app_baselines}
 
-System A distributes incoming requests across a fixed backend
-pool using Nginx. Its gateway configuration represents the
-static round-robin baseline.
-
-System B uses a dynamically maintained backend pool and a
-CPU-threshold-based reactive autoscaling controller. The gateway
-configuration and Lua balancing implementation document the
-dynamic backend selection mechanism, while the autoscaling
-controller implements the resource-management policy.
-
-The following listings present the principal implementation
-components of the two baseline systems.
-
-\subsection{System A: Static Load Balancing}
-
-\appsource
-{system-a/nginx/nginx.conf}
-{language=Nginx}
-{Static Nginx gateway configuration}
-{lst:app_static_gateway}
-
-
-\subsection{System B: Dynamic Load Balancing}
-
-\appsource
-{system-b/nginx/nginx.conf}
-{language=Nginx}
-{Dynamic gateway configuration for the reactive baseline}
-{lst:app_dynamic_gateway}
-
-\appsource
-{system-b/nginx/lua/balancer.lua}
-{language={[5.1]Lua}}
-{System B round-robin backend selection}
-{lst:app_balancer}
-
-\appsource
-{common/autoscaler/index.js}
-{language=JavaScript}
-{Reactive CPU-threshold-based autoscaling controller}
-{lst:app_autoscaler}
-
-
-% ============================================================================
-% A.3 DATA ENGINEERING AND MACHINE LEARNING
-% ============================================================================
+System A uses an Nginx gateway configured for static round-robin
+routing across three fixed backend instances. System B uses
+OpenResty and Lua for round-robin routing across a dynamically
+maintained backend pool, with a CPU-based reactive autoscaling
+controller. These configurations provide the baseline implementations
+for comparison with System C.
 
 \section{Data Engineering and Machine Learning Implementation}
 \label{sec:app_ml}
 
-The data engineering pipeline transforms the collected
-per-instance request logs into structured analytical datasets.
-The request-level representation is used for the final
-regression development, while the window-level representation
-supports the exploratory analysis and earlier experimental
-comparisons.
-
-The model development process includes data validation,
-experiment-disjoint partitioning, pre-execution feature
-selection, preprocessing, candidate model training, model
-selection, and offline evaluation.
-
-The following listings identify the principal scripts associated
-with these stages. Their filenames must be verified against
-the final experimental repository before inclusion.
-
-
 \subsection{Data Preparation}
 \label{subsec:app_data_preparation}
 
-The data preparation process transforms raw performance telemetry
-collected from Systems A and B into structured datasets suitable
-for machine learning model development. The implementation uses
-Python, PySpark, and Apache Parquet within a layered
-Bronze--Silver--Gold data engineering architecture.
-
-The Bronze layer preserves the original request observations and
-their associated experiment metadata. The Silver layer performs
-schema standardization, datatype conversion, data cleaning, and
-validation to establish consistent request-level records. The
-Gold layer provides structured analytical datasets for exploratory
-data analysis and machine learning model development.
-
-Both window-level and request-level data representations were
-investigated during the research. The request-level representation
-was selected for the final machine learning implementation because
-the proposed framework requires an estimate of backend response
-latency for an individual incoming request before it is routed
-to a backend application instance.
-
-The request-level dataset incorporates request characteristics,
-system resource measurements, workload information, and historical
-performance indicators. The recorded backend response duration,
-\texttt{response\_time\_ms}, serves as the prediction target.
-Feature selection also considers the availability of input
-variables before request execution to support real-time
-prediction and reduce the risk of data leakage.
-
-The following source code listing presents the implementation
-used to prepare the request-level dataset for machine learning
-model development.
-
-\appsource
-{ml/02_ingest.py}
-{language=Python}
-{Raw request-level data ingestion}
-{lst:app_data_ingestion}
-
-\appsource
-{ml/09_silver_preprocess.py}
-{language=Python}
-{Silver-layer preprocessing and feature extraction}
-{lst:app_data_preparation}
+The Python and PySpark data engineering scripts implement the
+Bronze--Silver--Gold pipeline using Apache Parquet. They support
+ingestion, preprocessing, validation and preparation of the
+window-level and request-level datasets from Systems A and B.
+The request-level datasets support the final latency prediction
+model.
 
 \subsection{Dataset Partitioning}
 \label{subsec:app_dataset_partitioning}
 
-The dataset partitioning process organizes the prepared
-request-level observations into separate training, validation,
-and test datasets for machine learning model development and
-performance evaluation. Two partitioning strategies were
-investigated to assess predictive performance under different
-experimental conditions.
-
-\begin{itemize}
-
-    \item \textbf{Within-Experiment Partitioning:}
-    Request observations from each experiment are arranged
-    chronologically and divided into training, validation, and
-    test partitions. This strategy evaluates the ability of
-    the prediction models to estimate response latency for
-    subsequent observations within previously observed
-    experimental scenarios.
-
-    \item \textbf{Unseen-Experiment Partitioning:}
-    Complete experiments are assigned to separate training,
-    validation, and test groups. This strategy evaluates the
-    ability of the prediction models to generalize to
-    experimental scenarios that were not included during
-    model training.
-
-\end{itemize}
-
-These partitioning strategies were applied to System A,
-System B, and the combined System A and System B datasets,
-resulting in six experimental configurations: AW, AU, BW,
-BU, CW, and CU.
-
-The partitioning methodology maintains chronological separation
-within experiments and experiment-level separation in the
-unseen-experiment configuration. These arrangements reduce
-the risk of information leakage and provide a structured
-basis for comparing model performance. However, partition
-separation alone does not guarantee the absence of temporal
-feature leakage.
-
-The following source code listing presents the dataset
-partitioning implementation used to prepare the request-level
-training, validation, and test datasets.
-
-\appsource
-{ml/28_create_request_splits.py}
-{language=Python}
-{Within-experiment and unseen-experiment request-level dataset partitioning}
-{lst:app_partitioning}
+The partitioning scripts implement the within-experiment and
+unseen-experiment strategies for the individual and combined
+baseline datasets. These strategies establish the training,
+validation, and test partitions for the six model development
+configurations: AW, AU, BW, BU, CW, and CU.
 
 \subsection{Model Training and Selection}
 \label{subsec:app_model_training_selection}
 
-The model training and selection process develops regression
-models to predict the backend response latency of individual
-web application requests. The prepared request-level datasets
-from Systems A and B, together with their combined datasets,
-provide the basis for model development across the six
-experimental configurations.
+The model development scripts implement feature preparation,
+numerical and categorical preprocessing, training of candidate
+regression models, and comparative evaluation. They also support
+feature-set analysis, training-size experiments, feature ablation,
+hyperparameter tuning, and model artifact export.
 
-Four regression approaches were evaluated: Dummy Regressor,
-Linear Regression, Random Forest, and XGBoost. The Dummy
-Regressor provides a baseline against which the predictive
-performance of the other regression models is assessed.
-
-The model development pipeline incorporates numerical and
-categorical preprocessing transformations. Numerical features
-are processed using median imputation, while categorical
-features are processed using most-frequent imputation followed
-by one-hot encoding. These transformations are fitted using
-the training data and retained within the fitted model pipeline
-for consistent application during evaluation and runtime
-inference.
-
-Successive feature configurations, including \texttt{F1\_v2},
-\texttt{F2\_v2}, \texttt{F3\_v2}, and \texttt{F4\_v2}, were
-investigated to evaluate the influence of different input
-feature combinations on predictive performance. Progressive
-training-size experiments, feature ablation, and
-hyperparameter tuning were also conducted to examine model
-accuracy, feature suitability, and computational efficiency.
-
-Candidate models were evaluated using Mean Absolute Error
-(MAE), Root Mean Squared Error (RMSE), and the coefficient
-of determination ($R^2$). Validation MAE served as the
-primary predictive performance criterion, while high-latency
-prediction error, subgroup performance, and inference
-efficiency were considered during model finalization.
-
-An XGBoost model trained on 100,000 observations from the
-combined unseen-experiment dataset (CU), using the
-\texttt{F3\_v2} configuration with 15 input features, was
-selected for experimental integration into System C.
-The fitted preprocessing pipeline and regression model
-were serialized for runtime inference. The selected candidate
-was designated for experimental use because it did not
-satisfy all comparative acceptance criteria during offline
-finalization.
-
-The following source code listings present the regression
-pipeline construction, candidate model training, evaluation,
-and final model selection procedures used in the research.
-
-\appsource
-{ml/request_ml_utils_v2.py}
-{language=Python}
-{Regression pipeline construction and preprocessing utilities}
-{lst:app_ml_utils}
-
-\appsource
-{ml/46_train_revised_feature_sets.py}
-{language=Python}
-{Candidate regression model training using revised feature configurations}
-{lst:app_training}
-
-\appsource
-{ml/68_finalize_ml_candidates.py}
-{language=Python}
-{Candidate model selection and combined-versus-separate model screening}
-{lst:app_selection}
-
-\appsource
-{ml/69_evaluate_and_export_final_models.py}
-{language=Python}
-{Final candidate evaluation and model artifact export}
-{lst:app_model_selection}
-
-% IMPORTANT:
-% The four ML filenames above are destination aliases.
-% They are not confirmed repository filenames.
-% Replace them with the actual final source paths or verified excerpts.
-% If a stage is implemented across multiple files, include the relevant
-% files separately rather than creating artificial replacement files.
-
-
-% ============================================================================
-% A.4 SYSTEM C RUNTIME INFERENCE
-% ============================================================================
+The selected XGBoost model, trained on 100,000 observations from
+the combined unseen-experiment dataset (CU) with 15 input features
+in configuration \texttt{F3\_v2}, was exported with its fitted
+preprocessing pipeline for experimental integration into System C.
 
 \section{System C Runtime Inference Implementation}
 \label{sec:app_c_inference}
 
-System C integrates the trained machine learning model into the
-request-processing path to obtain a latency estimate before
-backend execution.
-
-The gateway constructs a raw request context and communicates
-with the Python inference service. The inference service maps
-the observations to the ordered model input contract, applies
-the fitted preprocessing transformations, and obtains a
-prediction from the trained regression model.
-
-The runtime feature mapper uses the configured reference-backend
-telemetry snapshot. It does not independently estimate latency
-for every possible serving instance.
-
-The following listings document the request-context construction,
-model contract, feature mapping, fitted-model adapter, inference
-service, and gateway-to-inference communication.
-
-
-\subsection{Gateway Request Context Construction}
-
-\appsource
-{system-c/nginx/lua/features.lua}
-{language={[5.1]Lua}}
-{Pre-routing request context construction}
-{lst:app_c_features}
-
-
-\subsection{Model Feature and Artifact Contract}
-
-\appsource
-{system-c/inference/bundle/contract.json}
-{language=JSON}
-{Experimental model feature and artifact contract}
-{lst:app_c_contract}
-
-
-\subsection{Feature Mapping and Model Adapter}
-
-\appsource
-{system-c/inference/bundle/feature_mapping.py}
-{language=Python}
-{Reference-backend feature mapping}
-{lst:app_c_mapping}
-
-\appsource
-{system-c/inference/bundle/adapter.py}
-{language=Python}
-{Fitted model adapter and prediction validation}
-{lst:app_c_adapter}
-
-
-\subsection{Inference Service}
-
-\appsource
-{system-c/inference/app.py}
-{language=Python}
-{Runtime inference service}
-{lst:app_c_inference}
-
-
-\subsection{Gateway-to-Inference Communication}
-
-\appsource
-{system-c/nginx/lua/rpc.lua}
-{language={[5.1]Lua}}
-{Gateway-to-inference communication}
-{lst:app_c_rpc}
-
-
-% ============================================================================
-% A.5 PREDICTION-ASSISTED ROUTING AND SCALING
-% ============================================================================
+The runtime implementation includes gateway request-context
+construction, the model input contract, reference-backend
+feature mapping, the fitted-model adapter, the inference
+service, and gateway-to-inference communication. These
+components support the estimation of backend response latency
+before request routing. The reference-backend feature mapping
+does not produce independent predictions for each candidate
+backend instance.
 
 \section{Prediction-Assisted Routing and Resource Management}
 \label{sec:app_c_decision}
 
-System C uses the available latency estimate as an input to
-the gateway routing decision. The gateway evaluates the
-prediction and applies the configured routing policy while
-retaining conventional routing as a fallback when a suitable
-prediction is unavailable.
-
-The prediction-informed autoscaling controller aggregates
-prediction observations and evaluates the configured decision
-conditions before modifying the active backend pool.
-
-The following listings document the implemented decision
-mechanisms and resource-management components.
-
-
-\subsection{Request-Time Policy Selection}
-
-\appsource
-{system-c/nginx/lua/access.lua}
-{language={[5.1]Lua}}
-{Request-time inference, policy selection and fallback}
-{lst:app_c_access}
-
-
-\subsection{Backend Selection}
-
-\appsource
-{system-c/nginx/lua/balancer.lua}
-{language={[5.1]Lua}}
-{Backend selection within the active pool}
-{lst:app_c_balancer}
-
-
-\subsection{Prediction Observation Aggregation}
-
-\appsource
-{system-c/nginx/lua/trend.lua}
-{language={[5.1]Lua}}
-{Aggregation of prediction observations}
-{lst:app_c_trend}
-
-
-\subsection{Prediction-Informed Autoscaling}
-
-\appsource
-{system-c/autoscaler/policy.js}
-{language=JavaScript}
-{Prediction-informed scaling decision policy}
-{lst:app_c_policy}
-
-\appsource
-{system-c/autoscaler/index.js}
-{language=JavaScript}
-{Scaling controller and backend lifecycle integration}
-{lst:app_c_autoscaler}
-
-
-% ============================================================================
-% A.6 RUNTIME EVALUATION
-% ============================================================================
+The System C gateway uses valid latency predictions to select
+between round-robin and least-inflight routing, retaining
+round-robin as a fallback when a valid prediction is unavailable.
+The resource-management components aggregate prediction
+observations and evaluate the configured scaling conditions
+before modifying the active backend pool.
 
 \section{Runtime Evaluation and Decision Analysis}
 \label{sec:app_c_evaluation}
 
-The runtime evaluation utilities establish the relationship
-between gateway prediction records and the actual response
-times observed at the backend.
-
-Prediction evaluation uses matched request identifiers to
-compare predicted and observed latency values. Prediction
-availability is distinguished from regression accuracy so
-that failed or unavailable predictions are not incorrectly
-treated as ordinary model errors.
-
-The decision analysis utilities examine the runtime policy
-distribution, inference availability, and decision-path
-measurements.
-
-The following listings present the principal evaluation
-utilities.
-
-
-\subsection{Prediction Evaluation}
-
-\appsource
-{system-c/tools/evaluate_predictions.py}
-{language=Python}
-{Matching and evaluating predicted and actual backend response times}
-{lst:app_c_eval}
-
-
-\subsection{Runtime Decision Analysis}
-
-\appsource
-{system-c/tools/analyze_decisions.py}
-{language=Python}
-{Analysis of runtime decisions and inference availability}
-{lst:app_c_decisions}
-
-
-% ============================================================================
-% A.7 DEPLOYMENT CONFIGURATION
-% ============================================================================
+The runtime evaluation utilities join gateway and backend records
+using request identifiers and generate regression accuracy,
+prediction availability, routing policy and decision-path analyses.
 
 \section{Deployment and Runtime Configuration}
 \label{sec:app_configs}
 
-The Docker Compose configurations define the deployed service
-topology, backend capacity, service dependencies, and supporting
-infrastructure for the experimental systems.
-
-The System C runtime configuration additionally determines
-whether inference, prediction-assisted routing, and
-prediction-informed scaling are enabled.
-
-The following configurations should be taken from the retained
-experimental revision. Credentials, secrets, and unrelated
-private values must be removed before inclusion. Example
-environment defaults must be clearly distinguished from the
-effective settings used in the reported experimental runs.
-
-
-\subsection{System A Deployment Configuration}
-
-\appsource
-{system-a/docker-compose.yml}
-{language=YAML}
-{System A deployment configuration}
-{lst:app_compose_a}
-
-
-\subsection{System B Deployment Configuration}
-
-\appsource
-{system-b/docker-compose.yml}
-{language=YAML}
-{System B deployment configuration}
-{lst:app_compose_b}
-
-
-\subsection{System C Deployment Configuration}
-
-\appsource
-{system-c/docker-compose.yml}
-{language=YAML}
-{System C deployment configuration}
-{lst:app_compose_c}
-
-
-\subsection{System C Example Environment Configuration}
-
-\appsource
-{system-c/config.example.env}
-{language=Env}
-{Documented example System C configuration}
-{lst:app_c_env}
-
-
-% ============================================================================
-% A.8 WORKLOAD GENERATION
-% ============================================================================
+The Docker Compose and environment configurations define
+the service topology, backend capacity, resource allocation,
+and dependencies of the experimental systems. System C
+configuration additionally controls runtime inference,
+prediction-assisted routing, and prediction-informed scaling.
+The effective experimental settings are documented in the
+methodology and supplementary materials.
 
 \section{Workload Generation and Experimental Scripts}
 \label{sec:app_workloads}
 
-The k6 workload scripts generate the requests used to evaluate
-the experimental systems. The shared configuration defines
-the request tagging mechanism and experiment metadata.
-
-Experiments 19--21 are included as representative workload
-scripts for the final operational comparison. The complete
-23-experiment workload protocol is documented in
-Appendix~\ref{app:supplementary}. The remaining workload
-scripts and associated execution configurations should be
-retained with the electronic project submission.
-
-
-\subsection{Shared Workload Configuration}
-
-\appsource
-{load-tests/config.js}
-{language=JavaScript}
-{Shared k6 request configuration and experiment metadata}
-{lst:app_k6_config}
-
-
-\subsection{Combined-Endpoint Steady Workload}
-
-\appsource
-{load-tests/Exp_19.js}
-{language=JavaScript}
-{Combined-endpoint steady workload}
-{lst:app_k6_19}
-
-
-\subsection{Combined-Endpoint Peak Workload}
-
-\appsource
-{load-tests/Exp_20.js}
-{language=JavaScript}
-{Combined-endpoint peak workload}
-{lst:app_k6_20}
-
-
-\subsection{Combined-Endpoint Burst Workload}
-
-\appsource
-{load-tests/Exp_21.js}
-{language=JavaScript}
-{Combined-endpoint burst workload}
-{lst:app_k6_21}
-
-
-% ============================================================================
-% A.9 DATABASE IMPLEMENTATION
-% ============================================================================
+The k6 scripts implement workload profiles, endpoint selection
+and request metadata. Appendix~\ref{app:supplementary}
+documents the 23-experiment protocol, including the combined-endpoint
+steady, peak and burst workloads (Experiments 19--21) used in the
+final comparative evaluation.
 
 \section{Database Schema and Connection Management}
 \label{sec:app_schema}
 
-The shared PostgreSQL data layer provides a consistent
-application context for the experimental systems and supports
-the endpoint complexity taxonomy.
-
-The database initialization component defines the schema,
-tables, indexes, constraints, and seed-data generation
-implemented in the project. The database connection module
-defines the application connection pool.
-
-The following listings document the database initialization
-and connection management components. Credentials and
-environment-specific connection details must not be exposed.
-
-
-\subsection{Database Connection Management}
-
-\appsource
-{common/app/src/database/db.js}
-{language=JavaScript}
-{Shared database connection pool}
-{lst:app_db}
-
-
-\subsection{Database Initialization}
-
-\appsource
-{common/app/src/database/init.js}
-{language=JavaScript}
-{Database schema initialization and seed-data generation}
-{lst:app_init}
-
-
-% Add the actual SQL schema file here if the project maintains
-% a separate .sql source file. Do not create a synthetic SQL file
-% solely for inclusion in this appendix.
-
-% Example:
-%
-% \appsource
-% {common/database/schema.sql}
-% {language=SQL}
-% {PostgreSQL database schema}
-% {lst:app_sql_schema}
-
-
-% ============================================================================
-% END OF APPENDIX A
-% ============================================================================
+The shared PostgreSQL implementation establishes the database
+schema, indexes, constraints, seed-data generation, and
+application connection management. These components provide
+a consistent database context for the experimental systems.

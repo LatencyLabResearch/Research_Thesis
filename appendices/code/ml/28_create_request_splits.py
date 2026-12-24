@@ -1,4 +1,3 @@
-
 import traceback
 
 from spark_config import configure_spark_environment
