@@ -330,13 +330,12 @@ while Systems B and C employed OpenResty 1.25.3.2 to support
 their dynamic request routing mechanisms.
 
 Systems A and B used the common application image
-\texttt{vipusa/research-common-app:1.0.2}, while System B
-used the autoscaler image
-\texttt{vipusa/research-autoscaler:1.0.0}.
-
+\nolinkurl{vipusa/research-common-app:1.0.2}, while
+System B used the autoscaler image
+\nolinkurl{vipusa/research-autoscaler:1.0.0}.
 System C used a separately built telemetry-enabled
 application image,
-\texttt{research-common-app:system-c-telemetry-v1}.
+\nolinkurl{research-common-app:system-c-telemetry-v1}.
 This modification was necessary to support request
 correlation, enhanced telemetry collection and the
 runtime feature requirements of pre-execution latency
@@ -719,7 +718,7 @@ holdout.
 \subsection{Selected Model and Runtime Feature Contract}
 \label{subsec:model_contract}
 
-The model integrated in System C is the previously fitted \texttt{CU\_\_xgboost\_\_T00\_\_100000} pipeline, trained on a 100,000-record sample of the combined baseline unseen-experiment configuration. The model was not selected on the basis of System C's final operational test outcomes. Neither combined candidate passed the archived combined-versus-separate selection screens, and the CU candidate remains classified as \texttt{experimental\_only}. Its integration investigates operational feasibility and trade-offs, rather than representing certified production deployment or proof that a combined model is universally superior.
+The model integrated in System C is the previously fitted \nolinkurl{CU\_\_xgboost\_\_T00\_\_100000} pipeline, trained on a 100,000-record sample of the combined baseline unseen-experiment configuration. The model was not selected on the basis of System C's final operational test outcomes. Neither combined candidate passed the archived combined-versus-separate selection screens, and the CU candidate remains classified as \texttt{experimental\_only}. Its integration investigates operational feasibility and trade-offs, rather than representing certified production deployment or proof that a combined model is universally superior.
 
 \begin{table}[htbp]
 \centering
