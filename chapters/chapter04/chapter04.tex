@@ -31,10 +31,10 @@ This chapter presents the empirical results of the research, from exploratory da
 
 The evaluation is divided into three distinct levels. First, exploratory analysis and offline machine learning experiments examine the predictive information contained in the baseline telemetry and the performance of alternative model configurations. Second, the deployed System C is evaluated using uniquely matched predictions and actual backend response times. Third, the static, reactive and integrated prediction-assisted architectures are compared using client-side performance, backend response times, endpoint behaviour, capacity allocation, and temporal workload behaviour.
 
-The primary comparative dataset is the archived comparison completed on 19 December 2026, comprising one retained run of each system for each of Experiments 19, 20 and 21. These are the steady, peak and burst combined-endpoint workloads specified in Chapter~\ref{chap:methodology}. The nine runs contain 615,445 client HTTP requests and 615,443 backend records. They are a selected operational evaluation subset, not the entirety of the 23 baseline workload experiments. The machine learning development results originate from earlier baseline data and the frozen offline model-selection archive. Offline validation and runtime results must therefore be interpreted separately. A separate System C Exp-19 supplementary replication, conducted later on the same date, is analyzed in Section~\ref{sec:ch4_replication}. It is excluded from these nine-run totals and from the original architecture comparison.
+The primary comparative evaluation, completed on 19 December 2026, comprised one run of each system under each of Experiments 19, 20 and 21. These are the steady, peak and burst combined-endpoint workloads specified in Chapter~\ref{chap:methodology}. The nine runs contain 615,445 client HTTP requests and 615,443 backend records. They are a selected operational evaluation subset, not the entirety of the 23 baseline workload experiments. The machine learning development results were obtained from the earlier baseline data and offline evaluation of the selected models. Offline validation and runtime results must therefore be interpreted separately. A separate System C Exp-19 supplementary replication, conducted later on the same date, is analyzed in Section~\ref{sec:ch4_replication}. It is excluded from these nine-run totals and from the original architecture comparison.
 
 
-A supplementary repeatability evaluation extends the nine-run comparison to three trials for every system--workload combination (27 retained runs, including the original nine and the earlier System C Exp-19 repeat). Section~\ref{sec:ch4_repeatability} reports the additional observations, trial-level descriptive statistics and figures. The original comparison remains a distinct set of observations and is not replaced or double-counted in the repeated-trial analysis.
+A supplementary repeatability evaluation extends the nine-run comparison to three trials for every system--workload combination (27 retained runs, including the original nine and the earlier System C Exp-19 repeat). Section~\ref{sec:ch4_repeatability} reports the additional observations, trial-level descriptive statistics and figures. The repeated-trial analysis includes the original observations once.
 
 \section{Performance Evaluation}
 \label{sec:preliminary_analysis}
@@ -64,15 +64,15 @@ avg\_req\_per\_sec & 0.025 & -0.089 & -0.228 & -0.145 \\
 \end{table}
 
 
-The current average and 95th-percentile latency measures exhibit consistently strong positive associations with future average latency. The correlations of current average latency range from 0.900 to 0.936, while those of p95 latency range from 0.914 to 0.944. This indicates substantial temporal persistence in aggregate performance. Average connection count is also positively associated with the target, with observed correlations ranging from 0.665 to 0.879. In contrast, average CPU utilization has weak marginal correlations, between approximately -0.110 and 0.028, and the relationship between request rate and future latency is also weak or negative in these partitions. These findings do not eliminate CPU or request rate as predictors; rather, they show that their individual linear relationships are insufficient to characterize future latency.
+The current average and 95th-percentile latency measures exhibit consistently strong positive associations with future average latency. The correlations of current average latency range from 0.900 to 0.936, while those of p95 latency range from 0.914 to 0.943. This indicates substantial temporal persistence in aggregate performance. Average connection count is also positively associated with the target, with observed correlations ranging from 0.665 to 0.879. In contrast, average CPU utilization has weak marginal correlations, between approximately -0.110 and 0.028, and the relationship between request rate and future latency is also weak or negative in these partitions. These findings do not eliminate CPU or request rate as predictors; rather, they show that their individual linear relationships are insufficient to characterize future latency.
 
 \resultfigure{window_correlation_panels}{Window-level correlation heatmaps for AU, AW, BU and BW}{fig:ch4_window_cor}
 
-The archived target-distribution and scatterplot analyses further provide a basis for examining temporal workload variation. However, an aggregate window combines requests of different endpoint complexities and execution requirements into common statistics. Consequently, it cannot preserve all request-specific information needed for predicting an arriving request. The window-level analysis was retained as supporting evidence for understanding system behaviour rather than used as the final prediction representation.
+The target-distribution and scatterplot analyses further provide a basis for examining temporal workload variation. However, an aggregate window combines requests of different endpoint complexities and execution requirements into common statistics. Consequently, it cannot preserve all request-specific information needed for predicting an arriving request. The window-level analysis was retained as supporting evidence for understanding system behaviour rather than used as the final prediction representation.
 
 \subsection{Request-Level Exploratory Data Analysis}
 
-Request-level analysis retains individual request characteristics, resource observations and previously measured latency statistics. Table~\ref{tab:ch4_request} shows selected Pearson correlations with the backend response-time target, calculated from the full training partitions in the correlation-verification archive.
+Request-level analysis retains individual request characteristics, resource observations and previously measured latency statistics. Table~\ref{tab:ch4_request} shows selected Pearson correlations with the backend response-time target, calculated from the full training partitions.
 
 % Source: request_level_phase2(1).zip/full_correlation_matrix.csv
 \begin{table}[htbp]
@@ -159,11 +159,11 @@ on unseen experiments.
 
 \subsection{Feature Dependency and Association Analysis}
 
-The functional-dependency analysis examined 136 determinant–dependent candidate relationships per configuration using the full training datasets. Eight candidate determinant features were evaluated against the remaining 17 features to identify exact dependencies, constant variables and potential structural redundancy. Five observed exact dependencies were identified consistently in the four configurations. Endpoint identity determined HTTP method, complexity score and declared database query count; HTTP method and complexity score each determined the query count within the observed application taxonomy. System A additionally contained the constant instance-count feature. These relationships arise from the defined workload and application metadata and do not imply that the same functional dependencies will hold in an arbitrary web application.
+The functional-dependency analysis examined 136 determinant--dependent candidate relationships per configuration using the full training datasets. Eight candidate determinant features were evaluated against the remaining 17 features to identify exact dependencies, constant variables and potential structural redundancy. Five observed exact dependencies were identified consistently in the four configurations. Endpoint identity determined HTTP method, complexity score and declared database query count; HTTP method and complexity score each determined the query count within the observed application taxonomy. System A additionally contained the constant instance-count feature. These relationships arise from the defined workload and application metadata and do not imply that the same functional dependencies will hold in an arbitrary web application.
 
 Rather than eliminating every structurally related input solely on the basis of dependency analysis, feature-set and ablation comparisons were used to examine whether removing redundant predictors affected prediction performance. This is important because a categorical endpoint may provide useful distinctions even if its associated numerical complexity is deterministic.
 
-The feature-association analysis was conducted using 25,000 randomly sampled training observations per configuration, with a fixed random state of 42. A total of 153 unique feature pairs were examined across the 18 candidate input features..The separate feature-association analysis used Spearman rank correlations for numeric pairs, the correlation ratio for mixed categorical--numeric pairs, Cramer's V for categorical pairs, and mutual information for feature--target association. Table~\ref{tab:ch4_spearman} presents selected sample-based Spearman correlations with the request-level target.
+The feature-association analysis was conducted using 25,000 randomly sampled training observations per configuration, with a fixed random state of 42. A total of 153 unique feature pairs were examined across the 18 candidate input features. The feature-association analysis used Spearman rank correlations for numeric pairs, the correlation ratio for mixed categorical--numeric pairs, Cramer's V for categorical pairs, and mutual information for feature--target association. Table~\ref{tab:ch4_spearman} presents selected sample-based Spearman correlations with the request-level target.
 
 % Source: feature_association_analysis.zip/feature_target_associations.csv
 \begin{table}[htbp]
@@ -225,7 +225,7 @@ The XGBoost full-training candidates considerably reduced MAE relative to the co
 
 \subsection{Training Size, Feature Ablation and Final Candidate Selection}
 
-Progressive training-size experiments examined the relationship between the number of fitting records and validation performance. Feature ablation and hyperparameter comparisons were used to refine candidate configurations. Table~\ref{tab:ch4_size} isolates the archived combined unseen XGBoost comparisons for the same F3\_v2 feature configuration and T00 trial.
+Progressive training-size experiments examined the relationship between the number of fitting records and validation performance. Feature ablation and hyperparameter comparisons were used to refine candidate configurations. Table~\ref{tab:ch4_size} presents the combined unseen XGBoost comparisons for the same F3\_v2 feature configuration and T00 trial.
 
 % Source: final_ml_68_69_results.zip/finalization/training_size_comparison.csv
 \begin{table}[htbp]
@@ -250,7 +250,7 @@ The lowest overall validation MAE in these recorded CU XGBoost size comparisons 
 
 \resultfigure{cu_training_size_mae}{CU XGBoost validation MAE and high-latency MAE by training sample size}{fig:ch4_training_size}
 
-The finalization archive analyzed 42 training-size candidate records, verified and benchmarked 12 model artifacts, and selected six research candidates. Table~\ref{tab:ch4_offline_val} reports these frozen candidates. In contrast to the initial full-training comparison, the final BU research candidate is Random Forest trained on 50,000 records. This difference is a result of the later selection stage rather than an inconsistency in the initial ranking.
+The final model selection process analyzed 42 training-size candidate records, verified and benchmarked 12 model artifacts, and selected six research candidates. Table~\ref{tab:ch4_offline_val} reports these frozen candidates. In contrast to the initial full-training comparison, the final BU research candidate is Random Forest trained on 50,000 records. This difference is a result of the later selection stage rather than an inconsistency in the initial ranking.
 
 % Source: final_ml_68_69_results.zip/finalization/selected_final_candidates.csv
 \begin{table}[htbp]
@@ -275,7 +275,7 @@ CW & XGBoost & 400,000 & 130.97 & 286.37 & 0.9756 \\
 
 The combined within-experiment candidate (CW) has a validation MAE of 130.97 ms and an $R^2$ of 0.9756, whereas CU has an MAE of 93.65 ms and an $R^2$ of 0.9607. These values must not be interpreted as a direct competition on identical validation observations, because the within-experiment and unseen-experiment configurations have different workloads, target distributions and evaluation populations.
 
-The combined candidates were additionally screened against separate-system reference candidates. No combined candidate passed the complete archived same-algorithm or best-separate comparison screens. Table~\ref{tab:ch4_screen} shows the selected CU candidate's changes relative to the same-algorithm separate references; a negative value indicates a reduction in error.
+The combined candidates were additionally screened against separate-system reference candidates. Neither combined candidate satisfied all selection criteria in the same-algorithm or best-separate comparisons. Table~\ref{tab:ch4_screen} shows the selected CU candidate's changes relative to the same-algorithm separate references; a negative value indicates a reduction in error.
 
 % Source: final_ml_68_69_results.zip/finalization/combined_vs_separate.csv
 \begin{table}[htbp]
@@ -298,7 +298,7 @@ The System A subset MAE increased by 1.12\% and the System B high-latency MAE in
 
 \subsection{Secondary Offline Test Evaluation and Inference Benchmarking}
 
-The six selected research candidates were frozen before the archived final test evaluation. Table~\ref{tab:ch4_offline_test} presents the resulting metrics. The delivery metadata explicitly marks the evaluation as non-independent because the test data had previously been used during the development process. These are secondary offline evaluation results and must not be characterized as confirmatory untouched holdout performance.
+The six selected research candidates were frozen before the final test evaluation. Table~\ref{tab:ch4_offline_test} presents the resulting metrics. Because the test data had previously been used during model development, this evaluation represents a secondary offline assessment rather than an independent holdout evaluation.
 
 % Source: final_ml_68_69_results.zip/reports/final_test_results.csv
 \begin{table}[htbp]
@@ -323,12 +323,12 @@ CW & 561,902 & 142.60 & 335.76 & 0.9663 \\
 
 Relative to validation, the separate unseen-experiment models and CU exhibited substantial increases in absolute error. CU increased from 93.65 ms validation MAE to 410.23 ms secondary test MAE, whereas CW increased from 130.97 to 142.60 ms. The CU secondary test subgroup MAE values were 342.63 ms on System A and 477.36 ms on System B. These differences underscore that generalization to a different set of experiments is more demanding in the observed data than simply retaining high explained variance under a familiar workload. The different populations mean that the absolute MAE values are not a controlled head-to-head comparison of the partition strategies.
 
-The archived CU inference benchmark reports p95 elapsed times of 6.85 ms, 8.43 ms and 11.03 ms for batches of one, three and five candidate rows, respectively, across 100 repetitions at each size. These are offline benchmark times for the recorded execution environment and must not be presented as the online gateway's end-to-end routing overhead. The deployed implementation produces a single reference-conditional prediction; the multi-row benchmark does not demonstrate that System C generates a prediction for every backend.
+The offline CU inference benchmark yielded p95 elapsed times of 6.85 ms, 8.43 ms and 11.03 ms for batches of one, three and five candidate rows, respectively, across 100 repetitions at each size. These offline measurements describe the benchmark execution environment rather than the online gateway's end-to-end routing overhead. The deployed implementation produces a single reference-conditional prediction; the multi-row benchmark does not demonstrate that System C generates a prediction for every backend.
 
 \section{Functional Testing Results}
 \label{sec:prototype_status}
 
-Functional integration was investigated through the baseline implementations, the System C inference artifact and adapter checks, staged smoke and shadow observations, and the active-policy comparison. The saved evidence establishes successful execution of the selected test workloads and traceability of the output data, while also exposing invalid or unavailable prediction cases. The archived System C project includes feature-mapping, model reference, inference, routing-policy and scaling-policy test files; a consolidated passed/failed unit-test execution report was not present in the supplied final results. Accordingly, no fabricated total test count or percentage pass rate is reported.
+Functional integration was investigated through the baseline implementations, System C inference and adapter checks, staged smoke and shadow experiments, and the active-policy comparison. The observations demonstrated execution of the selected workloads and traceability of the output data, while revealing invalid or unavailable prediction cases. Test cases were developed for feature mapping, model reference agreement, inference, routing and scaling policy logic. A consolidated unit-test execution summary was unavailable; functional integration was therefore assessed using the available experimental observations.
 
 The evaluation records for all nine comparative runs contain all six expected endpoint identities, and no duplicate backend request identifiers were reported in the endpoint-data validation summary. The backend row counts agree with the expected backend-record counts. Exp-19 System C contains 58,570 recorded client requests and 58,568 backend records; the two missing backend records correspond to a count discrepancy between measurement layers, not to verified individual failure causes. The other eight retained runs have equal client and backend record counts. The nine-run total difference is therefore two records. The missing records are explicitly retained in the coverage accounting rather than imputed as backend latency observations.
 
@@ -429,9 +429,7 @@ Scaling integration & C reaches five instances in peak and burst runs & Controll
     negative coefficient means that the model has greater squared prediction 
     error than a constant equal to the mean of the matched actual values. Because 
     steady-condition response times are comparatively small, modest 
-    absolute errors may be substantial relative to latency variation. The result should 
-    not be concealed or replaced with a more favourable run solely because it is 
-    negative. The model overpredicts 79.43\% of matched 
+    absolute errors may be substantial relative to latency variation. The model overpredicts 79.43\% of matched 
     requests, indicating a predominance of positive prediction error in this scenario; 
     the exact source of the error cannot be established from 
     aggregate metrics alone.
@@ -475,7 +473,7 @@ Scaling integration & C reaches five instances in peak and burst runs & Controll
 
 \subsection{Routing Behaviour and Decision Overhead}
 
-    The archived routing and overhead report records the proportions of round-robin 
+    The routing and overhead analysis examined the proportions of round-robin 
     (RR) and least-inflight (LI) assignments and the timing of model inference and 
     the complete pre-routing decision path. Table~\ref{tab:ch4_overhead} presents the 
     measurements in milliseconds; mean and p95 pre-routing times are calculated over 
@@ -689,7 +687,7 @@ Scaling integration & C reaches five instances in peak and burst runs & Controll
     three-instance system and achieves 52.59 successful requests per instance-second. 
     Thus, C demonstrates greater backend capacity efficiency than B in the recorded 
     peak run, not superiority over every capacity reference. Despite the later scale-up, 
-    C records improved peak p95 latency; the archived comparison does not isolate 
+    C records improved peak p95 latency; the integrated architecture comparison does not isolate 
     whether routing, capacity timing, workload differences or other components account 
     for this result.
 
@@ -734,16 +732,12 @@ Scaling integration & C reaches five instances in peak and burst runs & Controll
 \section{Supplementary Exp-19 Replication Results}
 \label{sec:ch4_replication}
 
-    The negative steady-workload coefficient of determination in Table~\ref{tab:ch4_online} 
-    motivated a supplementary execution of System C under Exp-19, following the protocol in 
-    Section~\ref{subsec:steady_replication}. The original run (Trial 1) remains the System C 
-    observation in every primary comparison table and figure. Trial 2 is reported separately as
-    a supplementary within-architecture diagnostic observation. At the time
-    of this initial supplementary investigation, no
-    corresponding System A or System B replication had been
-    conducted, and none of the primary comparison results
-    were replaced or pooled. The subsequent balanced
-    repeatability study, presented in
+    The negative steady-workload coefficient of determination in Table~\ref{tab:ch4_online} motivated a supplementary execution of System C under Exp-19 using the same configured experimental conditions as the original run.
+    The original run (Trial 1) remains the System C observation in every primary comparison table and figure. 
+    Trial 2 is reported separately as a supplementary within-architecture diagnostic observation. 
+    At the time of this initial supplementary investigation, no corresponding System A or System B replication had been
+    conducted, and none of the primary comparison results were replaced or pooled. 
+    The subsequent balanced repeatability study, presented in
     Section~\ref{sec:ch4_repeatability}, includes repeated
     executions of all three architectures and incorporates
     both System C Exp-19 trials. Both trials used the CU XGBoost artifact, the same 
@@ -839,7 +833,7 @@ Scaling integration & C reaches five instances in peak and burst runs & Controll
 
     \resultfigure{R06_model_vs_baseline_rmse}{Model RMSE compared with the retrospective constant-mean benchmark for each Exp-19 trial}{fig:ch4_rep_baseline}
 
-    The mathematical interpretation in Chapter~\ref{chap:methodology} explains the apparently contradictory results. With $\sigma_y$ representing the population standard deviation of the matched actual values, the coefficient of determination is
+    The relationship between the coefficient of determination, prediction error and actual latency variability explains the apparently contrasting results. With $\sigma_y$ representing the population standard deviation of the matched actual values, the coefficient of determination is
     \begin{equation}
     R^2=1-\frac{\mathrm{RMSE}^2}{\sigma_y^2}.
     \label{eq:ch4_rep_r2}
@@ -893,7 +887,7 @@ Scaling integration & C reaches five instances in peak and burst runs & Controll
 
     Both runs retained a two-instance backend pool and predominantly round-robin routing. Trial 2 processed slightly fewer requests per second and exhibited higher mean and tail latencies than Trial 1. Mean inference time and all-request pre-routing overhead also increased; no valid real-model prediction in either run achieved a total pre-routing duration below 1 ms. Despite almost identical failure counts and high availability, the second execution was not an improvement in overall steady-workload performance. Differences in workload realizations, backend execution conditions and inference overhead may contribute to the observed outcome, but the study cannot assign the differences to a particular component.
 
-    The supplementary evidence therefore reinforces the need to evaluate prediction availability, absolute and relative accuracy, decision overhead and client/backend performance jointly. It does not alter the nine-run architecture comparison or establish statistical significance. The complete primary comparison and replication artifacts remain in separate archives.
+    The supplementary evidence therefore reinforces the need to evaluate prediction availability, absolute and relative accuracy, decision overhead and client/backend performance jointly. It does not alter the nine-run architecture comparison or establish statistical significance. The primary and supplementary analyses are distinguished in the reported results.
 
 
 \clearpage
@@ -902,9 +896,9 @@ Scaling integration & C reaches five instances in peak and burst runs & Controll
 
 \subsection{Experimental Design and Dataset Integrity}
 
-To assess the consistency of the primary operational observations, three executions were retained for each of the nine system--workload combinations. The repeatability study comprises 27 runs (three architectures, three workload scenarios and three trials per combination), including the original nine primary runs and the supplementary System C Exp-19 run analyzed in Section~\ref{sec:ch4_replication}. Seventeen additional runs complete this dataset beyond the ten previously documented runs. Consequently, the original and supplementary results are not independent datasets to be added to the 27-run totals. The original nine-run comparison and its individual observations remain unchanged.
+To assess the consistency of the primary operational observations, three trials were included for each of the nine system--workload combinations. The repeatability study comprises 27 runs (three architectures, three workload scenarios and three trials per combination), including the original nine primary runs and the supplementary System C Exp-19 run analyzed in Section~\ref{sec:ch4_replication}. Seventeen additional runs completed the dataset beyond the original nine and the initial supplementary run. The 27-run totals include these earlier observations once.
 
-The same workload scripts were used for the corresponding steady, peak and burst scenarios, with fresh databases initialized with 20 users and 10,000 orders for each run. The workload profiles are 100 constant virtual users for ten minutes (Exp-19), up to 500 virtual users over ten minutes (Exp-20), and a burst to 1,000 virtual users over five minutes (Exp-21). The executions were performed sequentially; a randomized run order was not documented. Random endpoint selection and closed-loop workload generation mean that the actual request sequences and achieved request counts can differ even under an identical workload script. Resource and model configuration checks were recorded for the automated third trials; the earlier archived configurations are retained, but full retrospective equivalence of every image digest, startup condition and model hash cannot be certified from the consolidated analysis alone.
+The same workload scripts were used for the corresponding steady, peak and burst scenarios, with fresh databases initialized with 20 users and 10,000 orders for each run. The workload profiles are 100 constant virtual users for ten minutes (Exp-19), up to 500 virtual users over ten minutes (Exp-20), and a burst to 1,000 virtual users over five minutes (Exp-21). The executions were performed sequentially; a randomized run order was not documented. Random endpoint selection and closed-loop workload generation mean that the actual request sequences and achieved request counts can differ even under an identical workload script. Resource and model configuration checks were performed for the automated third trials. Complete equivalence of image digests, startup conditions and model hashes across earlier trials could not be independently established.
 
 % Source: final_experiment_inventory.csv and workload scripts
 \begin{table}[htbp]
@@ -952,7 +946,7 @@ All 27 k6 summaries and initial-state records, and all nine System C accuracy an
 \subsection{Individual Trial Results}
 \label{subsec:ch4_repeat_individual}
 
-The following tables report the client-side metrics for all 27 executions. Trial 1 reproduces the archived primary comparison, including its original numerical results, and Trial 2 of System C Exp-19 corresponds to the supplementary diagnostic study. All metrics are from the k6 summary rather than backend middleware latency. The failure rate is the proportion of client HTTP requests classified as failed by k6, not the proportion of failed latency checks.
+The following tables report the client-side metrics for all 27 executions. Trial 1 corresponds to the original comparative execution for each system and workload, and Trial 2 of System C Exp-19 corresponds to the supplementary diagnostic study. All metrics are from the k6 summary rather than backend middleware latency. The failure rate is the proportion of client HTTP requests classified as failed by k6, not the proportion of failed latency checks.
 % Source: trial_performance.csv
 \begin{table}[htbp]
 \centering
@@ -1215,7 +1209,7 @@ Average trial p95 model inference time increases from 3.86 ms (steady) to 6.56 m
 
 \subsection{Interpretation of Repeatability Results}
 
-The repeatability analysis preserves the original primary comparison rather than replacing it with selected favourable trials. The repeated mean p95 improvement under peak traffic, the consistently negative steady-workload $R^2$, the decline in prediction availability and the increase in pre-routing overhead are supported across this limited collection of repetitions. In contrast, the primary peak reliability advantage and primary burst mean-latency and throughput advantages do not persist in the repeated-trial means. The latter observations are therefore workload- and run-dependent rather than evidence of a general architecture improvement. The analysis does not isolate ML routing or predictive scaling as the causal source of the observed differences, given the combined architecture and additional inference resources. The complete 27-trial consolidated CSV datasets, 81 performance statistic records and 42 ML statistic records are retained in the repeatability archive for traceability. No additional backend instance-second comparison is inferred from the client-side trial summaries.
+The repeatability analysis examined the consistency of the findings obtained from the original comparative evaluation. The repeated mean p95 improvement under peak traffic, the consistently negative steady-workload $R^2$, the decline in prediction availability and the increase in pre-routing overhead are supported across this limited collection of repetitions. In contrast, the primary peak reliability advantage and primary burst mean-latency and throughput advantages do not persist in the repeated-trial means. The latter observations are therefore workload- and run-dependent rather than evidence of a general architecture improvement. The analysis does not isolate ML routing or predictive scaling as the causal source of the observed differences, given the combined architecture and additional inference resources. The complete 27-trial analysis comprises 81 performance statistic records and 42 ML statistic records, supporting traceability to the consolidated CSV datasets. No additional backend instance-second comparison is inferred from the client-side trial summaries.
 
 \clearpage
 
@@ -1231,15 +1225,15 @@ For a trial-level metric $x$ with $n=3$ observations per configuration, the unwe
 \qquad
 s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}.
 \end{equation}
-The statistical archive additionally retains minimum and maximum trial values and the coefficient of variation, $CV=100s/\bar{x}$, where the mean is positive and the relative scale is meaningful. CV is not interpreted for a zero mean, a negative coefficient of determination, or a quantity for which a relative ratio is not meaningful. Failure-rate variability is also expressed in percentage points. Statistical comparisons use the unrounded trial-level measurements, with rounding only for presentation. The three-trial means and sample SDs are calculated separately for each architecture and workload, not by pooling requests or treating the original and repeated datasets as disjoint.
+The minimum and maximum trial values were also examined, together with the coefficient of variation, $CV=100s/\bar{x}$, where the mean is positive and the relative scale is meaningful. CV is not interpreted for a zero mean, a negative coefficient of determination, or a quantity for which a relative ratio is not meaningful. Failure-rate variability is also expressed in percentage points. Statistical comparisons use the unrounded trial-level measurements, with rounding only for presentation. The three-trial means and sample SDs are calculated separately for each architecture and workload, not by pooling requests or treating the original and repeated datasets as disjoint.
 
 The exploratory portion uses Pearson, Spearman, mixed-type association measures and mutual information to describe the structure of baseline telemetry. The prediction evaluation uses MAE, RMSE, $R^2$ and coverage to characterize error and availability. The operational comparison uses observed means, medians, tail percentiles, throughput, HTTP failure rates and relative capacity metrics. Percentage changes are evaluated within each workload using
 \begin{equation}
 \Delta_{C/B}(M)=100\frac{M_C-M_B}{M_B},
 \end{equation}
-where $M$ is the measured metric and $B$ denotes the chosen reference. A negative value indicates a reduction in the metric, which is favourable for latency or errors but not necessarily for throughput. Percentage changes are undefined when the reference metric is zero; failure counts and absolute percentage-point differences should be used in that case.
+where $M$ is the measured metric and $B$ denotes the chosen reference. This signed percentage change has the opposite sign to the percentage reduction defined in Chapter~\ref{chap:methodology}. A negative value indicates a reduction in the metric, which is favourable for latency or errors but not necessarily for throughput. Percentage changes are undefined when the reference metric is zero; failure counts and absolute percentage-point differences should be used in that case.
 
-The results therefore support descriptive statements about the retained runs, including the observed 23.28\% reduction in System C peak p95 client latency relative to B. They do not establish a statistically significant improvement over an underlying population of workloads or repeated experiments. The supplementary study supports descriptive peak p95 reductions of 16.18\% and 16.23\% relative to A and B, respectively, when calculated from the trial means. More independently initialized runs, a documented randomized run order, and a pre-specified run-level or dependence-aware analysis would be required for stronger confirmatory inference. No fabricated p-values, confidence intervals, user-study scores or significance claims are included.
+The results therefore support descriptive statements about the retained runs, including the observed 23.28\% reduction in System C peak p95 client latency relative to B. They do not establish a statistically significant improvement over an underlying population of workloads or repeated experiments. The supplementary study supports descriptive peak p95 reductions of 16.18\% and 16.23\% relative to A and B, respectively, when calculated from the trial means. More independently initialized runs, a documented randomized run order, and a pre-specified run-level or dependence-aware analysis would be required for stronger confirmatory inference.
 
 \section{Discussion}
 \label{sec:early_insights}
@@ -1268,7 +1262,7 @@ The offline model comparisons and runtime experiments provide evidence that avai
 
 \textbf{RQ2: How does prediction-assisted routing and scaling affect application performance compared with static and reactive approaches?}
 
-The comparative evaluation identifies workload-specific operational benefits and trade-offs. System C achieves lower p95 client latency and lower HTTP failure rate under peak traffic than A and B, and lower mean client latency and higher throughput under burst traffic. However, it performs worse than both references in steady client latency, and under burst traffic it does not improve p95 latency or the failure rate relative to B. Backend capacity use is lower than B in all three retained runs. The supplementary System C steady trial maintained two active instances but exhibited higher client and backend latencies than the original C steady run. It was originally a separate within-architecture observation. The subsequent 27-trial study supplies corresponding repeated A and B observations and shows lower mean peak p95 for C (16.18\% and 16.23\% relative to A and B), but not a consistent peak failure-rate or burst mean-latency and throughput advantage. The earlier backend capacity and endpoint comparisons remain specific to the retained primary runs. The research question is answered through these mixed observed outcomes, not a claim of universal performance improvement.
+The comparative evaluation identifies workload-specific operational benefits and trade-offs. In the original nine-run comparison, System C achieved lower p95 client latency and a lower HTTP failure rate under peak traffic than A and B, and lower mean client latency and higher throughput under burst traffic. However, it performs worse than both references in steady client latency, and under burst traffic it does not improve p95 latency or the failure rate relative to B. Backend capacity use is lower than B in all three retained runs. The supplementary System C steady trial maintained two active instances but exhibited higher client and backend latencies than the original C steady run. It was originally a separate within-architecture observation. The subsequent 27-trial study supplies corresponding repeated A and B observations and shows lower mean peak p95 for C (16.18\% and 16.23\% relative to A and B), but not a consistent peak failure-rate or burst mean-latency and throughput advantage. The earlier backend capacity and endpoint comparisons remain specific to the retained primary runs. The research question is answered through these mixed observed outcomes, not a claim of universal performance improvement.
 
 \textbf{RQ3: What is the impact of inference overhead, prediction availability and predictive accuracy on real-time performance management?}
 
@@ -1295,4 +1289,6 @@ The evaluation findings are subject to the following limitations.
 
 This chapter presented the exploratory, offline machine learning, runtime prediction and comparative operational findings of the research. The analysis supports request-level prediction as an appropriate granularity for the intended pre-execution decision and demonstrates the technical integration of a fitted experimental XGBoost model with a live routing and scaling architecture.
 
-In the original nine-run comparison, System C achieved observed peak-tail-latency and reliability improvements and burst mean-latency and throughput improvements under the selected workload profiles. However, its steady-condition performance, negative steady $R^2$, decreasing prediction availability and increased pre-routing overhead reveal meaningful limitations. Its backend capacity efficiency relative to System B improved, while neither earlier scaling nor uniform overall superiority was established. The supplementary Exp-19 trial supported the robustness of the qualitative negative-$R^2$ finding, not improved absolute model accuracy: both MAE and RMSE increased, even though prediction availability improved and the average overprediction bias decreased. The supplementary two-trial diagnostic comparison remains distinct from the nine primary comparative runs; both are included in the 27-trial study. The repeated-trial mean peak p95 is 16.18\% and 16.23\% lower than A and B, respectively, whereas the earlier peak HTTP failure-rate and burst mean-latency and throughput advantages are not sustained in the three-trial averages. Negative steady $R^2$ is observed in all three C trials; mean prediction availability falls from 99.19\% under steady to 60.67\% under burst traffic. These results strengthen descriptive evidence for workload-dependent benefits and limitations without establishing statistical significance or uniform superiority. The resulting contribution is an empirical evaluation of the conditions and constraints under which prediction-assisted performance management may provide benefits. The final chapter draws conclusions from these findings and identifies recommendations for future development and validation.
+The original nine-run comparison showed workload-specific peak-tail-latency and reliability improvements, together with burst mean-latency and throughput improvements. However, the 27-trial evaluation showed that only the peak p95 advantage persisted among these benefits, with mean p95 reductions of 16.18\% and 16.23\% relative to A and B, respectively. The original capacity comparison showed improved backend capacity efficiency relative to B but did not establish earlier scaling. Negative steady-workload $R^2$ persisted across all three System C trials, while prediction availability declined and pre-routing overhead increased under more demanding workloads. The supplementary steady trial further demonstrated that improved relative prediction performance can coexist with higher absolute errors.
+
+These descriptive results identify the conditions and constraints under which prediction-assisted performance management may provide benefits, without establishing statistical significance or uniform architectural superiority. The final chapter draws conclusions from these findings and identifies recommendations for future development and validation.

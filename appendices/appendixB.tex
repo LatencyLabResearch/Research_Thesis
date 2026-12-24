@@ -2,12 +2,21 @@
 \chapter{Supplementary Materials}
 \label{app:supplementary}
 
-This appendix provides supplementary evidence supporting the methodology, experimental results and reproducibility of the research. It includes the workload parameterization, retained experiment manifest, temporal-data validation, archive inventory and operational instructions. Detailed numerical outputs and source records are retained electronically to avoid reproducing hundreds of thousands of individual request observations in the thesis.
+This appendix presents supplementary materials that support the
+experimental methodology and reproducibility of the research. These
+include the workload protocol, the retained primary experiment manifest,
+temporal alignment and record integrity, archived analysis outputs,
+the research source code reference and the experimental reproduction
+procedure. Complete request-level records and detailed numerical outputs
+are retained electronically rather than reproduced in full in the thesis.
 
 \section{Survey Questionnaire}
 \label{sec:app_survey}
 
-Not applicable. This research is a controlled experimental investigation of web application performance and does not involve a human-participant questionnaire or a usability survey. The comparative evaluation is based on synthetic k6 workloads and recorded system telemetry. No survey responses or participant satisfaction measurements are reported.
+Not applicable. The research was a controlled experimental investigation
+of web application performance based on synthetic k6 workloads and recorded
+system telemetry. No human-participant questionnaires, interviews or
+usability surveys were conducted.
 
 \section{Raw Test Data}
 \label{sec:app_raw_data}
@@ -15,14 +24,32 @@ Not applicable. This research is a controlled experimental investigation of web 
 \subsection{Full 23-Experiment Protocol}
 \label{sec:app_full_protocol}
 
-Table~\ref{tab:app_full_protocol} documents the planned workload parameterization implemented in the baseline k6 scripts. Experiments 01--18 target individual endpoints, while Experiments 19--23 exercise the combined endpoint set. Virtual-user (VU) stages indicate the configured target at the end of the stated interval. The configured latency and error-rate thresholds are workload-specific evaluation criteria, not evidence that the thresholds were satisfied. The final three-system operational evaluation reported in Chapter~\ref{chap:results} includes only Experiments 19--21.
+Table~\ref{tab:app_full_protocol} presents the workload parameters of
+the baseline k6 experiment scripts. Experiments 01--18 target individual
+endpoints, whereas Experiments 19--23 exercise the combined endpoint
+set. The virtual-user (VU) stages represent configured target values
+at the end of each specified interval. The latency and failure thresholds
+are configured workload evaluation criteria and do not indicate whether
+a particular execution satisfied them. The three-system operational
+comparison and its repeatability evaluation in Chapter~\ref{chap:results}
+are restricted to the combined steady, peak and burst workloads
+(Experiments 19--21).
 
 \begingroup
 \small
-\begin{longtable}{@{}p{1.6cm}p{1.7cm}p{5.5cm}p{1.1cm}p{1.4cm}p{1.2cm}@{}}
+\begin{longtable}{@{}
+    >{\raggedright\arraybackslash}p{1.6cm}
+    >{\raggedright\arraybackslash}p{1.7cm}
+    >{\raggedright\arraybackslash}p{5.5cm}
+    >{\centering\arraybackslash}p{1.1cm}
+    >{\centering\arraybackslash}p{1.4cm}
+    >{\centering\arraybackslash}p{1.2cm}
+@{}}
 \caption{Full k6 workload protocol recovered from the baseline experiment scripts}\label{tab:app_full_protocol}\\
 \toprule
-Exp. & Pattern & VU profile / stage targets & Dur. & p95 limit (ms) & Fail limit \\
+Exp. & Pattern & VU profile / stage targets & Dur. &
+\shortstack{p95 limit\\(ms)} &
+\shortstack{Fail\\limit} \\
 \midrule
 \endfirsthead
 \multicolumn{6}{c}{\tablename\ \thetable{} -- continued}\\
@@ -61,11 +88,25 @@ Exp. & Pattern & VU profile / stage targets & Dur. & p95 limit (ms) & Fail limit
 \end{longtable}
 \endgroup
 
-For the combined workloads, the selected endpoint distribution is 30\% each for L1 and L2, 15\% each for M1 and M2, and 5\% each for H1 and H2. The shared k6 configuration attaches experiment identifiers, endpoint group, system type, traffic pattern, workload type, test tool and a virtual-user identifier through request headers. The header named \texttt{x-concurrent-users} is populated using \texttt{\_\_VU} in the archived configuration; it should therefore not be interpreted as a direct measurement of instantaneous aggregate concurrency.
+The combined workloads use an endpoint selection distribution of 30\%
+each for L1 and L2, 15\% each for M1 and M2, and 5\% each for H1 and H2.
+The shared k6 configuration includes experiment identifiers, endpoint
+group, system type, traffic pattern, workload type, test tool and a
+virtual-user identifier in request headers. The archived
+\texttt{x-concurrent-users} header is populated using \texttt{\_\_VU};
+it represents the virtual-user identifier rather than a direct
+measurement of instantaneous aggregate concurrency.
 
-\subsection{Retained Final Comparison Runs}
+\subsection{Retained Primary Comparison Runs}
+\label{subsec:app_primary_runs}
 
-The retained run identifiers in Table~\ref{tab:app_run_manifest} are derived from the archived experiment manifest dated 19 December 2026. Each row identifies the report-directory basename under the corresponding system's \texttt{reports} directory. The nine observations provide the traceability basis for the descriptive comparison; they are not replicated trials.
+Table~\ref{tab:app_run_manifest} identifies the nine primary runs
+retained in the operational comparison archive dated 19 December 2026.
+Each report-directory basename is relative to the corresponding system's
+\texttt{reports} directory. These runs constitute Trial 1 of each
+system--workload combination in the subsequent repeatability study.
+They remain the basis of the original descriptive architecture
+comparison in Chapter~\ref{chap:results}.
 
 \begin{table}[htbp]
 \centering
@@ -89,9 +130,57 @@ Exp-21 & C & \texttt{diagnostic\_exp21\_fresh\_20261219-092323} \\
 \end{tabular}
 \end{table}
 
-\subsection{Temporal Alignment and Data Completeness}
+\subsection{Supplementary Replication and Repeatability Runs}
+\label{subsec:app_repeatability_runs}
 
-The whole-run comparison uses the complete archived observations, while the time-binned analysis restricts backend records to the selected experiment intervals. Table~\ref{tab:app_temporal_completeness} reproduces the validation counts from the archived temporal validation report. The estimated start time for System B in Experiment 21 is indicated explicitly.
+Following the primary comparison, a supplementary System C Exp-19
+replication was conducted. This run corresponds to System C Exp-19
+Trial 2 in the subsequent balanced repeatability evaluation. The
+repeatability study comprises three trials for each of the nine
+system--workload combinations, resulting in 27 retained runs in total.
+These comprise the original nine runs, the supplementary System C Exp-19
+replication and 17 further executions. The primary comparison and
+supplementary replication are therefore subsets of the 27-run dataset,
+not additional independent datasets.
+
+\begin{table}[htbp]
+\centering
+\caption{Retained trial distribution in the repeatability study}
+\label{tab:app_repeat_trials}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Workload & System A & System B & System C & Total \\
+\midrule
+Exp-19 (steady) & 3 & 3 & 3 & 9 \\
+Exp-20 (peak) & 3 & 3 & 3 & 9 \\
+Exp-21 (burst) & 3 & 3 & 3 & 9 \\
+\midrule
+Total & 9 & 9 & 9 & 27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The consolidated run inventory is retained in
+\nolinkurl{final_experiment_inventory.csv} within the repeatability
+analysis archive. The corresponding individual and aggregate results are
+reported in Section~\ref{sec:ch4_repeatability}. Fresh databases
+initialized with 20 users and 10,000 orders were used for the repeated
+executions. Although the same workload profiles were applied to the
+corresponding scenarios, the request sequences and achieved request
+counts were not necessarily identical. The executions were sequential,
+and complete retrospective equivalence of all deployment configurations
+could not be established from the consolidated evidence.
+
+\subsection{Temporal Alignment and Data Completeness}
+\label{subsec:app_temporal_alignment}
+
+The primary whole-run comparison uses the archived observations, whereas
+the time-binned analysis restricts backend records to the selected
+experiment intervals. Table~\ref{tab:app_temporal_completeness}
+presents the temporal validation counts for the nine primary runs.
+The start time for System B Exp-21 was estimated because its original
+timing record was unavailable.
 
 \begin{table}[htbp]
 \centering
@@ -115,156 +204,173 @@ Exp. & System & All & In interval & Excluded & Excl. (\%) & Start source \\
 \end{tabular}
 \end{table}
 
-The final comparison contains 615,445 client requests and 615,443 backend records. The two-record difference is associated with the System C steady experiment. The temporal exclusion counts are distinct from missing backend records and from unavailable model predictions. Regression metrics are calculated using valid uniquely matched prediction--actual pairs, while prediction availability is evaluated relative to all recorded incoming decisions.
+The nine primary runs contain 615,445 client HTTP requests and 615,443
+backend records. The two-record difference is associated with the
+System C steady workload. Temporal exclusions in
+Table~\ref{tab:app_temporal_completeness} are distinct from cross-layer
+record count differences and unavailable model predictions.
+
+The consolidated repeatability dataset contains 1,802,441 client HTTP
+requests and 1,802,213 backend records, as summarized in
+Table~\ref{tab:app_repeat_integrity}. The difference of 228 records is
+retained in the analysis; it is not imputed as backend latency.
+The cross-layer count ratio does not establish one-to-one matching of
+all client and backend records. The System A Exp-20 Trial 2 start time
+was reconstructed from the k6 summary and reported duration, while
+System B Exp-21 Trial 1 has no original timing file. These limitations
+affect precise temporal alignment rather than the k6 summary metrics
+used in the trial-level comparison.
+
+\begin{table}[htbp]
+\centering
+\caption{Aggregate record counts for the 27 retained runs}
+\label{tab:app_repeat_integrity}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+System & Client requests & Backend records & Difference \\
+\midrule
+A & 607,480 & 607,480 & 0 \\
+B & 599,961 & 599,953 & 8 \\
+C & 595,000 & 594,780 & 220 \\
+\midrule
+Total & 1,802,441 & 1,802,213 & 228 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Runtime regression metrics are based on valid, uniquely matched
+prediction--actual pairs. Prediction availability is assessed relative
+to recorded incoming gateway decisions. Consequently, the number of
+backend observations, the number of recorded gateway decisions and
+the number of matched model predictions need not coincide.
 
 \subsection{Raw Records and Archived Result Files}
 \label{subsec:app_raw_records}
 
-The experiments generated several types of records, including k6 test
-summaries, per-instance backend request logs, System C gateway decision
-logs and autoscaler event records. These records provide supporting
-information for the experimental analysis presented in this thesis.
+The experimental executions generated k6 workload summaries,
+per-instance backend request logs, System C gateway decision
+logs and autoscaler event records. These records provide the
+underlying evidence for the performance evaluation, runtime
+prediction analysis and comparative assessment presented in
+Chapter~\ref{chap:results}.
 
-The backend request logs contain information such as request identifiers,
-where available, timestamps, experiment metadata, pre-execution
-observations, recorded response times and execution outcomes. The System C
-decision logs contain prediction status, the routing policy applied, the
-selected backend and the available decision-timing measurements. These
-fields allow the recorded requests and system decisions to be examined
-alongside the reported experimental results.
-
-The complete request and decision logs are not reproduced in this
-appendix because of their volume. Instead, they are retained as
-supplementary research materials. Where genuine anonymised extracts are
-available, selected records can be included in the electronic version
-to illustrate the structure of the archived data.
-
-% Genuine anonymised samples only.
-% Include these files only when they exist and have been checked.
-% The samples should be taken from actual retained runs.
-% Do not create synthetic records to represent experimental observations.
-
-% Genuine anonymised samples only.
-% Include these files only when they exist and have been checked.
-
-\ifdefined\PrintVersion
-    % Printed thesis: omit raw-data extracts.
-\else
-    % Electronic thesis: include genuine extracts where available.
-
-    \IfFileExists{appendices/data/request_sample.csv}{%
-        \lstinputlisting[
-            caption={Extract from archived backend request telemetry},
-            label={lst:app_raw_request}
-        ]{appendices/data/request_sample.csv}
-    }{}
-
-    \IfFileExists{appendices/data/decision_sample.jsonl}{%
-        \lstinputlisting[
-            caption={Extract from archived System C gateway decision records},
-            label={lst:app_raw_decision}
-        ]{appendices/data/decision_sample.jsonl}
-    }{}
-
-\fi
-
-The processed experimental results are organised into the following
-archive files. These files contain the analysis outputs, model evaluation
-results and operational comparison reports used during the research.
+The supplementary research materials comprise the following:
 
 \begin{itemize}
+    \item Raw experimental telemetry and workload summaries.
 
-    \item \textbf{Exploratory data analysis:}
-    \texttt{eda(1).zip},
-    \texttt{request\_level\_phase2(1).zip},
-    \texttt{feature\_dependency\_analysis.zip} and
-    \texttt{feature\_association\_analysis.zip}.
-    These archives contain the exploratory analysis, request-level
-    analysis and feature association results.
+    \item Window-level and request-level exploratory data
+    analysis results.
 
-    \item \textbf{Initial machine learning comparison:}
-    \texttt{ML\_Scenario\_Comparison(1).xlsx}.
-    This workbook contains the candidate model comparisons across
-    the six evaluation configurations.
+    \item Feature dependency, association and mutual
+    information analysis results.
 
-    \item \textbf{Frozen model evidence:}
-    \texttt{final\_ml\_68\_69\_results.zip}.
-    This archive contains training-size results, candidate rankings,
-    combined-versus-separate model comparisons, secondary offline
-    test results, inference benchmarks and model selection metadata.
+    \item Machine learning model development, validation,
+    candidate selection and inference benchmarking results.
 
-    \item \textbf{Final operational comparison:}
-    \texttt{final\_research\_comparison\_v2\_20261219-163819.zip}.
-    This archive contains the experiment manifest, client and backend
-    comparisons, prediction accuracy, decision overhead, backend
-    capacity, endpoint-level results and temporal analyses.
+    \item Primary operational comparison results for
+    Systems A, B and C.
 
+    \item Supplementary System C Exp-19 replication results.
+
+    \item Experimental repeatability results covering
+    all 27 retained runs across Systems A, B and C.
 \end{itemize}
 
-The final operational comparison archive contains processed results
-and analysis outputs rather than the complete original per-request logs.
-The original retained run folders are maintained separately where
-available. Similarly, the frozen model evidence archive contains
-evaluation results, while the corresponding fitted model artifact,
-runtime feature contract and training source are maintained as separate
-research materials.
+The original experimental records are maintained separately
+from the processed analysis outputs. These materials provide supporting evidence for verifying and reproducing the reported experimental findings.
 
-The selected experimental CU candidate was evaluated within the scope
-of this research. It has not been independently validated as a
-production model. The archived materials provide additional information
-for examining the experimental results and supporting the reproducibility
-of the reported evaluation.
+\subsection{Research Source Code and Repository}
+\label{subsec:app_source_repository}
 
-\section{System Screenshots}
-\label{sec:app_screenshots}
+The research implementation comprises the shared REST API application,
+the PostgreSQL database configuration and the three system
+architectures evaluated in this study. The implementation includes the
+static round-robin configuration of System A, the dynamic routing and
+CPU-based reactive scaling of System B, and the pre-execution latency
+prediction, prediction-assisted routing and predictive scaling of
+System C. The research source materials also comprise the k6 workload
+scripts, Docker deployment configurations, data processing and model
+development code, runtime inference integration and evaluation utilities.
 
-Supplementary screenshots can document the deployed system environment and demonstrate the origin of the recorded measurements. Relevant evidence includes the active service containers during a retained run, the completed k6 summary, the System C inference service and the decision-analysis output. Screenshots should identify the system and experiment where relevant, avoid revealing secrets, and be consistent with the archived numerical results.
+The source code for the experimental framework is maintained in the following GitHub repository:
 
-% Insert only genuine screenshots captured during the specified run or clearly
-% label new screenshots as reproduction/setup evidence, not original run evidence.
-\newcommand{\appscreenshot}[3]{%
-\IfFileExists{appendices/figures/#1.png}{%
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.92\textwidth]{appendices/figures/#1.png}
-\caption{#2}
-\label{#3}
-\end{figure}}{}}
-\appscreenshot{system_a_containers}{System A deployed service and fixed backend pool}{fig:app_a_containers}
-\appscreenshot{system_b_containers}{System B deployed reactive scaling services and backend instances}{fig:app_b_containers}
-\appscreenshot{system_c_containers}{System C gateway, inference service, controller and backend instances}{fig:app_c_containers}
-\appscreenshot{k6_exp20_summary}{Recorded k6 summary of the retained System C peak workload}{fig:app_k6_summary}
-\appscreenshot{system_c_prediction_evaluation}{Recorded System C prediction evaluation output}{fig:app_prediction_output}
+\begin{description}[style=nextline, leftmargin=1.5em]
+    \item[Repository:]
+    \url{https://github.com/LatencyLabResearch/Research_System_A_B_C}
+\end{description}
+
+The source repository and archived experimental records serve
+complementary purposes. The repository documents the implementation,
+while the archived measurements and analysis outputs document the
+observed research findings. Large datasets and fitted model artifacts
+are retained as separate research materials unless explicitly included
+in the repository.
 
 \section{User Manual Excerpt}
 \label{sec:app_manual}
 
 \subsection{Getting Started}
 
-The framework is intended for experimental deployment by a researcher or developer. Reproduction requires the project source, the documented Docker environment, the shared application image, PostgreSQL service, k6 workload tools and the matching Python inference environment for System C. The selected fitted model and its corresponding runtime feature contract must be available before model-assisted experiments are attempted.
+The framework is intended for experimental deployment by researchers
+and developers. Reproduction requires the research source code, the
+documented Docker environment, the common application image, PostgreSQL
+and k6. System C additionally requires the matching Python inference
+environment, the selected fitted model and the runtime feature contract.
 
-Before commencing a run, the operator should verify the deployed revision, container resource settings, database state, gateway address and effective controller parameters. Systems A, B and C should be operated separately using the corresponding workload profiles. A dedicated report location should be assigned to each run to prevent overwriting archived measurements.
+Before execution, verify the deployed source revision, container
+resource limits, database initialization, gateway connectivity and
+effective controller parameters. Operate Systems A, B and C separately
+with the corresponding workload profiles and assign a unique report
+location to each execution.
 
 \subsection{Common Operations}
 
 \begin{enumerate}
- \item Start the selected system using its actual Docker Compose definition and documented environment configuration. Check container health, gateway connectivity and the intended initial active backend pool.
- \item For System C, verify the fitted artifact and contract, inference service readiness and the intended inference, routing and scaling modes. A smoke test should confirm that valid requests can be served and that decision and backend observations are recorded.
- \item Execute the desired k6 workload script using the correct system label, gateway URL and a unique output location. The following command is an example of the documented k6 interface for System C combined-endpoint peak traffic; it is a reproduction example rather than a transcript of the retained run.
+    \item Start the selected system using its corresponding Docker
+    Compose definition and environment configuration. Verify container
+    health, gateway connectivity and the initial active backend pool.
+
+    \item For System C, verify the fitted model artifact, runtime feature
+    contract, inference service readiness and intended inference,
+    routing and scaling modes. Execute a smoke test to confirm that
+    request handling and decision logging are functioning.
+
+    \item Initialize a fresh database consistent with the experimental
+    protocol and record its initial state. Run the required k6 script
+    using the appropriate system label and gateway URL. The following
+    listing illustrates a System C Exp-20 reproduction command from
+    the repository root; it is not a transcript of the original run.
 \end{enumerate}
 
-\begin{lstlisting}[language=bash,caption={Example k6 workload invocation from the repository root},label={lst:app_k6_command}]
+\begin{lstlisting}[language=bash,breaklines=true,caption={Example invocation of the System C peak workload},label=lst:app_k6_command]
 k6 run -e SYSTEM_TYPE=system-c -e BASE_URL=http://localhost:3000 --summary-export=k6_summary.json load-tests/Exp_20.js
 \end{lstlisting}
 
 \begin{enumerate}
- \setcounter{enumi}{3}
- \item Retain the workload summary, relevant backend CSV logs and, for System C, the gateway decision records. Preserve the autoscaler observations and the exact run configuration. Ensure log extraction is restricted to the intended run.
- \item Evaluate System C prediction--actual pairs using the supplied runtime evaluation utility and analyze decision logs. Generate the client, backend, scaling, endpoint and temporal comparison reports from the archived measurements.
- \item After the run, archive the reports and verify the manifest before preparing the next experiment. Do not modify an existing retained run or select replacement runs solely to improve reported metrics.
+    \setcounter{enumi}{3}
+    \item Preserve the k6 summary, backend request logs, autoscaler
+    observations and run configuration. For System C, also preserve the
+    gateway decision records and prediction evaluation outputs.
+
+    \item Extract the records corresponding to the intended run.
+    Evaluate valid prediction--actual pairs using the runtime evaluation
+    utility and generate the client-side, backend, capacity, endpoint
+    and temporal summaries from the retained measurements.
+
+    \item Archive the run outputs and confirm the experiment manifest
+    before starting the next trial. Retain unsuccessful or
+    threshold-breaching executions as observed outcomes in accordance
+    with the experimental protocol.
 \end{enumerate}
 
 \section{Ethical Approval}
 \label{sec:app_ethics}
 
-The evaluation was conducted using synthetic requests sent to a controlled experimental web application. No human participants were involved, and no questionnaires, interviews or personal responses were collected. The ethical approval requirements for this type of experimental research are subject to the applicable university guidelines. Before submission, the source code, telemetry and screenshots will be reviewed to ensure that credentials, personal information and confidential data are not exposed.
+The research was conducted using synthetic requests directed to a
+controlled experimental web application. No human participants were
+recruited, and no questionnaire responses, interviews or personal
+participant data were collected. The applicable institutional ethical
+approval requirements are governed by the University of Kelaniya's
+research guidelines.

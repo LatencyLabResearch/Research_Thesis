@@ -36,7 +36,7 @@
     &   & Sri Lanka
 }
 
-\submissiondate{July 2026}                           % Interim submission date; update for final thesis
+\submissiondate{24 Dec 2026}                           % updated with final thesis submission date
 
 %% ============================================================================
 %% ADDITIONAL PACKAGES (uncomment or add packages you need)
@@ -56,6 +56,8 @@
 \usepackage[x11names]{xcolor}
 \usepackage{microtype} % Improves overall text justification and hyphenation
 \usepackage{placeins}
+\usepackage{array}
+\usepackage{xurl}
 % Allows \texttt{} strings to break across lines at hyphens, underscores, and slashes
 
 \DeclareUrlCommand\path{\urlstyle{tt}}
@@ -78,12 +80,18 @@
 \input{frontmatter/acknowledgement}
 \input{frontmatter/abstract}
 \tableofcontents
-\clearpage
-\listoffigures
+% List of Figures
+\cleardoublepage
+\phantomsection
 \addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
 \clearpage
-\listoftables
+
+% List of Tables
+\cleardoublepage
+\phantomsection
 \addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
 \clearpage
 % \listofalgorithms
 % \addcontentsline{toc}{chapter}{List of Algorithms}
